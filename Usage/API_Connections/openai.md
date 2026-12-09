@@ -117,6 +117,7 @@ Examples of compatible backends include:
 * [LM Studio](https://lmstudio.ai/)
 * [LiteLLM](https://www.litellm.ai/)
 * [LocalAI](https://localai.io/)
+* [Rapid-MLX](https://github.com/raullenchai/Rapid-MLX) (Apple Silicon)
 
 ### Connecting
 
