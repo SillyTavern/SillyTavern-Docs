@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850788123650">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850789870711">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,12 +38,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850788123650" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850789870711" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850788123650" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850789870711" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850788123650" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850788123650" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850789870711" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850789870711" defer></script>
 
     <style>
         a {
@@ -1537,6 +1537,31 @@ Start.bat --port 8000 --listen false</code></pre>
 <td>Persona thumbnails size</td>
 <td><code translate="no" v-pre>[96, 144]</code></td>
 <td>Array of two numbers (width, height)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="upload-configuration">Upload Configuration</h2>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `uploads.maxFileSizeMb` | Maximum size of a single uploaded file in megabytes (character cards, images, archives, audio). Larger uploads are rejected with a `413` error | `500` | Positive number, `0` for no limit |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>uploads.maxFileSizeMb</code></td>
+<td>Maximum size of a single uploaded file in megabytes (character cards, images, archives, audio). Larger uploads are rejected with a <code translate="no" v-pre>413</code> error</td>
+<td><code translate="no" v-pre>500</code></td>
+<td>Positive number, <code translate="no" v-pre>0</code> for no limit</td>
 </tr>
 </tbody>
 </table>

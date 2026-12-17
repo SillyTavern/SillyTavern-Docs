@@ -325,6 +325,12 @@ Requires localhost or a domain with HTTPS, otherwise will not work!
 | `thumbnails.dimensions.avatar` | Avatar thumbnails size | `[96, 144]` |  Array of two numbers (width, height) |
 | `thumbnails.dimensions.persona` | Persona thumbnails size | `[96, 144]` |  Array of two numbers (width, height) |
 
+## Upload Configuration
+
+| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `uploads.maxFileSizeMb` | Maximum size of a single uploaded file in megabytes (character cards, images, archives, audio). Larger uploads are rejected with a `413` error | `500` | Positive number, `0` for no limit |
+
 ## Backup Configuration
 
 | Setting | Description | Default | Permitted Values |
