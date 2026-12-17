@@ -19,7 +19,8 @@ Do not use a completed pull request as the first product discussion for a new na
 | Improve compatibility for a class of OpenAI-compatible services | Propose a provider-neutral issue or pull request against the generic **Custom (OpenAI-compatible)** path. |
 | Add a model router, reseller, rerouter, gateway, or aggregator | Use **Custom (OpenAI-compatible)**: [build a provider extension](#option-1-build-a-provider-extension), or [publish a setup guide](#option-2-publish-a-setup-guide). Add a server plugin only when server-side behavior is needed. |
 | Add a first-party model provider | Start with a public issue explaining the provider-owned models, the SillyTavern use case, and why the generic route is insufficient. |
-| Add TTS, speech, web search, image, vectorization, embedding, reranking, or another non-chat service | Start with a public issue showing independent SillyTavern user demand, a clear product advantage, live validation, and a realistic maintenance owner. |
+| Add a TTS (text-to-speech) service | If it offers an OpenAI-compatible speech route, [publish a setup guide](#openai-compatible-speech-apis) for the built-in **OpenAI Compatible** TTS provider. Otherwise [build a TTS provider extension](#build-a-tts-provider-extension). |
+| Add speech recognition, web search, image, vectorization, embedding, reranking, or another non-chat service | Start with a public issue showing independent SillyTavern user demand, a clear product advantage, live validation, and a realistic maintenance owner. |
 
 Existing integrations are not precedent for adding another one. New official provider integrations are exceptional because every named source becomes permanent UI, authentication, compatibility, testing, documentation, and support surface.
 
@@ -320,6 +321,101 @@ Last verified with SillyTavern <version or commit> on <date>.
 ~~~
 
 A setup guide documents a compatible route; it is not an endorsement, a guarantee of complete compatibility, or a transfer of provider support to the SillyTavern maintainers.
+
+## TTS providers
+
+New text-to-speech services are added outside of SillyTavern, the same way as chat providers. There are two routes, depending on the API.
+
+### OpenAI-compatible speech APIs
+
+A service that implements OpenAI's speech route (`POST /v1/audio/speech` with `model`, `input`, `voice`, `speed` and `response_format`, answering with audio) needs no code. SillyTavern's built-in **OpenAI Compatible** TTS provider connects to it.
+
+Publish a short setup guide in your own documentation:
+
+1. Open **Extensions > TTS** and pick **OpenAI Compatible** under **Select TTS Provider**.
+2. **Provider Endpoint**: the full address of the speech route, for example `https://api.example.com/v1/audio/speech`.
+3. **API Key**: click the key button and save the key. It is sent as `Authorization: Bearer <key>`. Leave it empty if the service needs no key.
+4. **Model**: the model ID of the service.
+5. **Available Voices**: the voice IDs of the service, separated by commas. They show up in the voice map.
+
+The request is sent by the SillyTavern server, so the service does not need to allow browser requests.
+
+### Build a TTS provider extension
+
+For a service with its own API, a UI extension adds a provider to the TTS provider list. The extension talks to the API through SillyTavern's **keyed provider requests**, so it can use a key without ever seeing it.
+
+!!!info Requirements
+Keyed provider requests are version 1 and need SillyTavern 1.20.0 or newer. Until that release is out, use the `staging` branch.
+!!!
+
+#### Start from the example
+
+Fork the example extension:
+
+<https://github.com/SillyTavern/Extension-TTSProviderExample>
+
+It adds a provider for the ElevenLabs API, which is not OpenAI-compatible and takes its key in an `xi-api-key` header. Its settings are grouped in commented blocks, and its README ends with a template for your own extension's README.
+
+#### Register the provider
+
+```js
+import { registerTtsProvider, unregisterTtsProvider } from '../../tts/index.js';
+
+export function onActivate() {
+    registerTtsProvider('My Provider', MyTtsProvider);
+}
+
+export function onDisable() {
+    unregisterTtsProvider('My Provider');
+}
+```
+
+- The name is shown in the provider list. Keep it stable: the user's settings and voice assignments are saved under it.
+- The second argument is the provider class. Its interface is described in the example and in the TTS extension's [provider requirements](https://github.com/SillyTavern/SillyTavern/blob/staging/public/scripts/extensions/tts/readme.md).
+- If the user had your provider selected, it is loaded as soon as you register it. While your extension is not loaded, the TTS settings say so and keep the user's choice.
+
+#### Call the API
+
+```js
+const { providerRequests } = SillyTavern.getContext();
+
+const response = await providerRequests.send({
+    url: 'https://api.example.com/v1/speak',
+    method: 'POST',                                   // 'GET' or 'POST'
+    headers: { Accept: 'audio/mpeg' },                // optional
+    body: { text, voice: voiceId },                   // an object is sent as JSON, a text as it is
+    auth: { mode: 'header', name: 'x-api-key' },      // how the key is sent
+});
+
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+return response; // generateTts() returns the audio response
+```
+
+`send()` returns the provider's answer as a normal `Response`, with the provider's own status code. It throws if the request could not be sent at all, for example when no key is saved for the host.
+
+`auth` accepts:
+
+- `{ mode: 'bearer' }` (the default): `Authorization: Bearer <key>`.
+- `{ mode: 'header', name: 'x-api-key' }`: the key as the bare value of the named header.
+- `{ mode: 'header', name: 'Authorization', prefix: 'Token ' }`: the key with a prefix.
+
+#### Keys
+
+An extension never sees or stores a key.
+
+- The key belongs to the **host** of the API address. Show a key button with `providerRequests.createKeyButton(url)`: it opens SillyTavern's key manager for that host and turns green when a key is saved. `providerRequests.hasKey(url)` tells whether one is saved, for example in `checkReady()`.
+- The server only adds the key to requests for that host. Keep every route of your API on the host of the key.
+- Requests that carry a key do not follow redirects.
+- Credential headers (`Authorization`, `Cookie`, `x-api-key`, and the header named in `auth`) cannot be set through `headers`.
+- If the provider's error message repeats the key, it is removed before the answer reaches the browser.
+
+#### Limits of version 1
+
+- Only `GET` and `POST`, with a JSON or text body. File uploads, such as samples for voice cloning, are not covered.
+- The key is sent in a header. Signed requests or a key in the URL cannot be described.
+- Streamed audio is passed through, but the TTS extension plays it once it is complete.
+
+If your API needs more than this, keep the UI in the extension and add a [server plugin](#add-a-server-plugin-only-for-server-side-behavior) for the rest.
 
 ## Other provider-specific behavior in a UI extension
 
