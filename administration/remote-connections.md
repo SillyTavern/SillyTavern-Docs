@@ -179,12 +179,14 @@ While making outbound HTTP requests to addresses in the private IP ranges (e.g.,
 
 #### Toggle private address whitelisting
 
-To enable private address whitelisting, edit the `config.yaml` file in the SillyTavern root directory:
+By default (`mode: auto`), private address whitelisting turns on by itself when SillyTavern listens on the network or has user accounts enabled; the server console says so on startup. To always turn it on or off, edit the `config.yaml` file in the SillyTavern root directory:
 
 ```yaml
 privateAddressWhitelist:
-    enabled: true
+    mode: true # or false; auto is the default
 ```
+
+If a backend on another machine in your network (for example KoboldCpp, Ollama or ComfyUI at `192.168.x.x`) stops working, add its address to `allowedRanges` as shown below.
 
 #### Add private addresses to the whitelist
 

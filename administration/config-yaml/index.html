@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850796991313">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850828099087">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,12 +38,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850796991313" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850828099087" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850796991313" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850828099087" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850796991313" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850796991313" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850828099087" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850828099087" defer></script>
 
     <style>
         a {
@@ -797,13 +797,13 @@ Start.bat --port 8000 --listen false</code></pre>
         </div>
         <div class="pr-5 ml-3 w-full">
 <p>This is an additional layer of security to prevent Server-Side Request Forgery (SSRF) attacks, performing whitelist checks against server-side HTTP requests that resolve to private IP addresses. When enabled, <a href="../../usage/remoteconnections/#what-is-considered-a-private-address">private network ranges</a> will be blocked, unless explicitly allowed in the <code translate="no" v-pre>privateAddressWhitelist.allowedRanges</code> setting.</p>
-<p><strong>This is disabled by default, but recommended when listen mode is enabled, or if your server is accessible by untrusted users.</strong></p>
+<p><strong>By default (<code translate="no" v-pre>auto</code>) the filter turns on when the server listens on the network or user accounts are enabled, and stays off for a local single-user setup.</strong> Before this setting was called <code translate="no" v-pre>mode</code>, it was <code translate="no" v-pre>privateAddressWhitelist.enabled</code> and off by default; existing configs are switched to <code translate="no" v-pre>auto</code> once on update.</p>
         </div>
     </div>
 </div>
 <retype-table copy-text="| Setting | Description | Default | Permitted Values |
 |---------|-------------|---------|-----------------|
-| `privateAddressWhitelist.enabled` | Enable private address whitelisting | `false` | `true`, `false` |
+| `privateAddressWhitelist.mode` | When to filter private addresses: `auto` turns it on for listen mode or user accounts | `auto` | `auto`, `true`, `false` |
 | `privateAddressWhitelist.allowUnresolvedHosts` | Allow requests to hosts that cannot be resolved | `false` | `true`, `false` |
 | `privateAddressWhitelist.allowedRanges` | List of allowed private IP addresses and CIDR ranges | `['127.0.0.0/8', '::1/128']` | Array of valid IP addresses and CIDR ranges |
 | `privateAddressWhitelist.log.blockedRequests` | Log blocked requests that resolve to private IP addresses | `true` | `true`, `false` |
@@ -820,10 +820,10 @@ Start.bat --port 8000 --listen false</code></pre>
 </thead>
 <tbody>
 <tr>
-<td><code translate="no" v-pre>privateAddressWhitelist.enabled</code></td>
-<td>Enable private address whitelisting</td>
-<td><code translate="no" v-pre>false</code></td>
-<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>privateAddressWhitelist.mode</code></td>
+<td>When to filter private addresses: <code translate="no" v-pre>auto</code> turns it on for listen mode or user accounts</td>
+<td><code translate="no" v-pre>auto</code></td>
+<td><code translate="no" v-pre>auto</code>, <code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>privateAddressWhitelist.allowUnresolvedHosts</code></td>

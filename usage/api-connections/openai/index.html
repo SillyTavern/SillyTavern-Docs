@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850796991313">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850828099087">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,11 +38,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../favicon.ico" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850796991313" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850828099087" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850796991313" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850828099087" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850796991313" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850828099087" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850828099087" defer></script>
 
     <style>
         a {
@@ -411,6 +412,125 @@ We do not guarantee compatibility with every possible API endpoint!</p>
 <p>Merge, semi-strict, and strict additionally remove any tool calls from the prompt, unless the &quot;with tools&quot; variant is selected. This is useful for APIs that do not support tool calling and your existing prompts contain tool calls.</p>
 <p>Less restrictive options have no effect on more restrictive endpoints implemented in SillyTavern other than &quot;Custom OpenAI-compatible&quot;; Custom may error upon invalid request.</p>
 <p>In strict mode, if no user message exists before the first assistant message, then <code translate="no" v-pre>promptPlaceholder</code> from <code translate="no" v-pre>config.yaml</code> will be inserted, which by default is &quot;[Start a new chat]&quot;.</p>
+<h2 id="additional-parameters">Additional Parameters</h2>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M22.48 15.59L14.01 1.45A2.968 2.968 0 0012.16.09c-.78-.19-1.58-.07-2.27.35-.41.25-.76.6-1.01 1.01v.01L.4 15.6c-.83 1.43-.33 3.27 1.1 4.1.45.26.95.4 1.48.4h16.95c.8-.01 1.55-.33 2.11-.9.56-.57.87-1.33.86-2.13a3.04 3.04 0 00-.42-1.48zm-1.87 2.21c-.19.19-.44.3-.69.3H2.99c-.17 0-.34-.05-.49-.13a.992.992 0 01-.37-1.35L10.6 2.48c.08-.14.2-.25.34-.33a.992.992 0 011.37.33l8.46 14.13c.09.15.13.32.13.49 0 .26-.1.51-.29.7z"></path>
+                    <path d="M11.45 12.1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .56.45 1 1 1zM11.46 14.1c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5>Power user feature</h5>
+<p>Additional Parameters are sent exactly as you write them. SillyTavern does not check them against the provider&#x27;s API. If the provider rejects a request, remove your Additional Parameters first and try again.</p>
+        </div>
+    </div>
+</div>
+<p>Every Chat Completion source has an <strong>Additional Parameters</strong> button next to <strong>Connect</strong> (all sources since SillyTavern 1.20.0, earlier only Custom). It lets you change the request SillyTavern sends to the provider: add or overwrite fields, remove fields, and add request headers.</p>
+<p>Use it when a provider offers a request field that SillyTavern has no setting for, or when you need a value that a SillyTavern setting does not offer, such as a newly released reasoning level. You do not have to set the connection up as a Custom endpoint for that.</p>
+<p>The dialog has three text fields. Each one takes <a href="https://yaml.org/">YAML</a>.</p>
+<retype-table copy-text="| Field | Takes | What it does |
+|-------|-------|--------------|
+| Include Body Parameters | A mapping | Adds the fields to the request body. A field that SillyTavern already sends is overwritten. |
+| Exclude Body Parameters | A list of field names | Removes the fields from the request body. |
+| Include Request Headers | A mapping | Adds the headers to the request. |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Include Body Parameters</td>
+<td>A mapping</td>
+<td>Adds the fields to the request body. A field that SillyTavern already sends is overwritten.</td>
+</tr>
+<tr>
+<td>Exclude Body Parameters</td>
+<td>A list of field names</td>
+<td>Removes the fields from the request body.</td>
+</tr>
+<tr>
+<td>Include Request Headers</td>
+<td>A mapping</td>
+<td>Adds the headers to the request.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h3 id="how-the-values-are-applied">How the values are applied</h3>
+<ul>
+<li>They are applied <strong>last</strong>, after SillyTavern has built the request from your settings. Your value always wins.</li>
+<li>First the fields to include are added, then the fields to exclude are removed.</li>
+<li>Objects are <strong>merged</strong>: you only write the fields you want to change, the rest of the object stays as it is. Lists and plain values are replaced as a whole.</li>
+<li>To remove a field inside an object, write a <strong>dotted path</strong>.</li>
+<li><a href="../../core-concepts/macros/">Macros</a> are replaced before the values are sent.</li>
+<li>Text that is not valid YAML is ignored.</li>
+</ul>
+<p>Add a field and change one nested field (Google AI Studio):</p>
+<div id="how-the-values-are-applied-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-yaml"><code v-pre class="language-yaml">generationConfig:
+  thinkingConfig:
+    thinkingLevel: high</code></pre>
+</doc-codeblock></div>
+<p>Add a top-level field (OpenAI):</p>
+<div id="how-the-values-are-applied-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-yaml"><code v-pre class="language-yaml">service_tier: flex</code></pre>
+</doc-codeblock></div>
+<p>Remove a top-level field and a nested one:</p>
+<div id="how-the-values-are-applied-code-3" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-yaml"><code v-pre class="language-yaml">- temperature
+- generationConfig.thinkingConfig</code></pre>
+</doc-codeblock></div>
+<p>Add a request header:</p>
+<div id="how-the-values-are-applied-code-4" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-yaml"><code v-pre class="language-yaml">anthropic-beta: name-of-the-beta</code></pre>
+</doc-codeblock></div>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-info"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-info" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5>Which fields does a source send?</h5>
+<p>The field names are the ones of the provider&#x27;s own API, not the ones of OpenAI. Claude, Google AI Studio and others have their own request format. Look at the provider&#x27;s API reference, or at the request that SillyTavern prints in the server console.</p>
+        </div>
+    </div>
+</div>
+<h3 id="headers">Headers</h3>
+<p>A header that carries your API key or belongs to the connection itself, such as <code translate="no" v-pre>Authorization</code>, <code translate="no" v-pre>x-api-key</code> or <code translate="no" v-pre>Cookie</code>, is ignored on the built-in sources. SillyTavern sets these from the stored key. The Custom source accepts any header.</p>
+<h3 id="where-they-are-saved">Where they are saved</h3>
+<p>Additional Parameters are kept <strong>per source</strong>. What you enter for Claude is not sent to OpenAI.</p>
+<p>They are also saved with <a href="../../core-concepts/connection-profiles/">Connection Profiles</a>. Two profiles of the same source can send different parameters, and switching to a profile without Additional Parameters removes the ones of the previous connection.</p>
+<h3 id="seeing-that-a-connection-uses-them">Seeing that a connection uses them</h3>
+<p>When the selected source has Additional Parameters, the button is highlighted and shows a count. A line below it says how many body fields are added and removed, and how many headers are set. If you ask for help with a connection, include this part in your screenshot.</p>
+<h3 id="slash-command">Slash command</h3>
+<p><code translate="no" v-pre>/additional-parameters</code> (alias <code translate="no" v-pre>/api-params</code>) reads and changes the Additional Parameters of the selected source.</p>
+<div id="slash-command-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/additional-parameters | /echo
+/additional-parameters include_body=&quot;service_tier: flex&quot;
+/additional-parameters exclude_body=&quot;- temperature&quot;
+/additional-parameters include_headers=&quot;anthropic-beta: name-of-the-beta&quot;
+/additional-parameters force=true</code></pre>
+</doc-codeblock></div>
+<p>Without arguments, it returns the current values as JSON. A named argument changes only that field. <code translate="no" v-pre>force=true</code> without another argument removes all of them.</p>
 
                 
                 <!-- Required only on API pages -->
@@ -483,6 +603,6 @@ We do not guarantee compatibility with every possible API endpoint!</p>
 
     <div id="retype-overlay-target"></div>
 
-        <script data-cfasync="false">window.__DOCS__ = { "title": "Chat Completions", level: 3, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/usage/api_connections/openai.md" }</script>
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Chat Completions", level: 3, icon: "file", hasPrism: true, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/usage/api_connections/openai.md" }</script>
 </body>
 </html>

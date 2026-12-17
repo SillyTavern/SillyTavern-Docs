@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850796991313">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850828099087">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,12 +38,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850796991313" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850828099087" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850796991313" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850828099087" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850796991313" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850796991313" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850828099087" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850828099087" defer></script>
 
     <style>
         a {
@@ -424,11 +424,12 @@ perUserBasicAuth: true</code></pre>
 <li>Unique local addresses: <code translate="no" v-pre>fc00::/7</code> for IPv6.</li>
 </ul>
 <h4 id="toggle-private-address-whitelisting">Toggle private address whitelisting</h4>
-<p>To enable private address whitelisting, edit the <code translate="no" v-pre>config.yaml</code> file in the SillyTavern root directory:</p>
+<p>By default (<code translate="no" v-pre>mode: auto</code>), private address whitelisting turns on by itself when SillyTavern listens on the network or has user accounts enabled; the server console says so on startup. To always turn it on or off, edit the <code translate="no" v-pre>config.yaml</code> file in the SillyTavern root directory:</p>
 <div id="toggle-private-address-whitelisting-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">privateAddressWhitelist:
-    enabled: true</code></pre>
+    mode: true # or false; auto is the default</code></pre>
 </doc-codeblock></div>
+<p>If a backend on another machine in your network (for example KoboldCpp, Ollama or ComfyUI at <code translate="no" v-pre>192.168.x.x</code>) stops working, add its address to <code translate="no" v-pre>allowedRanges</code> as shown below.</p>
 <h4 id="add-private-addresses-to-the-whitelist">Add private addresses to the whitelist</h4>
 <p>By default, this only allows making requests to loopback addresses (<code translate="no" v-pre>127.0.0.1</code> and <code translate="no" v-pre>::1</code>) from the server. To add more private addresses to the whitelist, include them in the <code translate="no" v-pre>privateAddressWhitelist.allowedRanges</code> section:</p>
 <div id="add-private-addresses-to-the-whitelist-code-1" class="codeblock-wrapper"><doc-codeblock>
