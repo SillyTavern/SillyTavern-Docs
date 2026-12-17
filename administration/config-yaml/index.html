@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.848078442394">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850788123650">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,12 +38,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.848078442394" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850788123650" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.848078442394" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850788123650" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.848078442394" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.848078442394" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850788123650" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850788123650" defer></script>
 
     <style>
         a {
@@ -732,7 +732,9 @@ Start.bat --port 8000 --listen false</code></pre>
 |---------|-------------|---------|-----------------|
 | `forwardedHeaders.xRealIp` | Use the `X-Real-IP` header for client IP detection | `true` | `true`, `false` |
 | `forwardedHeaders.xForwardedFor` | Use the `X-Forwarded-For` header for client IP detection | `true` | `true`, `false` |
-| `forwardedHeaders.cfConnectingIp` | Use the `CF-Connecting-IP` header for client IP detection | `false` | `true`, `false` |">
+| `forwardedHeaders.cfConnectingIp` | Use the `CF-Connecting-IP` header for client IP detection | `false` | `true`, `false` |
+| `forwardedHeaders.requireTrustedProxy` | Only read the headers above from requests sent by one of the `trustedProxies` | `true` | `true`, `false` |
+| `forwardedHeaders.trustedProxies` | IP addresses of your reverse proxies | `[&quot;::1&quot;, &quot;127.0.0.1&quot;]` | Array of valid IP addresses, CIDR ranges, or wildcard patterns. `[&quot;*&quot;]` trusts every sender |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -762,10 +764,24 @@ Start.bat --port 8000 --listen false</code></pre>
 <td><code translate="no" v-pre>false</code></td>
 <td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
 </tr>
+<tr>
+<td><code translate="no" v-pre>forwardedHeaders.requireTrustedProxy</code></td>
+<td>Only read the headers above from requests sent by one of the <code translate="no" v-pre>trustedProxies</code></td>
+<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>forwardedHeaders.trustedProxies</code></td>
+<td>IP addresses of your reverse proxies</td>
+<td><code translate="no" v-pre>[&quot;::1&quot;, &quot;127.0.0.1&quot;]</code></td>
+<td>Array of valid IP addresses, CIDR ranges, or wildcard patterns. <code translate="no" v-pre>[&quot;*&quot;]</code> trusts every sender</td>
+</tr>
 </tbody>
 </table>
 </div>
 </retype-table>
+<p>A reverse proxy on the same machine works without changes. If your proxy runs on another machine or in another container, add its address to <code translate="no" v-pre>forwardedHeaders.trustedProxies</code>. Until then its headers are not used for rate limiting and access logging, and the server console names the address once. With several proxies in a row, list all of them: the client is the last address in <code translate="no" v-pre>X-Forwarded-For</code> that is not one of your proxies.</p>
+<p>The IP whitelist is stricter on purpose: with <code translate="no" v-pre>enableForwardedWhitelist</code>, a request is also blocked when its headers name an address outside the whitelist, whoever sent it.</p>
 <h3 id="private-address-whitelisting">Private Address Whitelisting</h3>
 <div class="flex mb-6">
     <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-primary"></div>

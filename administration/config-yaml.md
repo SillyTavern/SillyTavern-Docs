@@ -155,6 +155,12 @@ Only change if you are sure that you use a correctly configured [reverse proxy](
 | `forwardedHeaders.xRealIp` | Use the `X-Real-IP` header for client IP detection | `true` | `true`, `false` |
 | `forwardedHeaders.xForwardedFor` | Use the `X-Forwarded-For` header for client IP detection | `true` | `true`, `false` |
 | `forwardedHeaders.cfConnectingIp` | Use the `CF-Connecting-IP` header for client IP detection | `false` | `true`, `false` |
+| `forwardedHeaders.requireTrustedProxy` | Only read the headers above from requests sent by one of the `trustedProxies` | `true` | `true`, `false` |
+| `forwardedHeaders.trustedProxies` | IP addresses of your reverse proxies | `["::1", "127.0.0.1"]` | Array of valid IP addresses, CIDR ranges, or wildcard patterns. `["*"]` trusts every sender |
+
+A reverse proxy on the same machine works without changes. If your proxy runs on another machine or in another container, add its address to `forwardedHeaders.trustedProxies`. Until then its headers are not used for rate limiting and access logging, and the server console names the address once. With several proxies in a row, list all of them: the client is the last address in `X-Forwarded-For` that is not one of your proxies.
+
+The IP whitelist is stricter on purpose: with `enableForwardedWhitelist`, a request is also blocked when its headers name an address outside the whitelist, whoever sent it.
 
 ### Private Address Whitelisting
 
