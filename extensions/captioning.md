@@ -146,7 +146,7 @@ You can use any model that supports image captioning (`VisionEncoderDecoderModel
 ### General configuration
 
 - **Model**: Choose the model for image captioning. Options vary based on the selected API.
-- **Allow reverse proxy**: Toggle to allow using a reverse proxy if defined and valid (OpenAI, Anthropic, Google, Mistral, xAI)
+- **Allow reverse proxy**: Toggle to allow using a reverse proxy if defined and valid (OpenAI, Anthropic, Google, Mistral, xAI, Z.AI, Moonshot)
 
 API keys and endpoint URLs for captioning sources are managed in the [API Connections](/Usage/API_Connections/index.md) panel. Set the connection up in API Connections first, then select it as your captions source in Captioning.
 

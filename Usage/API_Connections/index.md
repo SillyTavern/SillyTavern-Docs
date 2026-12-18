@@ -114,14 +114,14 @@ Most Text Completion models have a recommended "Instruct Template" (usually ment
 - Easy to set up and acquire an API key
 - Requires prepayment for credits and charges per prompt
 - Very logical. Creative style can be repetitive and predictable
-- Most of the newer models (gpt-4-turbo, gpt-4o) support multimodality
+- Most of the newer models (such as GPT-6.1 and GPT-6) support multimodality
 - [Website](https://platform.openai.com/), [Setup Instructions](/Usage/API_Connections/openai.md#openai)
 
 ### Claude (by Anthropic)
 
 - Recommended for users who want their AI chats to have a creative, unique writing style
 - Requires prepayment for credits and charges per prompt
-- The newest models (Claude 3) support multimodality
+- All current models support multimodality
 - Requires a specific prompting style and utilization of [prefills](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/prefill-claudes-response) for reply steering
 - [Website](https://console.anthropic.com/), [Setup Instructions](/Usage/API_Connections/openai.md#claude)
 
@@ -149,7 +149,8 @@ Most Text Completion models have a recommended "Instruct Template" (usually ment
 
 ### DeepSeek
 
-- Provides access to the latest versions of very popular DeepSeek V3 (`deepseek-chat`) and DeepSeek R1 (`deepseek-reasoner`) models
+- Provides access to the latest DeepSeek models (`deepseek-flash` and `deepseek-v4-pro`)
+- `deepseek-flash` can see images if "Send inline media" is enabled
 - Requires a payment for credits ($2 minimum), but the models are fairly cheap for their quality
 - No moderation on the API, but the models may refuse certain prompts
 - [Website](https://platform.deepseek.com/), [Setup Instructions](/Usage/API_Connections/openai.md#deepseek)
@@ -210,3 +211,8 @@ Most Text Completion models have a recommended "Instruct Template" (usually ment
 - Unified API for 300+ models including Claude, GPT-4o, Gemini, LLaMA 3, Mistral and others
 - Has a free tier with rate limits, subscription plans, and pay-as-you-go options
 - [Website](https://aimlapi.com), [Docs](https://docs.aimlapi.com), [Models](https://aimlapi.com/models)
+
+### Other supported services
+
+* Chat Completion: Azure OpenAI, Chutes, Cloudflare Workers AI, CometAPI, Fireworks AI, Groq, MiniMax, Moonshot AI, NanoGPT, SiliconFlow, xAI (Grok) and Z.AI (GLM)
+* Text Completion: HuggingFace Inference Endpoints, InfermaticAI and TogetherAI

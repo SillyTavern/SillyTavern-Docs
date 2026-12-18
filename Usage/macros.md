@@ -773,6 +773,9 @@ Use `/? macros` for the complete list of available macros and their detailed des
 | `{{isMobile}}` | "true" if running in mobile environment, "false" otherwise |
 | `{{lastGenerationType}}` | Type of last queued generation request (e.g., "normal", "impersonate", "regenerate", "quiet", "swipe", "continue") |
 | `{{hasExtension::name}}` | Check if an extension is active (returns "true" or "false"). Matches by extension name, case-insensitive |
+| `{{defaultExpression}}` | Fallback expression of the Character Expressions extension |
+| `{{lastExpression}}` | Last expression of the current character. Accepts an optional name, e.g. `{{lastExpression::John}}` |
+| `{{availableExpressions}}` | List of all available expressions |
 
 ### Prompt Templates
 

@@ -13,12 +13,14 @@ Most API platforms allow you to view the generated API key only once, at the tim
 
 ### OpenAI
 
-Use OpenAI's developer platform to access various OpenAI models, including gpt-4o, gpt-4.1, o3, etc.
+Use OpenAI's developer platform to access various OpenAI models, such as GPT-6.1 and GPT-6.
 
 **How to get an API key:**
 
 1. Go to [OpenAI](https://platform.openai.com/) and sign in.
 2. Use "[View API keys](https://platform.openai.com/account/api-keys)" option to create a new API key.
+
+**Output token limit parameter** sets which request field carries the response length: `max_tokens` or `max_completion_tokens`. "Auto" picks it by model and is right in most cases. Change it only if your endpoint rejects the field.
 
 ### Claude
 
@@ -41,7 +43,7 @@ Mistral AI is a team developing both open and proprietary models with high scien
 
 ### DeepSeek
 
-DeepSeek Platform provides access to the latest DeepSeek models through an API. They offer a range of models, including DeepSeek V3 and DeepSeek R1.
+DeepSeek Platform provides access to the latest DeepSeek models through an API, such as `deepseek-flash` and `deepseek-v4-pro`. If you had an older model selected (`deepseek-chat`, `deepseek-reasoner`, `deepseek-coder` or `deepseek-v4-flash`), SillyTavern switches it to `deepseek-flash`.
 
 **How to get an API key:**
 
@@ -143,6 +145,30 @@ Click "Test Message" to verify connectivity by sending a simple prompt to the mo
 Provider developers should read [Integrating an External Provider](/for-contributors/provider-integrations/) for the provider-owned setup-guide template and the UI extension, server plugin, and official-integration routes.
 !!!
 
+### Providers Added by Extensions
+
+Since SillyTavern 1.20.0, extensions can add named providers. They are listed in the 'Chat Completion Source' dropdown, in the **Custom Providers** group. The endpoint and other connection details are already filled in.
+
+1. Select the provider in the 'Chat Completion Source' dropdown.
+2. If the provider needs a key, pick one of your saved keys or enter a new one.
+3. Click "Connect" and select a model.
+
+If the provider has no model list to load, the status says "Not checked; use Test Message". Click "Test Message" to verify the connection.
+
+Turn on **Advanced: show endpoint and connection details** to see or change the connection:
+
+* **Reset provider defaults** - restores the provider's own connection settings. Your saved keys are kept.
+* **Use these settings manually** - turns the connection into a normal Custom connection that no longer belongs to the provider.
+* **Forget saved setup** - removes the saved settings of another provider that you used before.
+
+If you remove the extension, the provider you are using is shown as "extension unavailable". Its saved connection settings still work, but anything the extension did on its own stops.
+
+### Choosing a Key for the Connection
+
+A dropdown with your saved keys is shown for providers added by extensions, and for Custom connections loaded from a [Connection Profile](/Usage/API_Connections/Connection-Profiles.md). The key selected there is the one that is used, even if another key is active in the key manager.
+
+The selected key belongs to the endpoint. If you change the endpoint URL, select the key again. For an endpoint that starts with `http://`, SillyTavern asks for confirmation first.
+
 ## Prompt Post-Processing
 
 !!!warning
@@ -190,7 +216,7 @@ The dialog has three text fields. Each one takes [YAML](https://yaml.org/).
 * Objects are **merged**: you only write the fields you want to change, the rest of the object stays as it is. Lists and plain values are replaced as a whole.
 * To remove a field inside an object, write a **dotted path**.
 * [Macros](/Usage/macros.md) are replaced before the values are sent.
-* Text that is not valid YAML is ignored.
+* Text that is not valid YAML is ignored. Custom connections that show a [key dropdown](#choosing-a-key-for-the-connection) report an error instead.
 
 Add a field and change one nested field (Google AI Studio):
 
@@ -225,7 +251,7 @@ The field names are the ones of the provider's own API, not the ones of OpenAI. 
 
 ### Headers
 
-A header that carries your API key or belongs to the connection itself, such as `Authorization`, `x-api-key` or `Cookie`, is ignored on the built-in sources. SillyTavern sets these from the stored key. The Custom source accepts any header.
+A header that carries your API key or belongs to the connection itself, such as `Authorization`, `x-api-key` or `Cookie`, is ignored on the built-in sources. SillyTavern sets these from the stored key. The Custom source accepts any header, with one exception: for providers added by extensions, and for connections where you picked an option in the [key dropdown](#choosing-a-key-for-the-connection), a header that carries a key is rejected with an error. Use the dropdown instead.
 
 ### Where they are saved
 
