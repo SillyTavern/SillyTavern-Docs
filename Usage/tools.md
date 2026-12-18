@@ -153,6 +153,13 @@ Some servers show a page instead of plain text, for example a chart, a form or a
 
 The page runs in a closed frame. It cannot read your chats, your settings or your keys. If it wants to use a tool, write a message or open a website, the rules of the connection apply or you are asked first. Pages cannot use your camera, microphone or location.
 
+Some pages load things from other websites, like a map or a font. Before that happens, SillyTavern shows you the websites and asks once for each connection:
+
+* **Allow** loads the page with everything.
+* **Open without them** shows the page, but blocks the websites. Parts of it may be missing.
+
+To change your answer, open the connection in the Tools menu and set **Load from other websites**. Like with any website, the operators of these websites see your IP address.
+
 ## Skills
 
 A skill is a folder with instructions for a certain kind of task, for example how to write a campaign journal. It can also have more texts, templates and scripts. SillyTavern supports the open [Agent Skills](https://agentskills.io/) format, so skills made for other AI apps work here too.
@@ -168,8 +175,9 @@ The model sees the name and the description of each skill. When one fits your re
     * A ZIP, `.skill` or `.tar.gz` file, or a single `SKILL.md`
     * The full path of a folder on the computer that runs SillyTavern. Only admins can do this. Nothing is copied, so you can edit the skill there.
 3. Click **Find skills**, pick the ones you want and click **Add**.
+4. If they are from GitHub, a website or a file, SillyTavern shows you the source and asks whether you allow them. It asks only once, not again when you update.
 
-A skill you add this way is **Always on**. You can also put a folder with a `SKILL.md` into `data/<user-handle>/skills`. It is off until you turn it on.
+A skill you add this way is **Always on**. You can also put a folder with a `SKILL.md` into `data/<user-handle>/skills`. Skills in local folders and skills of extensions are on right away, without a question.
 
 !!!warning
 A skill tells the model what to do, so read it before you use it. Click **View** to see the instructions and all files. What a skill "wants to use" is only information. It never allows anything by itself.
