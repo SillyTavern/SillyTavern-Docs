@@ -110,6 +110,12 @@ Change the background image
 :::
 
 :::callout
+<i class="fa-solid fa-screwdriver-wrench fa-2xl fa-fw"></i> **[Tools](/Usage/tools.md)**
+
+Connect to MCP servers and choose what tools the AI can use
+:::
+
+:::callout
 <i class="fa-solid fa-cubes fa-2xl fa-fw"></i> **[Extensions](/extensions/index.md)**
 
 Add new features and capabilities to the AI or the interface

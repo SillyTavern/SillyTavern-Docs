@@ -8,6 +8,8 @@ route: /for-contributors/function-calling/
 
 Function Calling allows adding dynamic functionality to your extensions by letting the LLM use structured data that you then can use to trigger a specific functionality of the extension.
 
+Users choose in the [Tools menu](/Usage/tools.md) which tools the model gets and whether a tool has to ask first.
+
 ## Example use cases
 
 1. Query external APIs for additional information (news, weather, web search, etc.).
@@ -116,10 +118,65 @@ registerFunctionTool({
 | `displayName` | No | User-friendly display name shown in the UI |
 | `description` | Yes | Description sent to the LLM to explain what the tool does and when to use it |
 | `parameters` | Yes | JSON Schema defining the tool's input parameters |
-| `action` | Yes | Function called when the LLM invokes the tool. Receives parsed parameters as an object. Can be async. Must return a string result (non-string values will be JSON-stringified). |
-| `formatMessage` | No | Function returning a string shown as a toast while the tool executes. Return an empty string to suppress the toast. |
+| `action` | Yes | Function called when the LLM invokes the tool. Receives the parsed parameters as an object, and [what the call can use](#what-the-action-can-use) as a second argument. Can be async. Must return a string result (non-string values will be JSON-stringified) or a [`ToolResult`](#show-images-or-html). |
+| `formatMessage` | No | Function returning the text that the line of the tool call shows while the tool runs. |
 | `shouldRegister` | No | Function returning a boolean; if `false`, the tool is excluded from the current request. If not provided, the tool is registered for every prompt. |
 | `stealth` | No | If `true`, the tool call result is not recorded to visible chat history and no follow-up generation is triggered |
+
+### What the action can use
+
+The second argument of `action` is an object with these properties:
+
+| Property | Description |
+|----------|-------------|
+| `ask` | Asks the user a question and waits for the answer |
+| `signal` | An [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal) that aborts when the user stops the reply. Pass it to `fetch` to cancel your requests |
+| `toolCallId` | ID of the call, or `null` if the model did not make it |
+
+### Ask the user something
+
+`ask` shows a question above the chat input while the reply waits:
+
+```js
+action: async ({ city }, { ask, signal }) => {
+    const unit = await ask({
+        question: `Which unit do you want for ${city}?`,
+        options: [
+            { value: 'celsius', label: 'Celsius' },
+            { value: 'fahrenheit', label: 'Fahrenheit', description: 'Used in the United States' },
+        ],
+    });
+    if (unit === null) {
+        return 'The user did not want to choose a unit.';
+    }
+    const response = await fetch(getWeatherUrl(city, unit), { signal });
+    return await response.text();
+},
+```
+
+| Field | Description |
+|-------|-------------|
+| `question` | What the user is asked |
+| `options` | What the user can pick: strings, or objects with `value`, `label` and `description`. Without options, the user gets a text field |
+| `multiple` | If `true`, the user can pick several options |
+| `freeText` | If `true`, the user can also write an own answer next to the options |
+| `placeholder` | Hint inside the text field |
+
+You get the `value` of the picked option or the text of the user. With `multiple`, you get an array. If the user skips the question, you get `null`. If the user stops the reply, `ask` throws and your tool ends.
+
+### Show images or HTML
+
+Return a `ToolResult` to show more than the line of the tool call. The model gets the text, the user also sees the blocks:
+
+```js
+const { ToolResult } = SillyTavern.getContext().tools;
+
+return new ToolResult('A map of the harbour.', {
+    blocks: [{ type: 'image', url: '/user/images/map.png', title: 'Harbour' }],
+});
+```
+
+Use `{ type: 'html', html: '…' }` for HTML. It is sanitized like the HTML in messages.
 
 ### Unregister a function tool
 
@@ -133,8 +190,8 @@ unregisterFunctionTool('get_weather');
 
 ## Tips and tricks
 
-1. Successful tool calls are saved as part of the visible chat history and displayed in the chat UI, so you can inspect the actual parameters and results. If that is not desirable, set `stealth: true` when registering the tool.
-2. To stylize or hide tool call messages with custom CSS, target the `toolCall` class on `.mes` elements, e.g. `.mes.toolCall { display: none; }` or `.mes.toolCall { opacity: 0.5; }`.
+1. Tool calls are saved with the message they belong to. Click the line of a tool call to see its parameters and result. If that is not desirable, set `stealth: true` when registering the tool.
+2. To stylize or hide tool calls with custom CSS, target the `tool_calls` class, e.g. `.tool_calls { display: none; }`. Chats from older versions have separate messages for tool calls, which have the `toolCall` class: `.mes.toolCall { opacity: 0.5; }`.
 3. Write clear, specific descriptions for your tools — the LLM uses these to decide when and how to call them. Include guidance on when the tool should be used.
 4. Keep the parameter schema simple and well-documented. Each property's `description` helps the LLM fill in the correct values.
 5. Tool calls have a recursion limit (default: 5 rounds). If the LLM keeps calling tools repeatedly, execution will stop after the limit is reached.
