@@ -33,7 +33,7 @@ SillyTavern 1.20.0 and newer come with guides written for agents. They are part 
 - The frontend, the backend and the extensions folder have their own `AGENTS.md`.
 - **Skills** are instructions for one kind of task. They are in the `.agents/skills` folder: extensions, generation and API connections, STscript, macros, World Info, tests, and documentation.
 
-Claude Code, Codex and GitHub Copilot read `AGENTS.md` on their own when you start them in the SillyTavern folder. For any other tool, begin with this:
+Many tools read `AGENTS.md` on their own when you start them in the SillyTavern folder, such as current versions of Claude Code and Codex. This depends on the tool, its version and your settings. Ask the agent which guides it has read. If `AGENTS.md` is missing, begin with this:
 
 ```text
 Read AGENTS.md first. Then open the guides it links for this task, before you change anything.
@@ -71,9 +71,10 @@ It opens at `http://127.0.0.1:8011`, next to your normal SillyTavern. To change 
 Some extensions are easier to build with the chats, characters and lorebooks you really use. You can do that, if you know what it means: the agent, and the company behind it, can see what it reads.
 
 1. **Make a backup first.** Open the user settings, select **Account**, then **Download Backup**.
-2. **Give the agent only the folder of your extension**, for example `data/default-user/extensions/My-Extension`, and not the whole SillyTavern folder. You try the extension in your own SillyTavern and tell the agent what you see. This way you have real data, and the agent does not read it.
-3. If it needs to see real data, copy the one chat or book it needs into that folder, and delete it afterwards. Do not commit it.
-4. Never give it `secrets.json`, and never let it run automated tests on your real data. They create and delete things.
+2. **Let the agent work in the separate copy, and try the result yourself.** Install the extension in your own SillyTavern, use it with your real chats, and tell the agent what you see. This way the agent does not need your data.
+3. **If it has to see real data**, copy the one chat or book it needs into a new folder. Do not use the folder of the extension: files in there are easily published with it. Delete the copy afterwards.
+4. **Check what the agent may read.** Opening only one folder is not a lock. Many agents can still read other folders on your computer, unless you forbid it in their settings.
+5. Never give it `secrets.json`, and never let it run automated tests on your real data. They create and delete things.
 
 ## Work in small steps
 

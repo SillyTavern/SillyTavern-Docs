@@ -53,9 +53,9 @@ World Info is more than lore. An entry is a piece of prompt that is added when i
 - **Give it an example.** Create one entry the way you like it, export the book, and use that file as the pattern. This also shows the agent the correct format.
 - **Say when each entry is needed.** The keys are as important as the text. Ask for words that really appear in your chats.
 - **Ask for short entries** that make sense on their own. The model sees them without the rest of the book.
-- **Import the result as a new book**, with a new file name. A book with the same name is overwritten. Keep the old one until you are happy.
+- **Import the result as a new book**, with a new file name. A book with the same name would be replaced. Keep the old one until you are happy.
 
-Then test it. Write a message with one of the keys, and check that the right entries were added, and not half of the book. [Prompt Itemization](/Usage/Prompts/index.md) shows what was sent.
+Then test it. An imported book is not active yet. Select it in **Active World(s) for all chats**, or connect it to your test chat as [Chat Lore](/Usage/worldinfo.md#chat-lorebook). Write a message with one of the keys, let the model reply, and check that the right entries were added, and not half of the book. [Prompt Itemization](/Usage/Prompts/index.md) shows what was sent.
 
 ## Characters
 
