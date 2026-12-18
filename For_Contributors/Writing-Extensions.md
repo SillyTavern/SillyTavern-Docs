@@ -392,6 +392,38 @@ const character = SillyTavern.getContext().characters[characterId];
 const myData = character.data?.extensions?.my_extension_key;
 ```
 
+To import character cards, pass the files to `characterCards.import`. It works like dropping the files on the page: the user may be asked which tags to import, and the last imported character is selected in the list. You get the avatar file names of the new characters; files that could not be imported are left out.
+
+```js
+// PNG, JSON, YAML, CHARX or BYAF files
+const avatars = await SillyTavern.getContext().characterCards.import(files);
+```
+
+### Files
+
+For data that is too large for the settings, store files on the server. They belong to the current user and are kept in one flat folder, so start their names with the name of your extension. Names can only contain letters, numbers, `_`, `-` and `.`.
+
+```js
+const { getRequestHeaders } = SillyTavern.getContext();
+
+const post = (url, body) => fetch(url, {
+    method: 'POST',
+    headers: getRequestHeaders(),
+    body: JSON.stringify(body),
+});
+
+// Save a file. The content has to be Base64-encoded. Returns the path to load it from
+const saved = await post('/api/files/upload', { name: 'my-extension_notes.txt', data: btoa('Hello') });
+const { path } = await saved.json();
+
+// List the names of your files. Without a prefix, you get all files of the user
+const listed = await post('/api/files/list', { prefix: 'my-extension_' });
+const names = await listed.json();
+
+// Delete a file by its path
+await post('/api/files/delete', { path });
+```
+
 ### Settings presets
 
 Arbitrary JSON data can be stored in the settings presets of the main API types. It will be exported and imported along with the preset JSON, so you can use it to store extension-specific settings for the preset. The following API types support data extensions in settings presets:
@@ -584,6 +616,7 @@ The main event types are:
 * `SETTINGS_UPDATED`: the application settings have been updated.
 * `THEME_UPDATED`: a theme value was applied: colors, blur, shadow, avatar style, chat style, or Custom CSS. Switching the theme emits it once. Read the values from `powerUserSettings` in the context.
 * `PRESET_CHANGED`: the active preset has been changed.
+* `OAI_PRESET_SAVED`: a Chat Completion preset has been saved. Receives `{ data, presetName }`.
 * `MAIN_API_CHANGED`: the main API type has been switched.
 * `CHATCOMPLETION_SOURCE_CHANGED`: the chat completion source has changed.
 * `CHATCOMPLETION_MODEL_CHANGED`: the chat completion model has changed.
