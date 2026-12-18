@@ -160,18 +160,24 @@ Only change if you are sure that you use a correctly configured [reverse proxy](
 | `forwardedHeaders.xRealIp` | Use the `X-Real-IP` header for client IP detection | `true` | `true`, `false` |
 | `forwardedHeaders.xForwardedFor` | Use the `X-Forwarded-For` header for client IP detection | `true` | `true`, `false` |
 | `forwardedHeaders.cfConnectingIp` | Use the `CF-Connecting-IP` header for client IP detection | `false` | `true`, `false` |
+| `forwardedHeaders.requireTrustedProxy` | Only read the headers above from requests sent by one of the `trustedProxies` | `true` | `true`, `false` |
+| `forwardedHeaders.trustedProxies` | IP addresses of your reverse proxies | `["::1", "127.0.0.1"]` | Array of valid IP addresses, CIDR ranges, or wildcard patterns. `["*"]` trusts every sender |
+
+A reverse proxy on the same machine works without changes. If your proxy runs on another machine or in another container, add its address to `forwardedHeaders.trustedProxies`. Until then its headers are not used for rate limiting and access logging, and the server console names the address once. With several proxies in a row, list all of them: the client is the last address in `X-Forwarded-For` that is not one of your proxies.
+
+The IP whitelist is stricter on purpose: with `enableForwardedWhitelist`, a request is also blocked when its headers name an address outside the whitelist, whoever sent it.
 
 ### Private Address Whitelisting
 
 !!!
 This is an additional layer of security to prevent Server-Side Request Forgery (SSRF) attacks, performing whitelist checks against server-side HTTP requests that resolve to private IP addresses. When enabled, [private network ranges](./remote-connections.md#what-is-considered-a-private-address) will be blocked, unless explicitly allowed in the `privateAddressWhitelist.allowedRanges` setting.
 
-**This is disabled by default, but recommended when listen mode is enabled, or if your server is accessible by untrusted users.**
+**By default (`auto`) the filter turns on when the server listens on the network or user accounts are enabled, and stays off for a local single-user setup.** Before this setting was called `mode`, it was `privateAddressWhitelist.enabled` and off by default; existing configs are switched to `auto` once on update.
 !!!
 
 | Setting | Description | Default | Permitted Values |
 |---------|-------------|---------|-----------------|
-| `privateAddressWhitelist.enabled` | Enable private address whitelisting | `false` | `true`, `false` |
+| `privateAddressWhitelist.mode` | When to filter private addresses: `auto` turns it on for listen mode or user accounts | `auto` | `auto`, `true`, `false` |
 | `privateAddressWhitelist.allowUnresolvedHosts` | Allow requests to hosts that cannot be resolved | `false` | `true`, `false` |
 | `privateAddressWhitelist.allowedRanges` | List of allowed private IP addresses and CIDR ranges | `['127.0.0.0/8', '::1/128']` | Array of valid IP addresses and CIDR ranges |
 | `privateAddressWhitelist.log.blockedRequests` | Log blocked requests that resolve to private IP addresses | `true` | `true`, `false` |
@@ -323,6 +329,12 @@ Requires localhost or a domain with HTTPS, otherwise will not work!
 | `thumbnails.dimensions.bg` | Background thumbnails size | `[160, 90]` | Array of two numbers (width, height) |
 | `thumbnails.dimensions.avatar` | Avatar thumbnails size | `[96, 144]` |  Array of two numbers (width, height) |
 | `thumbnails.dimensions.persona` | Persona thumbnails size | `[96, 144]` |  Array of two numbers (width, height) |
+
+## Upload Configuration
+
+| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `uploads.maxFileSizeMb` | Maximum size of a single uploaded file in megabytes (character cards, images, archives, audio). Larger uploads are rejected with a `413` error | `500` | Positive number, `0` for no limit |
 
 ## Backup Configuration
 
