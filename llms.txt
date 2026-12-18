@@ -85,7 +85,7 @@
 ## Extensions
 
 - [Blip](https://docs.sillytavern.app/extensions/blip.md): This guide will walk you through setting up and customizing blip extension for your SillyTavern experience. This extension animates the text of messages with variable speed and plays sound along the animation.
-- [Character Expressions](https://docs.sillytavern.app/extensions/expression-images.md): Expression images are images (aka 'sprites') of your AI character which are shown next to (or behind) the chat window.
+- [Character Expressions](https://docs.sillytavern.app/extensions/expression-images.md): If you are using the Prome Visual Novel Extension (2.0.0+), you must disable this extension (as well as Visual Novel Mode) and use its own Character Expression system (labelled as "Expression Classifier").
 - [Chat Translation](https://docs.sillytavern.app/extensions/translation.md): The Chat Translation Extension enables real-time translation of chat messages between different languages using various translation providers. It supports both manual and automatic translation modes.
 - [Chat Vectorization](https://docs.sillytavern.app/extensions/chat-vectorization.md): The use of this extension does not guarantee a better chatting experience or improved memory of any sort. Only use if you understand all the implications of vector database utilization.
 - [Dynamic Audio](https://docs.sillytavern.app/extensions/dynamic-audio.md): This guide will walk you through setting up and customizing dynamic audio assets for your SillyTavern experience.

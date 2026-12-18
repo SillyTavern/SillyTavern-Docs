@@ -140,6 +140,24 @@ Most Text Completion models have a recommended "Instruct Template" (usually ment
 - No enforced moderation, unless required by the LLM vendor
 - [Website](https://openrouter.ai), [Setup Instructions](/Usage/API_Connections/OpenRouter.md)
 
+### Featherless
+
+- Serverless inference for thousands of open-weight models from Hugging Face, including roleplay and creative-writing finetunes
+- Flat-rate Chat subscription with unlimited requests, or pay-as-you-go credits
+- Does not log prompts or completions
+- Built into SillyTavern as a Text Completion source, with a model browser
+- Chat plans have a [concurrency limit](https://featherless.ai/docs/concurrency-limits). Extensions that make their own requests while you chat count toward it too
+- [Website](https://featherless.ai/), [Models](https://featherless.ai/models), [Plans](https://featherless.ai/docs/plans)
+
+**How to connect:**
+
+1. Create an API key in your [Featherless account settings](https://featherless.ai/account/api-keys).
+2. Select the 'Text Completion' API and 'Featherless' as the API type.
+3. Paste the key and click "Connect".
+4. Pick a model under 'Featherless Model Selection'. You can search, sort, and filter by Top / New and by model class.
+
+*Featherless also works with Chat Completion. Use the [Custom (OpenAI-compatible)](/Usage/API_Connections/openai.md#custom-openai-compatible-endpoint) source with the endpoint `https://api.featherless.ai/v1`.*
+
 ### DeepSeek
 
 - Provides access to the latest versions of very popular DeepSeek V3 (`deepseek-chat`) and DeepSeek R1 (`deepseek-reasoner`) models

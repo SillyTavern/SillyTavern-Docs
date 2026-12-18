@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850943060012">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850943125756">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,11 +38,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850943060012" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850943125756" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850943060012" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850943125756" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850943060012" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850943125756" data-turbo-eval="false" defer></script>
 
     <style>
         a {
@@ -341,6 +341,23 @@ Below is a description of their respective strengths, weaknesses, and use cases.
 <li>No enforced moderation, unless required by the LLM vendor</li>
 <li><a href="https://openrouter.ai">Website</a>, <a href="openrouter/">Setup Instructions</a></li>
 </ul>
+<h3 id="featherless">Featherless</h3>
+<ul>
+<li>Serverless inference for thousands of open-weight models from Hugging Face, including roleplay and creative-writing finetunes</li>
+<li>Flat-rate Chat subscription with unlimited requests, or pay-as-you-go credits</li>
+<li>Does not log prompts or completions</li>
+<li>Built into SillyTavern as a Text Completion source, with a model browser</li>
+<li>Chat plans have a <a href="https://featherless.ai/docs/concurrency-limits">concurrency limit</a>. Extensions that make their own requests while you chat count toward it too</li>
+<li><a href="https://featherless.ai/">Website</a>, <a href="https://featherless.ai/models">Models</a>, <a href="https://featherless.ai/docs/plans">Plans</a></li>
+</ul>
+<p><strong>How to connect:</strong></p>
+<ol>
+<li>Create an API key in your <a href="https://featherless.ai/account/api-keys">Featherless account settings</a>.</li>
+<li>Select the &#x27;Text Completion&#x27; API and &#x27;Featherless&#x27; as the API type.</li>
+<li>Paste the key and click &quot;Connect&quot;.</li>
+<li>Pick a model under &#x27;Featherless Model Selection&#x27;. You can search, sort, and filter by Top / New and by model class.</li>
+</ol>
+<p><em>Featherless also works with Chat Completion. Use the <a href="openai/#custom-openai-compatible-endpoint">Custom (OpenAI-compatible)</a> source with the endpoint <code translate="no" v-pre>https://api.featherless.ai/v1</code>.</em></p>
 <h3 id="deepseek">DeepSeek</h3>
 <ul>
 <li>Provides access to the latest versions of very popular DeepSeek V3 (<code translate="no" v-pre>deepseek-chat</code>) and DeepSeek R1 (<code translate="no" v-pre>deepseek-reasoner</code>) models</li>
