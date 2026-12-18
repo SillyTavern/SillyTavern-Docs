@@ -1,11 +1,10 @@
 ---
-
 order: 10
 tags:
-[
-visual novel,
-vn,
-]
+    [
+        visual novel,
+        vn,
+    ]
 route: /usage/user-settings/visual-novel/
 ---
 
@@ -17,7 +16,7 @@ Visual Novel Mode is a special screen layout in SillyTavern that allows you to c
 
 ### Enabling Visual Novel Mode
 
-Visual Novel Mode comes built in with SillyTavern and can be toggled by going to _User Settings_ (User Settings Icon) and checking **Visual Novel Mode** below.
+Visual Novel Mode comes built in with SillyTavern and can be toggled by going to _User Settings_ (User Settings Icon) and checking **Visual Novel Mode**.
 
 ![User Settings](/static/vn/vn-mode-toggle.png)
 
@@ -59,7 +58,7 @@ Obtaining character sprites can be done by browsing the internet for existing sp
    !!!info
    Some bot creators may release their bots with a sprite pack (either within the same post or in a sprites channel). Search those posts if someone hasn't made sprites of the character you want already.
    !!!
-2. Ask Gemini/ChatGPT or have a AI image gen site generate a sprite set for you.
+2. Ask Gemini/ChatGPT or have an AI image generation site generate a sprite set for you.
    !!!warning
    For a six expression set this should be fine but making twenty-eight may take you a while on a free plan if you don't mind getting some generations and Photoshopping different generations together to make new expressions. It is suggested to get a paid plan for this.
    !!!
@@ -82,9 +81,9 @@ Obtaining character sprites can be done by browsing the internet for existing sp
 Prome requires you to disable the built-in [Character Expressions](../../extensions/Expression-Images.md) extension and have Visual Novel Mode [turned off](#disabling-visual-novel-mode). Forgetting to disable such may cause duplication of sprites and/or conflicting classifications between ST and Prome.
 !!!
 
-The Prome Visual Novel Extension is an endorsed third-party extension from Bronya Rand and Prometheus that enhances the visual novel experience in SillyTavern with it's own "Prome Stage" visual novel mode. Features as of Version 2.0.0 include:
+The Prome Visual Novel Extension is an endorsed third-party extension from Bronya Rand and Prometheus that enhances the visual novel experience in SillyTavern with its own "Prome Stage" visual novel mode. Features as of Version 2.0.0 include:
 
-- Built-in character / persona expression classifier supporting LLMs via your current LLM connection, **another LLM connection** or WebLLM or the local ST expression classifier (similar to the built-in Character Extensions extension).
+- Built-in character / persona expression classifier supporting LLMs via your current LLM connection, **another LLM connection** or WebLLM or the local ST expression classifier (similar to the built-in Character Expressions extension).
 - A Sprite Gallery to manage character sprites **and your own persona sprites**.
 - User Sprites
 - Letterbox Mode
@@ -101,4 +100,4 @@ and much much more!
 | :-------------------------------------------------------: | :----------------------------------------------------------------------: |
 | ![Sheld Hide](/static/vn/extensions/prome/sheld_hide.png) | ![Focus Mode w/ Darken Sprites](/static/vn/extensions/prome/defocus.png) |
 
-To install the Prome Visual Novel Extension, you can either install by going to `Download Extensions & Assets` and finding _Prome Visual Novel Extension_, or follow the installation instructions on the [Prome Visual Novel Extension](https://github.com/Bronya-Rand/Prome-VN-Extension?tab=readme-ov-file#installation-and-usage) Github page. Adjusting Prome's settings can be found either in _Extensions_ -> **Prome (Visual Novel Extension)**.
+To install the Prome Visual Novel Extension, you can either install by going to `Download Extensions & Assets` and finding _Prome Visual Novel Extension_, or follow the installation instructions on the [Prome Visual Novel Extension](https://github.com/Bronya-Rand/Prome-VN-Extension?tab=readme-ov-file#installation-and-usage) Github page. Adjusting Prome's settings can be found in _Extensions_ -> **Prome (Visual Novel Extension)**.

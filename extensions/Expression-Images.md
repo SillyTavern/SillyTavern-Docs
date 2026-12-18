@@ -5,7 +5,7 @@ route: /extensions/expression-images/
 # Character Expressions
 
 !!!danger Regarding the Prome Visual Novel Extension
-If you are using the Prome Visual Novel Extension (2.0.0+), you must disable this extension (as well as [Visual Novel Mode](../Usage/User_Settings/Visual-Novel.md)) and use it's own Character Expression system (labelled as "Expression Classifier"). Leaving this enabled will cause duplicate sprites and conflicting expression classifications. Either use Prome or disable it if you want to use this extension.
+If you are using the Prome Visual Novel Extension (2.0.0+), you must disable this extension (as well as [Visual Novel Mode](../Usage/User_Settings/Visual-Novel.md)) and use its own Character Expression system (labelled as "Expression Classifier"). Leaving this enabled will cause duplicate sprites and conflicting expression classifications. Either use Prome or disable it if you want to use this extension.
 !!!
 
 ## What is it?
