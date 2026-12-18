@@ -5,14 +5,15 @@ route: /usage/tools/
 templating: false
 ---
 
-# Tools and MCP
+# Tools, MCP and skills
 
-Tools let the model do things while it writes a reply: roll dice, search the web, read your notes, or ask you a question. They come from two places:
+Tools let the model do things while it writes a reply: roll dice, search the web, read your notes, or ask you a question. Skills tell it how to do a certain task well. They come from:
 
 * **Connections** to [MCP](https://modelcontextprotocol.io/) servers. MCP is an open standard, so the servers that work with other AI apps also work here.
-* **Extensions** that bring their own tools. See [Function Calling](/For_Contributors/Function-Calling.md) if you want to write one.
+* **Skills** that you add: instructions with files and sometimes scripts.
+* **Extensions** that bring their own tools, skills and connections. Their name is next to everything they bring. See [Function Calling](/For_Contributors/Function-Calling.md) if you want to write one.
 
-Both are in one list: click <i class="fa-solid fa-screwdriver-wrench"></i> **Tools** in the top bar.
+All of them are in one list: click <i class="fa-solid fa-screwdriver-wrench"></i> **Tools** in the top bar.
 
 ## Before you start
 
@@ -20,15 +21,23 @@ Tools need a Chat Completion API and a model that supports them. Then turn on **
 
 Below it you see how many tools every message carries, and about how many tokens they need.
 
+## In the chat
+
+Each tool call is one line in the message. Click it to see what the tool got and what it answered. Below the line you see what the tool made, like an image, a file to download, or a page you can use.
+
+* If a tool asks first, the question is in the message. Pick **Run once**, **Always allow** or **Don't run**.
+* Images of a tool also go to the model, if it can see images and you allow sending them in the AI Response Configuration panel.
+* A swipe starts the whole reply again, with all its tool calls. To keep the tool results and only write a new text, open the <i class="fa-solid fa-ellipsis"></i> menu of the message and click <i class="fa-solid fa-rotate-right"></i> **Write the answer again, keep the tool calls**.
+
 ## Choose what the model gets
 
-Each connection, and each tool of an extension, has one of these states:
+Each connection, each skill and each tool of an extension has one of these states:
 
 | State | What it does |
 |-------|--------------|
-| **Always on** | The model gets the tools with every message. |
-| **On demand** | The model gets only a short hint, and looks the tools up when it needs them. Good for servers with many tools. |
-| **Off** | The model does not know about the tools. |
+| **Always on** | The model gets the tools with every message. Of a skill it gets the name and the description. |
+| **On demand** | The model gets only a short hint, and searches when it needs something. Good for servers with many tools. |
+| **Off** | The model does not know about it. |
 
 You also choose how each tool may run:
 
@@ -44,9 +53,9 @@ The rule belongs to you, not to the server. Keep **Asks first** for tools that s
 
 ### Tools profiles
 
-A **tools profile** remembers which connections and tools are on. Set everything up the way you want it, then click <i class="fa-solid fa-file-circle-plus"></i> next to **Tools profile**.
+A **tools profile** remembers which connections, skills and tools are on. Set everything up the way you want it, then click <i class="fa-solid fa-file-circle-plus"></i> next to **Tools profile**.
 
-* A connection or tool that is newer than the profile is off in it, until you turn it on and save.
+* A connection, skill or tool that is newer than the profile is off in it, until you turn it on and save.
 * Rules are not part of a profile. A blocked tool stays blocked in all of them.
 * [Connection Profiles](/Usage/API_Connections/Connection-Profiles.md) can remember the tools profile too. An existing Connection Profile picks it up when you update it.
 
@@ -138,9 +147,62 @@ As an example, this starts the official test server:
 These programs run on the computer with SillyTavern and have the same rights. They can read and change your files. Only add programs you trust.
 !!!
 
+### Pages from servers
+
+Some servers show a page instead of plain text, for example a chart, a form or a map (MCP Apps). It appears in the message, below the line of its tool. You can use it there, and it can tell the model what you did. When you open the chat again later, click **Open** to load the page.
+
+The page runs in a closed frame. It cannot read your chats, your settings or your keys. If it wants to use a tool, write a message or open a website, the rules of the connection apply or you are asked first. Pages cannot use your camera, microphone or location.
+
+## Skills
+
+A skill is a folder with instructions for a certain kind of task, for example how to write a campaign journal. It can also have more texts, templates and scripts. SillyTavern supports the open [Agent Skills](https://agentskills.io/) format, so skills made for other AI apps work here too.
+
+The model sees the name and the description of each skill. When one fits your request, it loads the instructions. From then on the skill is **in use in this chat**.
+
+### Add a skill
+
+1. Click **Add skill**.
+2. Enter where it is, or click **Upload a file**:
+    * A GitHub repository or a folder in it, for example `https://github.com/anthropics/skills`
+    * A website that offers skills
+    * A ZIP, `.skill` or `.tar.gz` file, or a single `SKILL.md`
+    * The full path of a folder on the computer that runs SillyTavern. Only admins can do this. Nothing is copied, so you can edit the skill there.
+3. Click **Find skills**, pick the ones you want and click **Add**.
+
+A skill you add this way is **Always on**. You can also put a folder with a `SKILL.md` into `data/<user-handle>/skills`. It is off until you turn it on.
+
+!!!warning
+A skill tells the model what to do, so read it before you use it. Click **View** to see the instructions and all files. What a skill "wants to use" is only information. It never allows anything by itself.
+!!!
+
+### Use a skill
+
+The model picks skills by itself. To use one right away, open it in the Tools menu and click **Use in this chat**, or write `/skill campaign-journal`. This also works with models that do not support tools, and with Text Completion.
+
+A skill in use stays in the prompt of this chat, even if you swipe or delete the message that loaded it. The top of the menu shows how many tokens it needs. **Stop using it** takes it out again. If you turn a skill **Off**, it is off everywhere, also in chats that use it.
+
+Skills from GitHub and from websites have an **Update** button. If the new version is worse, click **Back to the version before**.
+
+### Scripts of skills
+
+Some skills have scripts, for example to create a document. SillyTavern does not run them unless you set [`skills.allowScripts`](/Administration/config-yaml.md#skills-configuration) to `true` in `config.yaml` and restart. Only admins can run scripts.
+
+Then the skill shows two more rules, which both ask first:
+
+* **Run its scripts** is for the scripts that came with the skill.
+* **Run code the model writes** is for code that the model writes itself while it follows the skill.
+
+Files that a script makes appear in the message. Images are shown, other files can be downloaded. Scripts can also read the files that you attached in this chat. A script is stopped after 5 minutes.
+
+Python, JavaScript, Bash, PowerShell and Ruby work if they are installed on the computer that runs SillyTavern. SillyTavern does not install them, and it does not install packages that a script needs.
+
+!!!danger
+This is not a sandbox. Scripts have the same rights as SillyTavern. They can read, change and delete files and use the internet. Only allow scripts of people you trust.
+!!!
+
 ## Questions
 
-Tools can ask you something while a reply is written. The question appears above the chat input, with options to pick, a text field, or both. The reply goes on after your answer. **Skip** tells the tool that you do not want to answer, and stopping the reply closes the question.
+Tools can ask you something while a reply is written. The question appears in the message, at the place where the reply waits, with options to pick, a text field, or both. If you scrolled away, a button above the chat input brings you there. The reply goes on after your answer. **Skip** tells the tool that you do not want to answer, and stopping the reply closes the question.
 
 * **MCP servers** can ask for what they need, for example which file you mean. The name of the connection is above the question. A server can also ask you to open a page, for example to pay. Check the address before you open it, and never enter passwords or keys into a question.
 * **The model** can ask you by itself. Set **Ask the user** in the Tools menu to **Always on**. It is off by default.
@@ -149,8 +211,10 @@ Tools can ask you something while a reply is written. The question appears above
 
 | Command | What it does |
 |---------|--------------|
-| `/tools-state` | Gets or sets the state of a connection or tool, for example `/tools-state state=off Notion` |
+| `/tools-state` | Gets or sets the state of a connection, skill or tool, for example `/tools-state state=off Notion` |
 | `/tools-profile` | Gets or selects the tools profile |
+| `/skill` | Uses a skill in this chat, for example `/skill campaign-journal`. With `stop=true` it is no longer used. Returns the names of the skills in use |
+| `/swipe keepTools=true` | Writes a new reply after the last tool call, so no tool runs again |
 | `/tools-list` | Lists all tools |
 | `/tools-invoke` | Runs a tool |
 
@@ -162,6 +226,7 @@ Tools can ask you something while a reply is written. The question appears above
 | **Login not accepted** | The key or the client secret is wrong or has run out. Click **Edit** and enter a new one. |
 | **Not connected** | Open the connection to see the reason, then click **Try again**. |
 | The address is refused | Your server may only allow certain private addresses. See [Private Address Whitelisting](/Administration/config-yaml.md#private-address-whitelisting). |
+| A skill **cannot be used** | Open it to see the reason. Often its `SKILL.md` has no description. |
 | The model never uses a tool | Ask for it directly. Not every model is good at using tools, and many tools at once make it harder. |
 
 Servers that only support the old SSE transport do not work. Most services offer a newer address that usually ends in `/mcp`.

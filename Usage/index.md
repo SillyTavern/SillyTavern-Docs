@@ -112,7 +112,7 @@ Change the background image
 :::callout
 <i class="fa-solid fa-screwdriver-wrench fa-2xl fa-fw"></i> **[Tools](/Usage/tools.md)**
 
-Connect to MCP servers and choose what tools the AI can use
+Connect to MCP servers, add skills and choose what tools the AI can use
 :::
 
 :::callout

@@ -119,6 +119,8 @@ Downloadable extensions are mounted into the `/scripts/extensions/third-party` f
 * `dependencies` is an optional array of strings specifying other **extensions** that this extension depends on.
 * `generate_interceptor` is an optional string that specifies the name of a global function called on text generation requests.
 * `minimum_client_version` is an optional string that specifies the minimum SillyTavern version required for this extension to work.
+* `skills` is an optional array of folders with [skills](/For_Contributors/Function-Calling.md#bring-skills-with-your-extension) that the extension brings for the model.
+* `mcp_servers` is an optional object with [MCP connections](/For_Contributors/Function-Calling.md#bring-mcp-connections-with-your-extension) that the extension brings.
 * `hooks` is an optional object that specifies [lifecycle hook](#lifecycle-hooks) function names exported from the JS entry point module.
 
 ### Dependencies

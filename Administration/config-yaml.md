@@ -368,6 +368,15 @@ See [Tools and MCP](/Usage/tools.md) for how to connect to MCP servers.
 |---------|-------------|---------|-----------------|
 | `mcp.allowLocalPrograms` | Let admins add MCP servers that are programs on this computer. SillyTavern starts them with its own rights. Servers with a web address work without this | `false` | `true`, `false` |
 
+## Skills Configuration
+
+See [Skills](/Usage/tools.md#skills) for how to add and use them.
+
+| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `skills.allowScripts` | Let admins run the scripts of skills, and code the model writes for them, on this computer. They run with the rights of SillyTavern, without a sandbox | `false` | `true`, `false` |
+| `skills.allowFolders` | Let admins add skills from folders on this computer without copying them | `true` | `true`, `false` |
+
 ## [Server Plugins](/For_Contributors/Server-Plugins.md)
 
 | Setting | Description | Default | Permitted Values |

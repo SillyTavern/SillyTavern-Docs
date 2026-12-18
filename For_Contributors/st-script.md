@@ -651,7 +651,7 @@ Scripts can make requests to your currently connected LLM API using the followin
 - `/gen (prompt)` — generates text using the provided prompt for the selected character and including chat messages.
 - `/genraw (prompt)` — generates text using just the provided prompt, ignoring the current character and chat.
 - `/trigger` — triggers a normal generation (equivalent to clicking a "Send" button). If in group chat, you can optionally provide a 1-based group member index or a character name to have them reply, otherwise triggers a group round according to the group settings.
-- `/swipe` — triggers a swipe on the last character message.
+- `/swipe` — triggers a swipe on the last character message. With `keepTools=true`, the new reply goes on after the last [tool call](/Usage/tools.md) of the current one.
 - `/regenerate` — regenerates the last character message.
 - `/continue` — attempts to continue the last message.
 
