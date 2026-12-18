@@ -1359,11 +1359,11 @@ Extension settings are accessible to all other extensions and are stored in plai
 ```js
 // BAD - Don't do this!
 extensionSettings[MODULE_NAME].apiKey = 'secret_key_123';
-
-// NOTE: There is no secure way to store secrets in client-side extensions.
-// If you need to handle sensitive data, use server plugins instead.
-// See: https://docs.sillytavern.app/for-contributors/server-plugins/
 ```
+
+If your extension calls an API that needs a key, use [keyed provider requests](/For_Contributors/Provider-Integrations.md#call-the-api) (SillyTavern 1.20.0 or newer). The user saves the key in SillyTavern's key manager, and the server adds it to requests for that host. Your extension never sees it.
+
+The body can be JSON or text. File uploads and WebSocket connections are not supported. If a key can only be used in the browser, ask for it in each session and do not save it.
 
 **Sanitize user inputs**
 
