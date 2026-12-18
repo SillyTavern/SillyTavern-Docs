@@ -12,11 +12,13 @@ Extensions are a good place to work with an agent. You decide what it does and h
 
 ## Set it up
 
-1. Make a [separate copy of SillyTavern](index.md#keep-your-data-safe), so that the agent never sees your real data.
+1. Make a [separate copy of SillyTavern](index.md#use-a-separate-copy), so that the agent does not see your real data.
 2. Create the folder of your extension in `public/scripts/extensions/third-party/`, for example `third-party/My-Extension`. Make it its own Git repository with `git init`.
 3. Start the agent in the **main folder of the copy**, not in the folder of the extension. Only then does it find the guides, and the code it has to work with.
 
 Git ignores the `third-party` folder, so your extension does not get mixed up with SillyTavern.
+
+Does your extension need long chats or big lorebooks to be useful? You can also [develop it with your real data](index.md#use-your-real-data). A good way is to build it in the copy, and then install it in your own SillyTavern to try it.
 
 ## Start with a plan
 
@@ -32,11 +34,26 @@ Before you write code, tell me:
 - which events and context functions you will use
 - where the data is stored
 - what the smallest useful first version is
+- whether something is missing in SillyTavern itself
 
-Do not change any file outside of the extension folder.
+Keep the extension in its own folder. If SillyTavern is missing an event or a function,
+do not work around it. Tell me, and we decide together.
 ```
 
-The last line matters. A change to SillyTavern itself is gone with the next update. If an event or a function is missing, [propose it](contributing.md). Small additions like that are welcome.
+## When SillyTavern is missing something
+
+Sometimes there is no event for what you need, a function is not available to extensions, or a text cannot be translated. Agents then like to build a workaround. It works today, and breaks with an update or with another extension.
+
+**Help to add the missing part instead.** We are happy about small changes like these:
+
+- a new event, or more information in an existing one
+- a function or a hook that extensions can use
+- a missing translation
+- a fix for a bug that your extension ran into
+
+Your agent can prepare the change in your fork of SillyTavern, apart from your extension. Read it, try it, and make sure you can explain it. Then open the pull request. [Contribute to SillyTavern](contributing.md) shows how.
+
+Do not only change the files in your own copy. The change is gone with the next update, and nobody who installs your extension has it.
 
 ## What agents often get wrong
 
@@ -69,9 +86,10 @@ If other people will work on your extension, add an `AGENTS.md` to its repositor
 A UI extension for SillyTavern. It <what it does>.
 
 - To work on it, put this repository into `public/scripts/extensions/third-party/`
-  of a separate SillyTavern copy. Never use someone's real data.
+  of a separate SillyTavern copy. Use real data only if the person says so.
 - Read `AGENTS.md` and `.agents/skills/st-writing-extensions/SKILL.md` of SillyTavern first.
-- Do not change SillyTavern files.
+- Missing an event or a function in SillyTavern? Do not work around it. Suggest a small
+  change for SillyTavern, and prepare it only if the person agrees.
 - Settings are in `extensionSettings.my_extension`. Old settings have to keep working.
 - Test with: <the steps that show it works>
 ```

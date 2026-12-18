@@ -45,11 +45,13 @@ Does your tool only have a chat window, and no access to files? Give it the text
 
 An agent can read, change and delete every file it has access to. What it reads is usually sent to the company that runs the model.
 
-!!!warning Do not let an agent work in the SillyTavern folder you use every day
-Your `data` folder has your chats, your characters, and your API keys in `secrets.json`. Give the agent a separate copy of SillyTavern. It starts with empty data.
+!!!warning Your SillyTavern folder is private
+The `data` folder has your chats, your characters, and your API keys in `secrets.json`. If you are not sure what an agent will do, give it a separate copy of SillyTavern. It starts with empty data.
 !!!
 
-Set up the copy once:
+### Use a separate copy
+
+This is the best choice for most work, and always for changes to SillyTavern itself. Set it up once:
 
 ```sh
 git clone -b release https://github.com/SillyTavern/SillyTavern SillyTavern-dev
@@ -63,6 +65,15 @@ It opens at `http://127.0.0.1:8011`, next to your normal SillyTavern. To change 
 - Only copy characters and chats into it that you do not mind sharing with the agent.
 - Type API keys into SillyTavern yourself. Never paste them into the chat with the agent.
 - Read a command before you allow it, above all when it deletes something or touches a folder outside the copy.
+
+### Use your real data
+
+Some extensions are easier to build with the chats, characters and lorebooks you really use. You can do that, if you know what it means: the agent, and the company behind it, can see what it reads.
+
+1. **Make a backup first.** Open the user settings, select **Account**, then **Download Backup**.
+2. **Give the agent only the folder of your extension**, for example `data/default-user/extensions/My-Extension`, and not the whole SillyTavern folder. You try the extension in your own SillyTavern and tell the agent what you see. This way you have real data, and the agent does not read it.
+3. If it needs to see real data, copy the one chat or book it needs into that folder, and delete it afterwards. Do not commit it.
+4. Never give it `secrets.json`, and never let it run automated tests on your real data. They create and delete things.
 
 ## Work in small steps
 

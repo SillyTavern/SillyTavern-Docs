@@ -17,6 +17,7 @@ The rules for all contributions are in [CONTRIBUTING.md](https://github.com/Sill
 Agents write code quickly, for ideas that nobody will merge too. Check this first:
 
 - **Bug fixes** are always welcome. So are updates for what SillyTavern already supports.
+- **Small additions for extensions** are very welcome too: a missing event, a hook, a function in the context, or a translation.
 - **A new API provider** almost never becomes part of SillyTavern. Use **Custom (OpenAI-compatible)**, or write a [provider extension](../Provider-Integrations.md).
 - **Big features, changes to macros, and new dependencies** need an issue first, so that we can agree on the idea.
 - **A feature that only some people want** is often better as an [extension](extensions.md).
@@ -25,7 +26,7 @@ Agents write code quickly, for ideas that nobody will merge too. Check this firs
 
 ## Work on it
 
-1. Fork SillyTavern, clone your fork into a [separate folder](index.md#keep-your-data-safe), and start a new branch from `staging`.
+1. Fork SillyTavern, clone your fork into a [separate folder](index.md#use-a-separate-copy), and start a new branch from `staging`.
 2. Let the agent find the cause before it fixes anything:
 
    ```text
@@ -47,6 +48,8 @@ One pull request does one thing. The soft limit is **200 changed lines of code**
 Agents like to clean up other code on the way, or to add options nobody asked for. Have that removed. If the change is still too big, ask for a plan to split it, where every part works on its own.
 
 ## Before you open it
+
+**You open the pull request, not the agent on its own.** It can prepare everything, and it can open the pull request for you after you have read the result and said yes. It should never do that in the background.
 
 Read the whole diff yourself. For each part, ask: do I know why this is here? If not, ask the agent, or take it out.
 
