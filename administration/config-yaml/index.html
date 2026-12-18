@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850942953618">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850943060012">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,12 +38,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850942953618" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850943060012" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850942953618" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850943060012" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850942953618" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850942953618" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850943060012" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850943060012" defer></script>
 
     <style>
         a {
@@ -1370,7 +1370,7 @@ Start.bat --port 8000 --listen false</code></pre>
 <h2 id="performance-configuration">Performance Configuration</h2>
 <retype-table copy-text="| Setting | Description | Default | Permitted Values |
 |---------|-------------|---------|------------------|
-| `performance.lazyLoadCharacters` | Lazy-load character data | `true` | `true`, `false` |
+| `performance.lazyLoadCharacters` | Lazy-load character data | `false` | `true`, `false` |
 | `performance.useDiskCache` | Enable disk caching for character cards | `true` | `true`, `false` |
 | `performance.memoryCacheCapacity` | Maximum memory cache capacity | `100mb` | Human-readable size (e.g., `100mb`, `1gb`) |
 | `performance.requestCompression.enabled` | Enable gzip compression for client requests with large payloads (e.g. settings or chat saves) | `false` | `true`, `false` |
@@ -1391,7 +1391,7 @@ Start.bat --port 8000 --listen false</code></pre>
 <tr>
 <td><code translate="no" v-pre>performance.lazyLoadCharacters</code></td>
 <td>Lazy-load character data</td>
-<td><code translate="no" v-pre>true</code></td>
+<td><code translate="no" v-pre>false</code></td>
 <td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
 </tr>
 <tr>
