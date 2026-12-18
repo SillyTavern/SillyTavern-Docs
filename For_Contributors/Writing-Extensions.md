@@ -1251,6 +1251,27 @@ const checkboxValue = popup.inputResults?.get('my_checkbox');
 | `POPUP_TYPE.DISPLAY` | Content-only popup with a close button |
 | `POPUP_TYPE.CROP` | Image cropping popup |
 
+### Popup events
+
+Available since SillyTavern 1.20.0. `POPUP_OPENED` fires when a popup opens, and `POPUP_CLOSED` when it was answered and is gone. Both receive the `Popup` object, so you can read it, or answer it like a click would:
+
+```js
+const { eventSource, event_types, POPUP_TYPE } = SillyTavern.getContext();
+
+eventSource.on(event_types.POPUP_OPENED, (popup) => {
+    if (popup.type === POPUP_TYPE.CONFIRM) {
+        console.log('A confirmation is open:', popup.content.textContent);
+        // popup.completeAffirmative() would confirm it, popup.completeNegative() would decline it
+    }
+});
+
+eventSource.on(event_types.POPUP_CLOSED, (popup) => {
+    console.log('Answered with', popup.result, popup.value);
+});
+```
+
+The events fire for all popups, also those of SillyTavern and other extensions. Only answer popups that you know.
+
 ### Toast notifications
 
 For lightweight feedback, use `toastr` (globally available):
@@ -1261,6 +1282,32 @@ toastr.error('Failed to connect to API');
 toastr.warning('This feature is experimental');
 toastr.info('Processing...');
 ```
+
+## Action buttons
+
+Available since SillyTavern 1.20.0. `actions.register` adds a button to the extensions (wand) menu, to every message, or beside the chat input. You don't need to know the containers and classes of the page.
+
+```js
+const { actions } = SillyTavern.getContext();
+
+const action = actions.register('my-extension:summarize', {
+    place: 'message',
+    label: 'Summarize',
+    icon: 'fa-list',
+    run: ({ messageId }) => console.log('Summarize message', messageId),
+});
+
+// Remove the button again
+action.unregister();
+```
+
+* The ID must be unique among all extensions, so start it with the name of yours.
+* `place`: `'wand'`, `'message'` or `'input'`.
+* `label`: the text in the wand menu, and the tooltip in the other places.
+* `icon`: a [Font Awesome](https://fontawesome.com/search?ic=free) class. Optional.
+* `run`: called when the button is used. Message actions receive the `messageId`.
+
+`actions.list(place)` returns the buttons that are there right now, as `{ id, label, icon, element, run }`. It includes buttons that extensions added to the page themselves, with `id` set to `null`. For messages, pass the message: `actions.list('message', { messageId: 0 })`. The message has to be displayed in the chat.
 
 ## Data bank scrapers
 
