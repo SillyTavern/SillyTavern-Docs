@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850828099087">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850942933198">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,11 +38,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../favicon.ico" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850828099087" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850942933198" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850828099087" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850942933198" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850828099087" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850942933198" data-turbo-eval="false" defer></script>
 
     <style>
         a {
@@ -1186,13 +1186,17 @@ Treats not existing variables, null variables and empty variables as the same.</
 | `{{decvar::name}}` | Decrement local variable by 1 and return new value |
 | `{{hasvar::name}}` | Check if a local variable exists (returns &quot;true&quot; or &quot;false&quot;) |
 | `{{deletevar::name}}` | Delete a local variable |
+| `{{getvarkey::name::key}}` | Gets a value at a specific key or index in a local object or array variable. |
+| `{{setvarkey::name::key::value}}` | Sets a value at a specific key or index in a local object or array. If the variable does not exist, it will be created based on the type of the key. |
 | `{{getglobalvar::name}}` | Get global variable value |
 | `{{setglobalvar::name::value}}` | Set global variable |
 | `{{addglobalvar::name::value}}` | Add value to global variable (numeric or string append) |
 | `{{incglobalvar::name}}` | Increment global variable by 1 and return new value |
 | `{{decglobalvar::name}}` | Decrement global variable by 1 and return new value |
 | `{{hasglobalvar::name}}` | Check if a global variable exists (returns &quot;true&quot; or &quot;false&quot;) |
-| `{{deleteglobalvar::name}}` | Delete a global variable |">
+| `{{deleteglobalvar::name}}` | Delete a global variable |
+| `{{getglobalvarkey::name::key}}` | Gets a value at a specific key or index in a global object or array variable. |
+| `{{setglobalvarkey::name::key::value}}` | Sets a value at a specific key or index in a global object or array. If the variable does not exist, it will be created based on the type of the key. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -1231,6 +1235,14 @@ Treats not existing variables, null variables and empty variables as the same.</
 <td>Delete a local variable</td>
 </tr>
 <tr>
+<td><code translate="no" v-pre>{{getvarkey::name::key}}</code></td>
+<td>Gets a value at a specific key or index in a local object or array variable.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>{{setvarkey::name::key::value}}</code></td>
+<td>Sets a value at a specific key or index in a local object or array. If the variable does not exist, it will be created based on the type of the key.</td>
+</tr>
+<tr>
 <td><code translate="no" v-pre>{{getglobalvar::name}}</code></td>
 <td>Get global variable value</td>
 </tr>
@@ -1257,6 +1269,14 @@ Treats not existing variables, null variables and empty variables as the same.</
 <tr>
 <td><code translate="no" v-pre>{{deleteglobalvar::name}}</code></td>
 <td>Delete a global variable</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>{{getglobalvarkey::name::key}}</code></td>
+<td>Gets a value at a specific key or index in a global object or array variable.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>{{setglobalvarkey::name::key::value}}</code></td>
+<td>Sets a value at a specific key or index in a global object or array. If the variable does not exist, it will be created based on the type of the key.</td>
 </tr>
 </tbody>
 </table>
