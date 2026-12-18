@@ -37,6 +37,7 @@ RegEx is often used to apply a find-replace function on certain words in the cha
 - The buttons at the top are used to make a new script.
   - 'Global' scripts will apply to all characters and will be saved into `settings.json`.
   - 'Scoped' scripts will only apply to the currently active character, and will be saved into the character card's data.
+  - 'Preset' scripts are saved in the current settings preset and only available while it is selected.
 - 'Import' lets you import RegEx scripts which were exported from another instance of SillyTavern.
 
 Below this is a list of your scripts with some action buttons.
@@ -47,6 +48,16 @@ Below this is a list of your scripts with some action buttons.
 - 'Move to scoped' (down arrow) will convert a global script to a scoped script and apply it to the current character. In reverse (up arrow), it would convert a scoped script to global.
 - 'Export' will cause your browser to download an exported `.json` file of the Script, which can then be shared and imported into another instance of SillyTavern.
 - 'Delete' (trashcan) deletes the script.
+
+### Regex Presets
+
+**Regex Presets** save which scripts are enabled and in which order, so you can switch between groups of scripts. Use the buttons next to the dropdown to create, update, re-apply, or delete a preset. [Connection Profiles](/Usage/API_Connections/Connection-Profiles.md) can save the selected preset too.
+
+The `/regex-preset` command selects a preset by name or ID. Without an argument, it returns the ID of the current preset. The command waits until the chat is reloaded. Use `await=false` to continue right away.
+
+```stscript
+/regex-preset My Preset
+```
 
 ## RegEx Editor
 

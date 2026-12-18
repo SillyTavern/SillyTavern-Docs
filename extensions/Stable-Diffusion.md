@@ -36,11 +36,13 @@ Most common Stable Diffusion generation settings are customizable within the Sil
 | [Cloudflare Workers AI](https://www.cloudflare.com/developer-platform/products/workers-ai/)       | Cloud, paid, various models with vision capabilities                                            |
 | [Chutes](https://chutes.ai/)                                                                      | Cloud                                                                                           |
 | [ComfyUI](https://github.com/comfyanonymous/ComfyUI)                                              | Local, open source (GPL3), free of charge, see [ComfyUI Configuration](#comfyui-configuration). |
+| Custom (OpenAI-compatible)                                                                        | Local or cloud, any server with an OpenAI-compatible image route. See [Custom (OpenAI-compatible)](#custom-openai-compatible). |
 | [Draw Things](https://drawthings.ai/)                                                             | Local, Mac/iOS, free of charge                                                                  |
 | [Electron Hub](https://electronhub.ai/)                                                           | Cloud, paid                                                                                     |
 | [FAL.AI](https://fal.ai/)                                                                         | Cloud, paid                                                                                     |
 | [Google AI Studio](https://aistudio.google.com/) / [Google Vertex AI](https://cloud.google.com/vertex-ai) | Cloud, paid. Imagen model series. AI Studio supports less models.                       |
 | [HuggingFace Serverless](https://huggingface.co/docs/api-inference/index)                         | Cloud, free of charge                                                                           |
+| [MiniMax](https://www.minimax.io/)                                                                | Cloud, paid. Uses the same API key as the MiniMax chat and TTS sources.                         |
 | [NanoGPT](https://nano-gpt.com/)                                                                  | Cloud, paid                                                                                     |
 | [NovelAI Diffusion](https://novelai.net/)                                                         | Cloud, requires an active subscription                                                          |
 | [OpenAI](https://platform.openai.com/)                                                            | Cloud, paid                                                                                     |
@@ -227,6 +229,22 @@ You can also switch between styles using the `/imagine-style` command (or `/sd-s
 Generated images inserted into the chat are hidden in the main API prompts by default, but this can be overriden individually per generation initiator ("Magic wand" icon, slash command, interactive mode). This can be used for making the experience more immersive by letting the characters "acknowledge" the images. Multimodal models in Chat Completions API may also 'see' the images if "Send inline images" is enabled.
 
 A text message can be customized by changing the "Chat Message Template" under Image Prompt Templates. All regular macros can be used in this template, plus a special `{{prompt}}` macro to specify where the image prompt will be added.
+
+## Custom (OpenAI-compatible)
+
+Connects to any server that supports the OpenAI image route (`/v1/images/generations`), for example KoboldCpp.
+
+1. Select **Custom (OpenAI-compatible)** as the source.
+2. Enter the **Endpoint Base URL** including `/v1`, for example `http://localhost:5001/v1`.
+3. Set an **API Key** if the server needs one.
+4. Select a model. If the server does not list its models, set the model in **Additional Parameters**.
+
+**Additional Parameters** takes a YAML object that is added to the request. Its values overwrite the ones SillyTavern sends:
+
+```yaml
+model: my-image-model
+quality: hd
+```
 
 ## ComfyUI Configuration
 
