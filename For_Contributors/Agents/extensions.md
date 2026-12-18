@@ -63,7 +63,7 @@ Do not only change the files in your own copy. The change is gone with the next 
 | It watches the page to guess what is going on | Use an event |
 | It only works with one API | Use `generateRaw()` or `generateQuietPrompt()`, and test a Chat Completion and a Text Completion connection |
 | It saves a lot of data in the extension settings | Use files. Settings are loaded and saved as a whole, again and again |
-| It saves an API key in the extension settings | Never do this. Every extension can read them |
+| It saves an API key in the extension settings | Never do this. Every extension can read them. Use [`providerRequests`](../Provider-Integrations.md#call-the-api), or ask for the key in each session and do not save it |
 | It forgets group chats, swipes, or changing the chat | Test each of them |
 | It puts text from a character or a model into the page as HTML | Escape or sanitize it first |
 
