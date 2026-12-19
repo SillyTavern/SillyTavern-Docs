@@ -53,14 +53,17 @@ None of the arguments are required. If you don't provide them, SillyTavern will 
 | `--listen`                      | Makes SillyTavern listen on all network interfaces                   | boolean  |
 | `--whitelist`                   | Enables whitelist mode                                               | boolean  |
 | `--basicAuthMode`               | Enables basic authentication                                         | boolean  |
-| `--enableIPv4`                  | Enables the IPv4 protocol                                            | boolean  |
-| `--enableIPv6`                  | Enables the IPv6 protocol                                            | boolean  |
+| `--enableIPv4`                  | Enables the IPv4 protocol (`true`, `false` or `auto`)                | string   |
+| `--enableIPv6`                  | Enables the IPv6 protocol (`true`, `false` or `auto`)                | string   |
 | `--listenAddressIPv4`           | Specifies the IPv4 address to listen on                              | string   |
 | `--listenAddressIPv6`           | Specifies the IPv6 address to listen on                              | string   |
 | `--dnsPreferIPv6`               | Prefers IPv6 for DNS                                                 | boolean  |
+| `--enableKeepAlive`             | Enables HTTP/HTTPS keep-alive                                        | boolean  |
+| `--heartbeatInterval`           | Sets the heartbeat file interval in seconds (0 to disable)           | number   |
 | `--ssl`                         | Enables SSL                                                          | boolean  |
 | `--certPath`                    | Sets the path to your certificate file                               | string   |
 | `--keyPath`                     | Sets the path to your private key file                               | string   |
+| `--keyPassphrase`               | Sets the passphrase for your private key                             | string   |
 | `--browserLaunchEnabled`        | Automatically launches SillyTavern in the browser                    | boolean  |
 | `--browserLaunchHostname`       | Sets the browser launch hostname                                     | string   |
 | `--browserLaunchPort`           | Overrides the port for browser launch                                | string   |
@@ -104,7 +107,7 @@ See more about using environment variables in the [Node.js documentation](https:
 | `dataRoot` | Root directory for user data storage (standalone mode only) | `./data` | Any valid directory path |
 | `skipContentCheck` | Skip checks for new default content | `false` | `true`, `false` |
 | `enableDownloadableTokenizers` | Enable on-demand tokenizer downloads | `true` | `true`, `false` |
-| `whitelistImportDomains` | List of trusted domains for importing web-hosted character cards and assets | [See here](https://github.com/SillyTavern/SillyTavern/blob/d118eee014330c37978cc0226f4ca74a1f321eea/default/config.yaml#L220) | Array of strings |
+| `whitelistImportDomains` | List of trusted domains for importing web-hosted character cards and assets. Redirects are only followed to domains on this list | `["cdn.discordapp.com", "files.catbox.moe", "raw.githubusercontent.com"]` | Array of strings |
 
 ## Logging Configuration
 
@@ -175,6 +178,8 @@ This is an additional layer of security to prevent Server-Side Request Forgery (
 **By default (`auto`) the filter turns on when the server listens on the network or user accounts are enabled, and stays off for a local single-user setup.** Before this setting was called `mode`, it was `privateAddressWhitelist.enabled` and off by default; existing configs are switched to `auto` once on update.
 !!!
 
+In Docker, `auto` also allows the host (`host.docker.internal`) and the networks of the container, so that backends on the host or in another container of the same network keep working. This does not include the networks of the host itself if the container uses `network_mode: host`. Set `mode` to `true` to allow only the addresses in `allowedRanges`.
+
 | Setting | Description | Default | Permitted Values |
 |---------|-------------|---------|-----------------|
 | `privateAddressWhitelist.mode` | When to filter private addresses: `auto` turns it on for listen mode or user accounts | `auto` | `auto`, `true`, `false` |
@@ -218,7 +223,7 @@ If using basic auth behind a tunneled connection (e.g., Cloudflare Tunnel), make
 | `basicAuthUser.password` | Basic auth password | `"password"` | Any string |
 | `enableUserAccounts` | Enable multi-user mode | `false` | `true`, `false` |
 | `enableDiscreetLogin` | Hide the user list on the login screen | `false` | `true`, `false` |
-| `sessionTimeout` | User session timeout in seconds | `-1` (disabled) | Any number (-1 to disable, 0 for browser close, >0 for timeout) |
+| `sessionTimeout` | User session timeout in seconds. With a positive number, a session ends after this time without activity. An open SillyTavern tab keeps it active | `-1` (disabled) | Any number (-1 to disable, 0 for browser close, >0 for timeout) |
 | `perUserBasicAuth` | Use account credentials for basic auth | `false` | `true`, `false` |
 
 ### SSO Auto-Login
@@ -246,6 +251,7 @@ For example, to disable login rate limiting, set `rateLimiting.accountsLoginMaxA
 | `rateLimiting.preferRealIpHeader` | Use IP from headers configured in the [Forwarded Headers Configuration](#forwarded-headers-configuration) instead of the socket IP for rate limiting | `false` | `true`, `false` |
 | `rateLimiting.accountsLoginMaxAttempts` | Maximum login attempts for user accounts before temporary lockout (1 minute) | `5` | Any positive integer, or `0` |
 | `rateLimiting.accountsRecoverMaxAttempts` | Maximum password recovery attempts before temporary lockout (5 minutes) | `5` | Any positive integer, or `0` |
+| `rateLimiting.accountsResetMaxAttempts` | Maximum account reset attempts before temporary lockout (5 minutes) | `5` | Any positive integer, or `0` |
 | `rateLimiting.basicAuthMaxAttempts` | Maximum basic auth attempts before temporary lockout (1 minute) | `5` | Any positive integer, or `0` |
 
 ## Request Proxy Configuration
@@ -271,6 +277,15 @@ Enabling a CORS proxy without proper security measures (e.g., IP, host, and priv
 | Setting | Description | Default | Permitted Values |
 |---------|-------------|---------|-----------------|
 | `enableCorsProxy` | Enable CORS proxy middleware | `false` | `true`, `false` |
+
+!!!info For extension developers
+Requests through `/proxy/` other than `GET` need the CSRF token, like all other requests to the SillyTavern server. Use `getRequestHeaders()` from the context. The token is not passed on to the target.
+
+```js
+const { getRequestHeaders } = SillyTavern.getContext();
+await fetch('/proxy/https://example.com/api', { method: 'POST', headers: getRequestHeaders(), body: JSON.stringify(data) });
+```
+!!!
 
 ## CORS Configuration
 
@@ -399,6 +414,18 @@ See [Skills](/Usage/Tools/skills.md) for how to add and use them.
 
 ## [API Integration Settings](/Usage/API_Connections/index.md)
 
+### Request Header Overrides
+
+`requestOverrides` sets custom request headers for certain hosts. It applies to the KoboldAI and Text Completion APIs. Default: `[]`. Include the port in the host if it is not 80 or 443.
+
+```yaml
+requestOverrides:
+  - hosts:
+      - 127.0.0.1:5001
+    headers:
+      X-Custom-Header: value
+```
+
 ### OpenAI Configuration
 
 | Setting | Description | Default | Permitted Values |
@@ -432,7 +459,7 @@ See: [Prompt Caching](https://platform.claude.com/docs/en/build-with-claude/prom
 | Setting | Description | Default | Permitted Values |
 |---------|-------------|---------|-----------------|
 | `claude.enableSystemPromptCache` | Enable system prompt caching | `false` | `true`, `false` |
-| `claude.cachingAtDepth` | Enable message history caching | `-1` | `-1` (disabled), `0` or positive integer |
+| `claude.cachingAtDepth` | Enable message history caching. Also applies to Claude models on OpenRouter, Electron Hub and NanoGPT (NanoGPT since 1.20.0) | `-1` | `-1` (disabled), `0` or positive integer |
 | `claude.extendedTTL` | Use 1h TTL instead of the default 5m. Note that this also increases the cost of the request. | `false` | `true`, `false` |
 | `claude.enableAdaptiveThinking` | Enables adaptive thinking for supported models (Opus 4.6+). Disable to enforce legacy thinking mode (with thinking budget). See: [Adaptive Thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking) | `false` | `true`, `false` |
 
@@ -444,6 +471,12 @@ See: [Prompt Caching](https://platform.claude.com/docs/en/build-with-claude/prom
 | `gemini.thoughtSignatures` | Adds thought signatures to requests (if available). Only for Gemini 3 and above | `true` | `true`, `false` |
 | `gemini.enableSystemPromptCache` | Enables caching of the system prompt (OpenRouter only) | `false` | `true`, `false` |
 | `gemini.image.personGeneration` | See: <https://ai.google.dev/gemini-api/docs/imagen#imagen-configuration> | `allow_adult` | `dont_allow`, `allow_adult`, `allow_all` |
+
+### NanoGPT Configuration
+
+| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `nanogpt.useDirectApi` | Use the [direct API host](https://docs.nano-gpt.com/api-reference/miscellaneous/api-hosts) for larger requests and longer inference. Keep it off on IPv6-only networks | `false` | `true`, `false` |
 
 ### DeepL Configuration
 

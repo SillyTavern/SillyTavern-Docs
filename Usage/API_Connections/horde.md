@@ -41,6 +41,16 @@ This means you may have to wait a long time for a reply.
 To reduce wait times, follow the tips down below.
 !!!
 
+## Sampler Settings
+
+Since SillyTavern 1.20.0, these settings are also available for AI Horde in the **<i class="fa-solid fa-sliders"></i> AI Response Configuration** panel:
+
+- **Smoothing Factor** - see [Smoothing Factor](/Usage/Common-Settings.md#smoothing-factor). Set to 0 to disable.
+- **Dynamic Temp. Range** and **Dynamic Temp. Exponent** - see [Dynamic Temperature](/Usage/Common-Settings.md#dynamic-temperature). Unlike other backends, the range is a single value. Set it to 0 to disable.
+- **Singleline** - removes everything after the first line of the response.
+
+The panel shows the same settings for KoboldAI Classic, but only **Singleline** has an effect there.
+
 ## Tips
 
 - [Register an account on the Horde website](https://aihorde.net/register) then add your Horde key into the SillyTavern Horde API Key box.

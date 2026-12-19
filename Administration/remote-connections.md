@@ -174,7 +174,7 @@ Save the file and restart SillyTavern if it was already running. You should be p
 
 ### Private address whitelisting
 
-While making outbound HTTP requests to addresses in the private IP ranges (e.g., `192.168.x.x`, `10.x.x.x`) from the server is allowed by default, you can restrict access to specific private addresses using the whitelist configuration. This is recommended when you have a private API running on your local network that you want to allow ST to access, but you want to prevent ST from accessing other devices on the local network.
+You can control which addresses in the private IP ranges (e.g., `192.168.x.x`, `10.x.x.x`) the SillyTavern server may send requests to. This is useful when you have a private API running on your local network that SillyTavern should use, while other devices on the network should stay out of reach.
 
 #### What is considered a "private address"?
 
@@ -193,6 +193,8 @@ privateAddressWhitelist:
 ```
 
 If a backend on another machine in your network (for example KoboldCpp, Ollama or ComfyUI at `192.168.x.x`) stops working, add its address to `allowedRanges` as shown below.
+
+The filter also applies when extensions are installed or updated. While it is on, extension repositories must use an `http://` or `https://` address. If your git server is in your private network, add its address to `allowedRanges` too.
 
 #### Add private addresses to the whitelist
 
