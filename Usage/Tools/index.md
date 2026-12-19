@@ -11,11 +11,17 @@ Tools let the model do things while it writes a reply: roll dice, search the web
 
 * **Connections** to [MCP servers](/Usage/Tools/mcp.md). MCP is an open standard, so the servers that work with other AI apps also work here.
 * [**Skills**](/Usage/Tools/skills.md) that you add: instructions with files and sometimes scripts.
-* **Extensions** that bring their own tools, skills and connections. Their name is next to everything they bring. See [Function Calling](/For_Contributors/Function-Calling.md) if you want to write one.
+* **Extensions** that bring their own tools, skills and connections. See [Function Calling](/For_Contributors/Function-Calling.md) if you want to write one.
 
 All of them are in one list: click <i class="fa-solid fa-screwdriver-wrench"></i> **Tools** in the top bar.
 
 ![The Tools menu with two connections, a skill and the tools of extensions](/static/tools/menu.png)
+
+The mark next to each name shows where it is from, like for slash commands and macros:
+
+* <i class="fa-solid fa-user"></i> You added it.
+* <i class="fa-solid fa-cubes"></i> It belongs to an extension, whose name is next to it. Built-in extensions are green, others are orange.
+* The SillyTavern logo: it is a part of SillyTavern.
 
 ## Before you start
 
@@ -60,20 +66,22 @@ You also choose how each tool may run:
 |------|--------------|
 | **Runs freely** | The tool runs without a question. |
 | **Asks first** | You see what the tool is about to do and can refuse. This is the default for tools of MCP servers. |
-| **Blocked** | The tool never runs, and the model does not get it. |
+| **Off** | The tool never runs, and the model does not know about it. |
+
+To change a whole connection at once, use **All tools** above its list.
 
 !!! Note
 The rule belongs to you, not to the server. Keep **Asks first** for tools that send, change or delete something.
 !!!
 
-What you allowed is for this one server. If the connection leads to another server later, for example because you changed its address, its tools ask again. What is blocked stays blocked.
+What you allowed is for this one server. If the connection leads to another server later, for example because you changed its address, its tools ask again. What is off stays off.
 
 ### Save tokens
 
 Every tool that is **Always on** goes to the model with every message, even if it is not used. A server with many tools can need thousands of tokens. The top of the Tools menu shows how many it is right now.
 
 * Set large connections to **On demand**. The model then looks up a tool when it needs one.
-* Set tools you never use to **Blocked**, so the rest of the connection stays small.
+* Set tools you never use to **Off**, so the rest of the connection stays small.
 * Save a tools profile for each use, for example one for stories and one for work.
 
 ### Tools profiles
@@ -81,7 +89,7 @@ Every tool that is **Always on** goes to the model with every message, even if i
 A **tools profile** remembers which connections, skills and tools are on. Set everything up the way you want it, then click <i class="fa-solid fa-file-circle-plus"></i> next to **Tools profile**.
 
 * A connection, skill or tool that is newer than the profile is off in it, until you turn it on and save.
-* Rules are not part of a profile. A blocked tool stays blocked in all of them.
+* Rules are not part of a profile. A tool whose rule is **Off** stays off in all of them.
 * [Connection Profiles](/Usage/API_Connections/Connection-Profiles.md) can remember the tools profile too. An existing Connection Profile picks it up when you update it.
 
 ## Questions
