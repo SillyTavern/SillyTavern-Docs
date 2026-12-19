@@ -164,6 +164,7 @@ The signals file belongs to a list and can be updated on its own, for example on
             "stars": 12,
             "trend": 3,
             "changed": "2027-01-20T10:00:00Z",
+            "version": "1.0.0",
             "release": { "tag": "1.0.0", "date": "2027-01-20T10:05:00Z" },
             "archived": false
         }
@@ -171,4 +172,4 @@ The signals file belongs to a list and can be updated on its own, for example on
 }
 ```
 
-`trend` is the number of stars gained in the last 30 days. Leave out what you do not know. SillyTavern then shows nothing, instead of a wrong zero.
+`trend` is the number of stars gained in the last 30 days. `version` is the current version in the `manifest.json` of the extension. If it is newer than the version of the answers, the library shows it next to them. Leave out what you do not know. SillyTavern then shows nothing, instead of a wrong zero.
