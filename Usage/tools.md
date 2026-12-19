@@ -15,15 +15,30 @@ Tools let the model do things while it writes a reply: roll dice, search the web
 
 All of them are in one list: click <i class="fa-solid fa-screwdriver-wrench"></i> **Tools** in the top bar.
 
+![The Tools menu with two connections, a skill and the tools of extensions](/static/tools/menu.png)
+
 ## Before you start
 
 Tools need a Chat Completion API and a model that supports them. Then turn on **Use in replies** at the top of the Tools menu. This is the same setting as "Enable function calling" in the AI Response Configuration panel.
 
 Below it you see how many tools every message carries, and about how many tokens they need.
 
+### Your first tool
+
+This takes about a minute and needs no account:
+
+1. Open the Tools menu and turn on **Use in replies**.
+2. Click **Add connection**, enter `https://mcp.deepwiki.com/mcp` as the **Address** and click **Connect**. DeepWiki answers questions about projects on GitHub.
+3. Ask in a chat: *Use DeepWiki to find out how macros work in SillyTavern/SillyTavern.*
+4. The message asks whether the tool may run. Click **Run once**.
+
+The model reads the result and answers you. If it does not use the tool, see [If something does not work](#if-something-does-not-work).
+
 ## In the chat
 
 Each tool call is one line in the message. Click it to see what the tool got and what it answered. Below the line you see what the tool made, like an image, a file to download, or a page you can use.
+
+![An opened tool call in a message, with what the tool got and what it answered](/static/tools/tool-call.png)
 
 * If a tool asks first, the question is in the message. Pick **Run once**, **Always allow** or **Don't run**.
 * Images of a tool also go to the model, if it can see images and you allow sending them in the AI Response Configuration panel.
@@ -112,7 +127,7 @@ Some services, like Google and GitHub, do not let unknown apps sign you in. You 
 1. Set **Login** to **Automatic** and open **More options**. You find the redirect address for your app there.
 2. Create an OAuth app on the website of the service and enter this redirect address. For Google, follow [their guide](https://docs.cloud.google.com/mcp/configure-mcp-ai-application).
 3. Copy the **Client ID** and the **Client secret** of the app into the form and connect.
-4. Click **Sign in**.
+4. Open the connection and click **Sign in**. Some servers, like those of Google, already show their tools before that, but the tools only work after you signed in.
 
 An address from Google is for example `https://bigquery.googleapis.com/mcp`.
 
@@ -212,8 +227,19 @@ This is not a sandbox. Scripts have the same rights as SillyTavern. They can rea
 
 Tools can ask you something while a reply is written. The question appears in the message, at the place where the reply waits, with options to pick, a text field, or both. If you scrolled away, a button above the chat input brings you there. The reply goes on after your answer. **Skip** tells the tool that you do not want to answer, and stopping the reply closes the question.
 
+![A question in a message, with two options and a text field](/static/tools/question.png)
+
 * **MCP servers** can ask for what they need, for example which file you mean. The name of the connection is above the question. A server can also ask you to open a page, for example to pay. Check the address before you open it, and never enter passwords or keys into a question.
 * **The model** can ask you by itself. Set **Ask the user** in the Tools menu to **Always on**. It is off by default.
+
+## Where it is stored
+
+Every user of your SillyTavern has their own connections, skills, logins and tools profiles. They are in the [data folder](/Administration/config-yaml.md#data-configuration) of the user:
+
+* `mcp.json` has the connections, without any keys or logins.
+* `secrets.json` has the keys and logins, together with your API keys. Never share this file.
+* `skills` has the skills you added. Those you linked from another folder stay there.
+* `settings.json` has the states, rules and tools profiles.
 
 ## Commands
 
@@ -235,6 +261,7 @@ Tools can ask you something while a reply is written. The question appears in th
 | **Not connected** | Open the connection to see the reason, then click **Try again**. |
 | The address is refused | Your server may only allow certain private addresses. See [Private Address Whitelisting](/Administration/config-yaml.md#private-address-whitelisting). |
 | A skill **cannot be used** | Open it to see the reason. Often its `SKILL.md` has no description. |
+| **The answer of the server is too large** | SillyTavern stops at 50 MB. Ask for less at once, for example one page instead of all. |
 | The model never uses a tool | Ask for it directly. Not every model is good at using tools, and many tools at once make it harder. |
 
 Servers that only support the old SSE transport do not work. Most services offer a newer address that usually ends in `/mcp`.

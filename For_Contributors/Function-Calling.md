@@ -114,7 +114,7 @@ registerFunctionTool({
 
 | Field | Required | Description |
 |-------|----------|-------------|
-| `name` | Yes | Unique identifier for the tool |
+| `name` | Yes | Unique identifier for the tool. If two tools have the same name, the one that was registered last is used, so start it with the name of your extension |
 | `displayName` | No | User-friendly display name shown in the UI |
 | `description` | Yes | Description sent to the LLM to explain what the tool does and when to use it |
 | `parameters` | Yes | JSON Schema defining the tool's input parameters |
