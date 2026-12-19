@@ -8,6 +8,8 @@ route: /for-contributors/function-calling/
 
 Function Calling allows adding dynamic functionality to your extensions by letting the LLM use structured data that you then can use to trigger a specific functionality of the extension.
 
+Users choose in the [Tools menu](/Usage/Tools/index.md) which tools the model gets and whether a tool has to ask first.
+
 ## Example use cases
 
 1. Query external APIs for additional information (news, weather, web search, etc.).
@@ -112,14 +114,103 @@ registerFunctionTool({
 
 | Field | Required | Description |
 |-------|----------|-------------|
-| `name` | Yes | Unique identifier for the tool |
+| `name` | Yes | Unique identifier for the tool. If two tools have the same name, the one that was registered last is used, so start it with the name of your extension |
 | `displayName` | No | User-friendly display name shown in the UI |
 | `description` | Yes | Description sent to the LLM to explain what the tool does and when to use it |
 | `parameters` | Yes | JSON Schema defining the tool's input parameters |
-| `action` | Yes | Function called when the LLM invokes the tool. Receives parsed parameters as an object. Can be async. Must return a string result (non-string values will be JSON-stringified). |
-| `formatMessage` | No | Function returning a string shown as a toast while the tool executes. Return an empty string to suppress the toast. |
+| `action` | Yes | Function called when the LLM invokes the tool. Receives the parsed parameters as an object, and [what the call can use](#what-the-action-can-use) as a second argument. Can be async. Must return a string result (non-string values will be JSON-stringified) or a [`ToolResult`](#show-images-files-or-html). |
+| `formatMessage` | No | Function returning the text that the line of the tool call shows while the tool runs. |
 | `shouldRegister` | No | Function returning a boolean; if `false`, the tool is excluded from the current request. If not provided, the tool is registered for every prompt. |
 | `stealth` | No | If `true`, the tool call result is not recorded to visible chat history and no follow-up generation is triggered |
+
+### What the action can use
+
+The second argument of `action` is an object with these properties:
+
+| Property | Description |
+|----------|-------------|
+| `ask` | Asks the user a question and waits for the answer |
+| `askForm` | Asks for several things at once, or to open a page |
+| `signal` | An [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal) that aborts when the user stops the reply. Pass it to `fetch` to cancel your requests |
+| `toolCallId` | ID of the call, or `null` if the model did not make it |
+
+### Ask the user something
+
+`ask` shows a question in the message while the reply waits:
+
+```js
+action: async ({ city }, { ask, signal }) => {
+    const unit = await ask({
+        question: `Which unit do you want for ${city}?`,
+        options: [
+            { value: 'celsius', label: 'Celsius' },
+            { value: 'fahrenheit', label: 'Fahrenheit', description: 'Used in the United States' },
+        ],
+    });
+    if (unit === null) {
+        return 'The user did not want to choose a unit.';
+    }
+    const response = await fetch(getWeatherUrl(city, unit), { signal });
+    return await response.text();
+},
+```
+
+| Field | Description |
+|-------|-------------|
+| `question` | What the user is asked |
+| `options` | What the user can pick: strings, or objects with `value`, `label` and `description`. Without options, the user gets a text field |
+| `multiple` | If `true`, the user can pick several options |
+| `freeText` | If `true`, the user can also write an own answer next to the options |
+| `placeholder` | Hint inside the text field |
+
+You get the `value` of the picked option or the text of the user. With `multiple`, you get an array. If the user skips the question, you get `null`. If the user stops the reply, `ask` throws and your tool ends.
+
+Use `askForm` if you need more than one answer:
+
+```js
+const { action, content } = await askForm({
+    message: 'Where do you want to go?',
+    fields: [
+        { name: 'city', type: 'text', label: 'City', required: true },
+        { name: 'days', type: 'number', label: 'Days', value: 3, limits: { min: 1, max: 14 } },
+        { name: 'how', type: 'choice', label: 'How', options: [{ value: 'train', label: 'Train' }, { value: 'ship', label: 'Ship' }] },
+        { name: 'hotel', type: 'boolean', label: 'Find a hotel too' },
+    ],
+});
+if (action === 'accept') {
+    console.log(content.city, content.days);
+}
+```
+
+| Field property | Description |
+|----------------|-------------|
+| `name` | Name of the value in `content` |
+| `type` | `text`, `number`, `boolean` or `choice` |
+| `label`, `description` | Texts for the user |
+| `required` | If `true`, the user has to answer it |
+| `value` | Answer to start with |
+| `options`, `multiple`, `freeText` | For `choice`, the same as for `ask` |
+| `placeholder`, `inputType`, `limits` | Hint, type and attributes of the input |
+
+`action` is `decline` if the user skips the question. Fields without an answer are missing in `content`. Set `url` instead of `fields` to ask the user to open a page.
+
+### Show images, files or HTML
+
+Return a `ToolResult` to show more than the line of the tool call. The model gets the text, the user also sees the blocks:
+
+```js
+const { ToolResult } = SillyTavern.getContext().tools;
+
+return new ToolResult('A map of the harbour.', {
+    blocks: [{ type: 'image', url: '/user/images/map.png', title: 'Harbour' }],
+});
+```
+
+| Block | Description |
+|-------|-------------|
+| `{ type: 'image', url, title }` | An image. If the model can see images and the user allows sending them, it gets the image too |
+| `{ type: 'file', url, name, size }` | A file to download. Upload it to `/api/files/upload` first. Only addresses that start with `/user/files/` work. The size is in bytes |
+| `{ type: 'html', html }` | HTML. It is sanitized like the HTML in messages |
 
 ### Unregister a function tool
 
@@ -131,10 +222,55 @@ const { unregisterFunctionTool } = SillyTavern.getContext();
 unregisterFunctionTool('get_weather');
 ```
 
+## Bring skills with your extension
+
+An extension can also bring [skills](/Usage/Tools/skills.md), which tell the model how to do a task. Put each one into its own folder with a `SKILL.md` in the [Agent Skills](https://agentskills.io/) format, and name the folders in your `manifest.json`:
+
+```json
+{
+    "display_name": "Harbour",
+    "js": "index.js",
+    "skills": ["skills/tide-tables"]
+}
+```
+
+The skills are on by default, like the tools of your extension, and have its name next to them in the Tools menu. The user can turn them off. They are gone when your extension is disabled. Their scripts follow the same rules as all others: they do not run unless the user allowed scripts in `config.yaml`.
+
+Tools and skills go well together: the tool does the work, and the skill tells the model when and how to use it.
+
+## Bring MCP connections with your extension
+
+If your extension works together with an [MCP server](/Usage/Tools/mcp.md#add-a-connection), name it in your `manifest.json`. Then the user does not have to enter its address:
+
+```json
+{
+    "display_name": "Harbour",
+    "js": "index.js",
+    "mcp_servers": {
+        "tides": {
+            "name": "Tide tables",
+            "url": "https://tides.example.com/mcp",
+            "login": "key"
+        }
+    }
+}
+```
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| `url` | Yes | Address of the server |
+| `name` | No | Name in the Tools menu. Default: the key of the entry |
+| `login` | No | How to log in: `auto` (default), `key` or `client`. These are the [kinds of login](/Usage/Tools/mcp.md#add-a-connection) in the menu |
+| `client_id`, `scope` | No | ID of your app at the login server, and the rights to ask for |
+
+The connection is off until the user turns it on, and its tools ask first. The user can enter a key or sign in, but not change the address. Never put a key or secret into the manifest, everybody can read it.
+
+If an update of your extension leads to another server, the user has to log in again. Extensions cannot bring servers that are programs, because those would run on the computer of the user.
+
 ## Tips and tricks
 
-1. Successful tool calls are saved as part of the visible chat history and displayed in the chat UI, so you can inspect the actual parameters and results. If that is not desirable, set `stealth: true` when registering the tool.
-2. To stylize or hide tool call messages with custom CSS, target the `toolCall` class on `.mes` elements, e.g. `.mes.toolCall { display: none; }` or `.mes.toolCall { opacity: 0.5; }`.
+1. Tool calls are saved with the message they belong to. Click the line of a tool call to see its parameters and result. If that is not desirable, set `stealth: true` when registering the tool.
+2. To stylize or hide tool calls with custom CSS, target the `tool_calls` class, e.g. `.tool_calls { display: none; }`. Chats from older versions have separate messages for tool calls, which have the `toolCall` class: `.mes.toolCall { opacity: 0.5; }`.
 3. Write clear, specific descriptions for your tools — the LLM uses these to decide when and how to call them. Include guidance on when the tool should be used.
 4. Keep the parameter schema simple and well-documented. Each property's `description` helps the LLM fill in the correct values.
 5. Tool calls have a recursion limit (default: 5 rounds). If the LLM keeps calling tools repeatedly, execution will stop after the limit is reached.
