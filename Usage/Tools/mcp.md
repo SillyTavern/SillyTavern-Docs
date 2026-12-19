@@ -103,7 +103,7 @@ These programs run on the computer with SillyTavern and have the same rights. Th
 
 If SillyTavern runs in [Docker](/Installation/Docker.md), "your computer" is the container:
 
-* **A server outside of the container**: `127.0.0.1` does not reach it. With Docker Desktop, use `http://host.docker.internal:3001/mcp` instead. SillyTavern blocks private addresses in Docker by default, so the connection shows the address it blocked. Add this address to `allowedRanges`, see [Private Address Whitelisting](/Administration/config-yaml.md#private-address-whitelisting).
+* **A server outside of the container**: `127.0.0.1` does not reach it. With Docker Desktop, use `http://host.docker.internal:3001/mcp` instead. For a server in another container of the same network, use the name of that container. SillyTavern blocks other private addresses in Docker by default, for example another computer in your network. Add such an address to `allowedRanges`, see [Private Address Whitelisting](/Administration/config-yaml.md#private-address-whitelisting).
 * **Programs that SillyTavern starts**: they run in the container and can only use what is installed there. The official image has Node.js, so `npx` works. It has no Python, so servers that start with `uvx` or `python` do not.
 
 ## Files from servers
