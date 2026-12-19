@@ -1,0 +1,12 @@
+{
+  "name": "sillytavern-docs",
+  "private": true,
+  "description": "Builds the SillyTavern documentation on your own computer",
+  "scripts": {
+    "start": "retype start",
+    "build": "retype build"
+  },
+  "devDependencies": {
+    "retypeapp": "4.6.0"
+  }
+}
