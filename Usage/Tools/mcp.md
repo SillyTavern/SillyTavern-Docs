@@ -106,6 +106,20 @@ If SillyTavern runs in [Docker](/Installation/Docker.md), "your computer" is the
 * **A server outside of the container**: `127.0.0.1` does not reach it. With Docker Desktop, use `http://host.docker.internal:3001/mcp` instead. SillyTavern blocks private addresses in Docker by default, so the connection shows the address it blocked. Add this address to `allowedRanges`, see [Private Address Whitelisting](/Administration/config-yaml.md#private-address-whitelisting).
 * **Programs that SillyTavern starts**: they run in the container and can only use what is installed there. The official image has Node.js, so `npx` works. It has no Python, so servers that start with `uvx` or `python` do not.
 
+## Files from servers
+
+Images and sounds from a tool are shown in the message. Other files can be downloaded there. If a file contains text, for example a PDF, the model gets the text too.
+
+Some servers only send a link to a file. The model can then open the file if it needs it:
+
+* Only files that a tool result in this chat links to can be opened, and only through the server that sent the link.
+* You are asked before a file is opened. To change this, open the connection in the Tools menu and set **Linked files** to **Always allow** or **Off**.
+* Long texts are read in parts. You are asked once for the whole file.
+
+A link to a normal website only works if the server can open it. The model does not load websites with this.
+
+Word, Excel, PowerPoint and OpenDocument files need the [Office Parser plugin](https://github.com/SillyTavern/SillyTavern-Office-Parser). Without it, you can still download them.
+
 ## Pages from servers
 
 ![A game from a server, which the user plays inside the message](/static/tools/page.png)
