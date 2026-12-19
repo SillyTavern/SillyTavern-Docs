@@ -14,7 +14,7 @@ You can write a listing in two places:
 - **In your extension**, as a file next to the `manifest.json`. SillyTavern shows it to everybody who has the extension, wherever they got it from.
 - **In a list**, such as the [official list](https://github.com/SillyTavern/SillyTavern-Content). It is shown before people install the extension.
 
-If both exist, the list counts, and your own file fills what the list leaves out. So people see the same page before and after they install the extension.
+If both exist, the list counts, and your own file fills what the list leaves out. There is one exception: after people install the extension, they see your answers to [the six questions](#the-six-questions) instead of the ones from the list. Your file belongs to the version they have.
 
 ## Add a listing to your extension
 
@@ -56,7 +56,7 @@ Then name the file in your `manifest.json`:
 }
 ```
 
-Older versions of SillyTavern ignore this field.
+The file has to be inside the folder of your extension. Older versions of SillyTavern ignore this field.
 
 ## Fields
 
@@ -79,7 +79,7 @@ All fields are optional. Texts can use `**bold**` and `` `code` ``, and nothing 
 | `touches` | What it does beyond its own settings. See [The six questions](#the-six-questions). | |
 | `docs` | Address of the documentation. | |
 
-Addresses of pictures are relative to the file they are in. Pictures from other servers are not loaded, so nobody learns who looks at a list.
+Addresses of pictures are relative to the file they are in. Pictures from other servers are not loaded. SillyTavern downloads the pictures of a list together with the list, and then shows them from the browser. So nobody learns when people open the library, or what they look at.
 
 ## The six questions
 
@@ -146,7 +146,8 @@ A list is one JSON file on a web server that allows requests from other sites (C
 - Only `extensions` is required, and each extension needs a `url`. This is the repository that SillyTavern installs. All [fields of a listing](#fields) can be added.
 - `tags` adds your own tags, or changes the names and colors of the existing ones. `group` is `purpose` or `uses`. `color` is the background, and `color2` is the text.
 - `signals` is the address of a second file with stars and dates, see below. Leave it out if you do not have one. SillyTavern never asks GitHub for these numbers.
-- Pictures and the signals file have to be on the same server as the list.
+- `former_urls` is for an extension whose repository was moved or renamed. It is an array with the old addresses. SillyTavern then still recognizes copies that were installed from there.
+- Pictures and the signals file have to be on the same server as the list. A picture can have up to 2 MB, and all pictures together up to 50 MB.
 
 Lists in the older format keep working. This is an array of assets, where extensions have `"type": "extension"`.
 

@@ -58,7 +58,7 @@ Press **Change** at the top of the library to choose a source:
 
 The extensions you installed stay when you change the list. You can write [your own list](/For_Contributors/Extension-Listings.md#publish-your-own-list), too.
 
-SillyTavern contacts a list only when you press **Get the list** or **Refresh now**. If you want, it can also get a new copy when you open the library, at most once a day. It downloads the list, its star counts and its pictures. It sends nothing about you or your extensions. The server of the list can see your IP address, as with every download. A copy stays in your browser, so the library also works offline.
+SillyTavern contacts a list only when you press **Get the list** or **Refresh now**. If you want, it can also get a new copy when you open the library, at most once a day. It downloads the list, its star counts and its pictures. It sends nothing about you or your extensions. The server of the list can see your IP address, as with every download. All of it stays in your browser, so opening the library contacts nobody, and it also works offline. If you do not want the pictures, turn off **Show pictures from the list**. When you turn it on again and the pictures are missing, they are downloaded then.
 
 ## Built-in extensions
 
