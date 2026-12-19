@@ -1,5 +1,9 @@
 input: .
 output: .retype
+exclude:
+- CONTRIBUTING.md
+- package.json
+- package-lock.json
 url: docs.sillytavern.app
 meta:
   title: " | docs.ST.app"
