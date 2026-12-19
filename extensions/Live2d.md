@@ -12,7 +12,7 @@ Before you begin, ensure you've met the following prerequisites:
 
 1. **Branch Selection**: Make sure you're using the latest version of SillyTavern to access the latest features and updates.
 
-2. **Extension Installation**: Install the "Live2D" extension from the "Download Extensions & Assets" menu in the Extensions panel (represented by the stacked blocks icon).
+2. **Extension Installation**: Install the "Live2D" extension from the [extension library](/extensions/index.md#extension-library).
 
 3. **Model Folder Placement**: Place your Live2D model folders into the `/data/<user-handle>/assets/live2d` directory. A properly organized `live2d` assets folder might look like this:
 

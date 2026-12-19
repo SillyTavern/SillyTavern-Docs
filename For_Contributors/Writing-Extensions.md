@@ -120,6 +120,7 @@ Downloadable extensions are mounted into the `/scripts/extensions/third-party` f
 * `generate_interceptor` is an optional string that specifies the name of a global function called on text generation requests.
 * `minimum_client_version` is an optional string that specifies the minimum SillyTavern version required for this extension to work.
 * `hooks` is an optional object that specifies [lifecycle hook](#lifecycle-hooks) function names exported from the JS entry point module.
+* `listing` is an optional JSON file that describes your extension in the extension library. See [Extension Listings](Extension-Listings.md).
 
 ### Dependencies
 
