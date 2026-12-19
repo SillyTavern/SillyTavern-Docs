@@ -178,6 +178,8 @@ This is an additional layer of security to prevent Server-Side Request Forgery (
 **By default (`auto`) the filter turns on when the server listens on the network or user accounts are enabled, and stays off for a local single-user setup.** Before this setting was called `mode`, it was `privateAddressWhitelist.enabled` and off by default; existing configs are switched to `auto` once on update.
 !!!
 
+In Docker, `auto` also allows the host (`host.docker.internal`) and the networks of the container, so that backends on the host or in another container of the same network keep working. This does not include the networks of the host itself if the container uses `network_mode: host`. Set `mode` to `true` to allow only the addresses in `allowedRanges`.
+
 | Setting | Description | Default | Permitted Values |
 |---------|-------------|---------|-----------------|
 | `privateAddressWhitelist.mode` | When to filter private addresses: `auto` turns it on for listen mode or user accounts | `auto` | `auto`, `true`, `false` |
