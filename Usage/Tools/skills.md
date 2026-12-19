@@ -9,40 +9,40 @@ templating: false
 
 A skill is a folder with instructions for a certain kind of task, for example how to write a campaign journal. It can also have more texts, templates and scripts. SillyTavern supports the open [Agent Skills](https://agentskills.io/) format, so skills made for other AI apps work here too.
 
-The model sees the name and the description of each skill. When one fits your request, it loads the instructions. From then on the skill is **in use in this chat**.
+The model sees the name and the description of each skill. When one fits your request, it loads the instructions. From then on the skill is **in use** in this chat.
 
 ## Add a skill
 
 1. Click **Add skill**.
-2. Enter where it is, or click **Upload a file**:
+2. Enter where it is, or click **Upload file**:
     * A GitHub repository or a folder in it, for example `https://github.com/anthropics/skills`
     * A website that offers skills
     * A ZIP, `.skill` or `.tar.gz` file, or a single `SKILL.md`
     * The full path of a folder on the computer that runs SillyTavern. Only admins can do this. Nothing is copied, so you can edit the skill there.
 
-    Or click **Write your own**, see [Write your own skill](#write-your-own-skill).
+    Or click **Create new**, see [Write your own skill](#write-your-own-skill).
 3. Click **Find skills**, pick the ones you want and click **Add**.
 4. If they are from GitHub, a website or a file, SillyTavern shows you the source and asks whether you allow them. It asks only once, not again when you update.
 
 A skill you add this way is **Always on**. You can also put a folder with a `SKILL.md` into `data/<user-handle>/skills`. Skills in local folders and skills of extensions are on right away, without a question.
 
 !!!warning
-A skill tells the model what to do, so read it before you use it. Click **View** to see the instructions and all files. What a skill "wants to use" is only information. It never allows anything by itself.
+A skill tells the model what to do, so read it before you use it. Click **View** to see the instructions and all files. The **Requested tools** of a skill are only information. They never allow anything.
 !!!
 
 ## Use a skill
 
 The model picks skills by itself. To use one right away, open it in the Tools menu and click **Use in this chat**, or write `/skill campaign-journal`. This also works with models that do not support tools, and with Text Completion.
 
-A skill in use stays in the prompt of this chat, even if you swipe or delete the message that loaded it. The top of the menu shows how many tokens it needs. **Stop using it** takes it out again. If you turn a skill **Off**, it is off everywhere, also in chats that use it.
+A skill in use stays in the prompt of this chat, even if you swipe or delete the message that loaded it. The top of the menu shows how many tokens it needs. **Stop using** takes it out again. If you turn a skill **Off**, it is off everywhere, also in chats that use it.
 
-Skills from GitHub and from websites have an **Update** button. If the new version is worse, click **Back to the version before**.
+Skills from GitHub and from websites have an **Update** button. If the new version is worse, click **Restore previous version**.
 
 ## Write your own skill
 
 You can write a skill in a few minutes. This one writes a journal of your adventure.
 
-1. Click **Add skill**, then **Write your own**.
+1. Click **Add skill**, then **Create new**.
 2. Enter the **Name**: `campaign-journal`
 3. Enter the **Description**: *Writes journal entries about the story so far. Use it when the user asks for a journal, a recap or a summary of the adventure.*
 4. Enter the **Instructions**: *Write from the view of the user's character, in the past tense. Only write what happened in the chat. Keep it under 200 words.*
@@ -101,8 +101,8 @@ Some skills have scripts, for example to create a document. SillyTavern does not
 
 Then the skill shows two more rules, which both ask first:
 
-* **Run its scripts** is for the scripts that came with the skill.
-* **Run code the model writes** is for code that the model writes itself while it follows the skill.
+* **Run skill scripts** is for the scripts that came with the skill.
+* **Run code written by the model** is for code that the model writes itself while it follows the skill.
 
 The question shows you everything that would run: the script, its arguments, the files that are written first with their full text, and the names of the files in the chat that the script can read.
 
@@ -120,6 +120,6 @@ This is not a sandbox. Scripts have the same rights as SillyTavern. They can rea
 
 | What you see | What to do |
 |--------------|------------|
-| A skill **cannot be used** | Open it to see the reason. Often its `SKILL.md` has no description. |
+| A skill is **not available** | Open it to see the reason. Often its `SKILL.md` has no description. |
 | The model does not use a skill | Ask for it directly, or write `/skill` and its name. If it is your own skill, say more clearly in its description when to use it. |
 | A script does not run | Scripts are off by default, see [Scripts of skills](#scripts-of-skills). Only admins can run them, and the language has to be installed on the computer that runs SillyTavern. |

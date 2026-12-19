@@ -83,7 +83,7 @@ Headers work together with every kind of login.
 
 A server that already runs on your computer has an address too, for example `http://127.0.0.1:3001/mcp`. Add it like any other.
 
-Many servers are programs that SillyTavern has to start. For these, set [`mcp.allowLocalPrograms`](/Administration/config-yaml.md#mcp-configuration) to `true` in `config.yaml` and restart. Then choose **Program on the server** as **Kind**. Only admins can do this.
+Many servers are programs that SillyTavern has to start. For these, set [`mcp.allowLocalPrograms`](/Administration/config-yaml.md#mcp-configuration) to `true` in `config.yaml` and restart. Then choose **Program on the server** as **Type**. Only admins can do this.
 
 As an example, this starts the official test server:
 
@@ -117,19 +117,19 @@ The page runs in a closed frame. It cannot read your chats, your settings or you
 Some pages load things from other websites, like a map or a font. Before that happens, SillyTavern shows you the websites and asks once for each of them:
 
 * **Allow** loads the page with the websites you see. If a page wants to use another one later, you are asked again.
-* **Open without them** shows the page, but blocks the websites. Parts of it may be missing.
+* **Don't allow** shows the page, but blocks the websites. Parts of it may be missing.
 
-Your answers are in the Tools menu: open the connection and click **Ask again** to forget them. With **Load from other websites** you can also allow or block all websites for this connection. Like with any website, the operators of these websites see your IP address.
+Your answers are in the Tools menu: open the connection and click **Reset** next to **Saved answers** to forget them. With **Load from other websites** you can also allow or block all websites for this connection. Like with any website, the operators of these websites see your IP address.
 
 ## If something does not work
 
 | What you see | What to do |
 |--------------|------------|
 | **Sign-in needed** | Open the connection and click **Sign in**. This also happens when a login has run out, or when a tool needs more rights. |
-| **Login not accepted** | The key or the client secret is wrong or has run out. Click **Edit** and enter a new one. |
+| **Login failed** | The key or the client secret is wrong or has run out. Click **Edit** and enter a new one. |
 | **Not connected** | Open the connection to see the reason, then click **Try again**. |
 | The address is refused | Your server may only allow certain private addresses. See [Private Address Whitelisting](/Administration/config-yaml.md#private-address-whitelisting). |
 | A server on the internet uses a login in your own network, and the sign-in is refused | A server or website on the internet cannot lead SillyTavern to an address in your network by itself. If you want that, set `privateAddressWhitelist.mode` to `true` and add the address to `allowedRanges`. |
-| **The answer of the server is too large** | SillyTavern stops at 50 MB. Ask for less at once, for example one page instead of all. |
+| **The server response is too large** | SillyTavern stops at 50 MB. Ask for less at once, for example one page instead of all. |
 
 Servers that only support the old SSE transport do not work. Most services offer a newer address that usually ends in `/mcp`.

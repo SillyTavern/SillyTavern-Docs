@@ -25,15 +25,15 @@ The mark next to each name shows where it is from, like for slash commands and m
 
 ## Before you start
 
-Tools need a Chat Completion API and a model that supports them. Then turn on **Use in replies** at the top of the Tools menu. This is the same setting as "Enable function calling" in the AI Response Configuration panel.
+Tools need a Chat Completion API and a model that supports them. Then turn on **Enable function calling** at the top of the Tools menu. The AI Response Configuration panel has the same setting.
 
-Below it you see how many tools every message carries, and about how many tokens they need.
+Below it you see how many tools are sent with each request, and about how many tokens they need.
 
 ### Your first tool
 
 This takes about a minute and needs no account:
 
-1. Open the Tools menu and turn on **Use in replies**.
+1. Open the Tools menu and turn on **Enable function calling**.
 2. Click **Add connection**, enter `https://mcp.deepwiki.com/mcp` as the **Address** and click **Connect**. DeepWiki answers questions about projects on GitHub.
 3. Ask in a chat: *Use DeepWiki to find out how macros work in SillyTavern/SillyTavern.*
 4. The message asks whether the tool may run. Click **Run once**.
@@ -48,7 +48,7 @@ Each tool call is one line in the message. Click it to see what the tool got and
 
 * If a tool asks first, the question is in the message. Pick **Run once**, **Always allow** or **Don't run**.
 * Images of a tool also go to the model, if it can see images and you allow sending them in the AI Response Configuration panel.
-* A swipe starts the whole reply again, with all its tool calls. To keep the tool results and only write a new text, open the <i class="fa-solid fa-ellipsis"></i> menu of the message and click <i class="fa-solid fa-rotate-right"></i> **Write the answer again, keep the tool calls**.
+* A swipe starts the whole reply again, with all its tool calls. To keep the tool results and only write a new text, open the <i class="fa-solid fa-ellipsis"></i> menu of the message and click <i class="fa-solid fa-rotate-right"></i> **Generate a new swipe and keep the tool calls**.
 
 ## Choose what the model gets
 
@@ -64,14 +64,14 @@ You also choose how each tool may run:
 
 | Rule | What it does |
 |------|--------------|
-| **Runs freely** | The tool runs without a question. |
-| **Asks first** | You see what the tool is about to do and can refuse. This is the default for tools of MCP servers. |
+| **Always allow** | The tool runs without a question. |
+| **Ask first** | You see what the tool is about to do and can refuse. This is the default for tools of MCP servers. |
 | **Off** | The tool never runs, and the model does not know about it. |
 
 To change a whole connection at once, use **All tools** above its list.
 
 !!! Note
-The rule belongs to you, not to the server. Keep **Asks first** for tools that send, change or delete something.
+The rule belongs to you, not to the server. Keep **Ask first** for tools that send, change or delete something.
 !!!
 
 What you allowed is for this one server. If the connection leads to another server later, for example because you changed its address, its tools ask again. What is off stays off.
@@ -127,6 +127,6 @@ Every user of your SillyTavern has their own connections, skills, logins and too
 |--------------|------------|
 | The model never uses a tool | Ask for it directly. Not every model is good at using tools, and many tools at once make it harder. |
 | **Mandatory prompts exceed the context size** | The tools, the character and your settings need more room than the model gets. Raise **Context Size** in the AI Response Configuration panel, or [save tokens](#save-tokens). |
-| The model says that it has no tools | Check that **Use in replies** is on at the top of the Tools menu, and that your model supports tools. |
+| The model says that it has no tools | Check that **Enable function calling** is on at the top of the Tools menu, and that your model supports tools. |
 
 See also the help for [connections](/Usage/Tools/mcp.md#if-something-does-not-work) and for [skills](/Usage/Tools/skills.md#if-something-does-not-work).
