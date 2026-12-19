@@ -110,7 +110,7 @@ The question shows you everything that would run: the script, its arguments, the
 
 Files that a script makes appear in the message. Images are shown, other files can be downloaded. Scripts can also read the files that you attached in this chat. A script is stopped after 5 minutes.
 
-Python, JavaScript, Bash, PowerShell and Ruby work if they are installed on the computer that runs SillyTavern. SillyTavern does not install them, and it does not install packages that a script needs.
+Python, JavaScript, Bash, PowerShell and Ruby work if they are installed on the computer that runs SillyTavern. SillyTavern does not install them, and it does not install packages that a script needs. The official Docker image only has JavaScript and simple shell scripts (`sh`), no Python and no Bash.
 
 !!!danger
 This is not a sandbox. Scripts have the same rights as SillyTavern. They can read, change and delete files and use the internet. Only allow scripts of people you trust.

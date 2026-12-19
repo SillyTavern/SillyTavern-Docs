@@ -42,7 +42,7 @@ The model reads the result and answers you. If it does not use the tool, see [If
 
 ## In the chat
 
-Each tool call is one line in the message. Click it to see what the tool got and what it answered. Below the line you see what the tool made, like an image, a file to download, or a page you can use.
+Each tool call is one line in the message. Click it to see what the tool got and what it answered. Below the line you see what the tool made, like an image, a sound, a file to download, or a page you can use. If SillyTavern is closed while a tool runs, the chat still shows the call, marked as stopped.
 
 ![An opened tool call in a message, with what the tool got and what it answered](/static/tools/tool-call.png)
 

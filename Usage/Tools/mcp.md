@@ -99,6 +99,13 @@ As an example, this starts the official test server:
 These programs run on the computer with SillyTavern and have the same rights. They can read and change your files. Only add programs you trust.
 !!!
 
+### With Docker
+
+If SillyTavern runs in [Docker](/Installation/Docker.md), "your computer" is the container:
+
+* **A server outside of the container**: `127.0.0.1` does not reach it. With Docker Desktop, use `http://host.docker.internal:3001/mcp` instead. SillyTavern blocks private addresses in Docker by default, so the connection shows the address it blocked. Add this address to `allowedRanges`, see [Private Address Whitelisting](/Administration/config-yaml.md#private-address-whitelisting).
+* **Programs that SillyTavern starts**: they run in the container and can only use what is installed there. The official image has Node.js, so `npx` works. It has no Python, so servers that start with `uvx` or `python` do not.
+
 ## Pages from servers
 
 ![A game from a server, which the user plays inside the message](/static/tools/page.png)
