@@ -27,20 +27,19 @@ Create a `listing.json` next to your `manifest.json`:
     "icon": "fa-dice",
     "cover": "cover.webp",
     "keywords": ["dnd", "d20", "random"],
-    "about": "Rolls the classic dice. You can roll yourself, or let the model ask for a roll.",
+    "about": "Rolls standard dice or a custom formula. The model can also request rolls.",
     "steps": [
-        "Choose **Roll Dice** in the wand menu.",
-        "Or write `/roll 1d20` and send it."
+        "Select **Roll Dice** in the wand menu and choose a die, or send `/roll 1d20`."
     ],
-    "notes": ["The model does not see rolls you make yourself."],
+    "notes": ["Manual rolls are not sent to the model."],
     "commands": ["/roll"],
     "touches": {
         "stated_by": "author",
         "version": "1.0.0",
         "network": "no",
         "cost": "no",
-        "data": { "answer": "yes", "note": "Writes the result into your chat." },
-        "tools": { "answer": "depends", "note": "Rolling dice, if you turn it on." },
+        "data": { "answer": "yes", "note": "Adds the result to the chat." },
+        "tools": { "answer": "depends", "note": "Optional tool for rolling dice." },
         "code": "no",
         "plugin": "no"
     },
@@ -62,6 +61,8 @@ The file has to be inside the folder of your extension. Older versions of SillyT
 
 All fields are optional. Texts can use `**bold**` and `` `code` ``, and nothing else. Longer texts are cut off.
 
+The texts are part of the interface. Write them short, neutral and factual: say what the extension does, without advertising and without talking to the reader.
+
 | Field | Content | Limit |
 | --- | --- | --- |
 | `name` | Name of the extension. Without it, `display_name` from the manifest is used. | 100 characters |
@@ -72,9 +73,9 @@ All fields are optional. Texts can use `**bold**` and `` `code` ``, and nothing 
 | `cover_fit` | `"contain"` if the whole picture has to be visible, for example for a logo. | |
 | `images` | More pictures, each with `src` and `caption`. | 10 |
 | `keywords` | Other words people may search for. | 20, with 50 characters each |
-| `about` | What it does, and why somebody wants it. | 3000 characters |
-| `steps` | The shortest way to see it work. | 20, with 500 characters each |
-| `notes` | Requirements, limits, and other things to know. | 20, with 500 characters each |
+| `about` | What it does, in one to three short sentences. | 3000 characters |
+| `steps` | The shortest way to use it. | 20, with 500 characters each |
+| `notes` | Requirements and limits. | 20, with 500 characters each |
 | `commands` | Slash commands that it adds. | 100 |
 | `touches` | What it does beyond its own settings. See [The six questions](#the-six-questions). | |
 | `docs` | Address of the documentation. | |
@@ -112,7 +113,7 @@ Choose two or three for what it is for, and all that fit for what it adds or use
 
 ## Publish your own list
 
-Anybody can publish a list. People enter its address in the library under **Change** > **Another list**. SillyTavern then uses only this list, and does not contact the official one.
+Anybody can publish a list. People enter its address in the library under **Change** > **Custom list**. SillyTavern then uses only this list, and does not contact the official one.
 
 A list is one JSON file on a web server that allows requests from other sites (CORS). A file in a public GitHub repository works, with its `raw.githubusercontent.com` address.
 
@@ -124,7 +125,7 @@ A list is one JSON file on a web server that allows requests from other sites (C
     "tags": {
         "weather": {
             "name": "Weather",
-            "description": "Rain and sunshine",
+            "description": "Weather and forecasts",
             "group": "purpose",
             "color": "#005879",
             "color2": "#ffffff",

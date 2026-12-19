@@ -26,13 +26,13 @@ To open or close the Extensions panel, choose **<i class="fa-solid fa-cubes fa-f
 
 The library shows all extensions in one place: the ones that come with SillyTavern, the ones you installed, and the ones you can download. Open it with **<i class="fa-solid fa-book-open"></i> Browse extensions** in the Extensions panel.
 
-At first, you see only the extensions you already have. Press **Get the list** to see the others.
+At first, you see only the extensions you already have. Press **Download list** to see the others.
 
 ### Find an extension
 
 - **Search** by name, by what you want to do, or by a slash command such as `/roll`.
 - Press a tag such as **Audio** or **Function tools** to see only extensions that fit.
-- Sort by stars, by newest release, or by last change. **Rising** shows which extensions gained the most stars in the last 30 days.
+- Sort by stars, by newest release, or by last change. **Trending** shows which extensions gained the most stars in the last 30 days.
 - Switch between pictures and a compact list with the buttons next to the order.
 - Press **Save** on an extension to find it again under **Saved**. Nobody else sees this.
 
@@ -40,25 +40,25 @@ Press an extension to read what it does, how to try it, and which commands it ad
 
 ### Before you install
 
-Each page answers six questions: whether the extension sends anything out, needs a key or costs money, changes your chats or files, gives the model tools, loads more code, or needs a server plugin. The page says who gave the answers, and for which version. A question without an answer is shown as not known.
+Each page answers six questions: whether the extension sends or downloads data, requires a key or costs money, changes chats or files, adds function tools, runs additional code, or requires a server plugin. The page says who gave the answers, and for which version. A question without an answer is shown as not known.
 
 !!!warning
 The answers are information, not a limit. Every extension can read and change everything in SillyTavern, including your chats and settings. Being on the list does not mean that somebody checked the code. Install only extensions from people you trust.
 !!!
 
-Press **Install** to add the extension. You can use it right away. To turn an extension off or remove it, open its page again. Some extensions change with the next reload only. Updates and branches are in **<i class="fa-solid fa-cubes"></i> Manage extensions**.
+Press **Install** to add the extension. You can use it right away. To disable or delete an extension, open its page again. Some extensions change with the next reload only. Updates and branches are in **<i class="fa-solid fa-cubes"></i> Manage extensions**.
 
 ### Choose where the list comes from
 
 Press **Change** at the top of the library to choose a source:
 
-- **SillyTavern's list** has the extensions from the [official content repository](https://github.com/SillyTavern/SillyTavern-Content).
-- **Another list** uses the address you enter. SillyTavern's list is not contacted at all then.
+- **Official list** has the extensions from the [official content repository](https://github.com/SillyTavern/SillyTavern-Content).
+- **Custom list** uses the address you enter. SillyTavern then does not contact the official list.
 - **No list** shows only the extensions you have.
 
 The extensions you installed stay when you change the list. You can write [your own list](/For_Contributors/Extension-Listings.md#publish-your-own-list), too.
 
-SillyTavern contacts a list only when you press **Get the list** or **Refresh now**. If you want, it can also get a new copy when you open the library, at most once a day. It downloads the list, its star counts and its pictures. It sends nothing about you or your extensions. The server of the list can see your IP address, as with every download. All of it stays in your browser, so opening the library contacts nobody, and it also works offline. If you do not want the pictures, turn off **Show pictures from the list**. When you turn it on again and the pictures are missing, they are downloaded then.
+SillyTavern contacts a list only when you press **Download list** or **Refresh**. If you want, it can also get a new copy when you open the library, at most once a day. It downloads the list, its star counts and its pictures. It sends nothing about you or your extensions. The server of the list can see your IP address, as with every download. All of it stays in your browser, so opening the library contacts nobody, and it also works offline. If you do not want the pictures, turn off **Show pictures from the list**. When you turn it on again and the pictures are missing, they are downloaded then.
 
 ## Built-in extensions
 
