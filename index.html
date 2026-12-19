@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851019851722">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034746844">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -44,11 +44,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="favicon.ico" />
-    <link href="resources/css/retype.css?v=4.6.0.851019851722" rel="stylesheet">
+    <link href="resources/css/retype.css?v=4.6.0.851034746844" rel="stylesheet">
 
-    <script data-cfasync="false" src="resources/js/config.js?v=4.6.0.851019851722" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="resources/js/config.js?v=4.6.0.851034746844" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="resources/js/lunr.js?v=4.6.0.851019851722" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="resources/js/lunr.js?v=4.6.0.851034746844" data-turbo-eval="false" defer></script>
 
     <style>
         a {
@@ -257,6 +257,10 @@
 <ul>
 <li><code translate="no" v-pre>release</code> -<span class="docs-emoji">&#x1F31F;</span> <strong>Recommended for most users.</strong> This is the most stable and recommended branch, updated only when major releases are pushed. It&#x27;s suitable for the majority of users. Typically updated once a month.</li>
 <li><code translate="no" v-pre>staging</code> - <span class="docs-emoji">&#x26A0;&#xFE0F;</span> <strong>Not recommended for casual use.</strong> This branch has the latest features, but be cautious as it may break at any time. Only for power users and enthusiasts. Updates several times daily.</li>
+</ul>
+<p>There is also a branch for testers:</p>
+<ul>
+<li><code translate="no" v-pre>vibely</code> - <span class="docs-emoji">&#x1F9EA;</span> <strong>Only for testing.</strong> This branch has big new features and large changes before they reach <code translate="no" v-pre>staging</code>. It can break and damage your data. Install it in a separate folder. If you use an existing installation, make a backup and use a second user account. The <a href="https://sillytavern.github.io/vibely/">vibely website</a> shows what is new and how to test it.</li>
 </ul>
 <h2 id="what-do-i-need-other-than-sillytavern">What do I need other than SillyTavern?</h2>
 <p>Since SillyTavern is only an interface, you will need access to an LLM backend to provide inference. You can use AI Horde for instant out-of-the-box chatting. Aside from that, we support many other local and cloud-based LLM backends: OpenAI-compatible API, KoboldAI, Tabby, and many more. You can read more about our supported APIs in the <a href="usage/api-connections/">API Connections</a> section.</p>
