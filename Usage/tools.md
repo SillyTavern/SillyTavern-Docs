@@ -66,6 +66,8 @@ You also choose how each tool may run:
 The rule belongs to you, not to the server. Keep **Asks first** for tools that send, change or delete something.
 !!!
 
+What you allowed is for this one server. If the connection leads to another server later, for example because you changed its address, its tools ask again. What is blocked stays blocked.
+
 ### Tools profiles
 
 A **tools profile** remembers which connections, skills and tools are on. Set everything up the way you want it, then click <i class="fa-solid fa-file-circle-plus"></i> next to **Tools profile**.
@@ -164,16 +166,16 @@ These programs run on the computer with SillyTavern and have the same rights. Th
 
 ### Pages from servers
 
-Some servers show a page instead of plain text, for example a chart, a form or a map (MCP Apps). It appears in the message, below the line of its tool. You can use it there, and it can tell the model what you did. When you open the chat again later, click **Open** to load the page.
+Some servers show a page instead of plain text, for example a chart, a form or a map (MCP Apps). It appears in the message, below the line of its tool. You can use it there, and it can tell the model what you did. When you open the chat again later, click **Open** to load the page. This only works while the connection still leads to the same server.
 
 The page runs in a closed frame. It cannot read your chats, your settings or your keys. If it wants to use a tool, write a message or open a website, the rules of the connection apply or you are asked first. Pages cannot use your camera, microphone or location.
 
-Some pages load things from other websites, like a map or a font. Before that happens, SillyTavern shows you the websites and asks once for each connection:
+Some pages load things from other websites, like a map or a font. Before that happens, SillyTavern shows you the websites and asks once for each of them:
 
-* **Allow** loads the page with everything.
+* **Allow** loads the page with the websites you see. If a page wants to use another one later, you are asked again.
 * **Open without them** shows the page, but blocks the websites. Parts of it may be missing.
 
-To change your answer, open the connection in the Tools menu and set **Load from other websites**. Like with any website, the operators of these websites see your IP address.
+Your answers are in the Tools menu: open the connection and click **Ask again** to forget them. With **Load from other websites** you can also allow or block all websites for this connection. Like with any website, the operators of these websites see your IP address.
 
 ## Skills
 
@@ -214,6 +216,10 @@ Then the skill shows two more rules, which both ask first:
 
 * **Run its scripts** is for the scripts that came with the skill.
 * **Run code the model writes** is for code that the model writes itself while it follows the skill.
+
+The question shows you everything that would run: the script, its arguments, the files that are written first with their full text, and the names of the files in the chat that the script can read.
+
+**Always allow** is for the skill as it is now. When its files change, for example with an update, its scripts ask again.
 
 Files that a script makes appear in the message. Images are shown, other files can be downloaded. Scripts can also read the files that you attached in this chat. A script is stopped after 5 minutes.
 
@@ -260,6 +266,7 @@ Every user of your SillyTavern has their own connections, skills, logins and too
 | **Login not accepted** | The key or the client secret is wrong or has run out. Click **Edit** and enter a new one. |
 | **Not connected** | Open the connection to see the reason, then click **Try again**. |
 | The address is refused | Your server may only allow certain private addresses. See [Private Address Whitelisting](/Administration/config-yaml.md#private-address-whitelisting). |
+| A server on the internet uses a login in your own network, and the sign-in is refused | A server or website on the internet cannot lead SillyTavern to an address in your network by itself. If you want that, set `privateAddressWhitelist.mode` to `true` and add the address to `allowedRanges`. |
 | A skill **cannot be used** | Open it to see the reason. Often its `SKILL.md` has no description. |
 | **The answer of the server is too large** | SillyTavern stops at 50 MB. Ask for less at once, for example one page instead of all. |
 | The model never uses a tool | Ask for it directly. Not every model is good at using tools, and many tools at once make it harder. |
