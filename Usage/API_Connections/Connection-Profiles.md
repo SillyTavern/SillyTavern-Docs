@@ -37,7 +37,7 @@ Connection Profiles store the following selections.
 * [Prompt Post-Processing](/Usage/API_Connections/openai.md#prompt-post-processing)
 * [Additional Parameters](/Usage/API_Connections/openai.md#additional-parameters) (can be explicitly empty)
 * Proxy preset
-* [Tools profile](/Usage/tools.md#tools-profiles)
+* [Tools profile](/Usage/Tools/index.md#tools-profiles)
 
 ## Managing Connection Profiles
 

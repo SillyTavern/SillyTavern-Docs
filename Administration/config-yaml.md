@@ -362,7 +362,7 @@ Requires localhost or a domain with HTTPS, otherwise will not work!
 
 ## MCP Configuration
 
-See [Tools and MCP](/Usage/tools.md) for how to connect to MCP servers.
+See [MCP servers](/Usage/Tools/mcp.md) for how to connect to MCP servers.
 
 | Setting | Description | Default | Permitted Values |
 |---------|-------------|---------|-----------------|
@@ -370,7 +370,7 @@ See [Tools and MCP](/Usage/tools.md) for how to connect to MCP servers.
 
 ## Skills Configuration
 
-See [Skills](/Usage/tools.md#skills) for how to add and use them.
+See [Skills](/Usage/Tools/skills.md) for how to add and use them.
 
 | Setting | Description | Default | Permitted Values |
 |---------|-------------|---------|-----------------|

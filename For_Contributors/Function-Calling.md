@@ -8,7 +8,7 @@ route: /for-contributors/function-calling/
 
 Function Calling allows adding dynamic functionality to your extensions by letting the LLM use structured data that you then can use to trigger a specific functionality of the extension.
 
-Users choose in the [Tools menu](/Usage/tools.md) which tools the model gets and whether a tool has to ask first.
+Users choose in the [Tools menu](/Usage/Tools/index.md) which tools the model gets and whether a tool has to ask first.
 
 ## Example use cases
 
@@ -224,7 +224,7 @@ unregisterFunctionTool('get_weather');
 
 ## Bring skills with your extension
 
-An extension can also bring [skills](/Usage/tools.md#skills), which tell the model how to do a task. Put each one into its own folder with a `SKILL.md` in the [Agent Skills](https://agentskills.io/) format, and name the folders in your `manifest.json`:
+An extension can also bring [skills](/Usage/Tools/skills.md), which tell the model how to do a task. Put each one into its own folder with a `SKILL.md` in the [Agent Skills](https://agentskills.io/) format, and name the folders in your `manifest.json`:
 
 ```json
 {
@@ -240,7 +240,7 @@ Tools and skills go well together: the tool does the work, and the skill tells t
 
 ## Bring MCP connections with your extension
 
-If your extension works together with an [MCP server](/Usage/tools.md#add-a-connection), name it in your `manifest.json`. Then the user does not have to enter its address:
+If your extension works together with an [MCP server](/Usage/Tools/mcp.md#add-a-connection), name it in your `manifest.json`. Then the user does not have to enter its address:
 
 ```json
 {
@@ -260,7 +260,7 @@ If your extension works together with an [MCP server](/Usage/tools.md#add-a-conn
 |-------|----------|-------------|
 | `url` | Yes | Address of the server |
 | `name` | No | Name in the Tools menu. Default: the key of the entry |
-| `login` | No | How to log in: `auto` (default), `key` or `client`. These are the [kinds of login](/Usage/tools.md#add-a-connection) in the menu |
+| `login` | No | How to log in: `auto` (default), `key` or `client`. These are the [kinds of login](/Usage/Tools/mcp.md#add-a-connection) in the menu |
 | `client_id`, `scope` | No | ID of your app at the login server, and the rights to ask for |
 
 The connection is off until the user turns it on, and its tools ask first. The user can enter a key or sign in, but not change the address. Never put a key or secret into the manifest, everybody can read it.
