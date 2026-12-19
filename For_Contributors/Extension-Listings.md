@@ -97,7 +97,7 @@ People see the answers next to the **Install** button. Answer them from your cod
 
 An answer is `"yes"`, `"no"`, or an object with an `answer` and a `note`. Use `"depends"` if it is up to the settings, and explain it in the note. If you leave a question out, the page says that the answer is not known.
 
-Set `version` to the version of your extension that the answers are for, and `stated_by` to `"author"`.
+Set `version` to the version of your extension that the answers are for, and `stated_by` to `"author"`. It does not have to match every new version. Update it when the answers change.
 
 !!!info
 The answers are information for people. SillyTavern does not check or enforce them.

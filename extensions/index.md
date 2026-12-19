@@ -40,7 +40,7 @@ Press an extension to read what it does, how to try it, and which commands it ad
 
 ### Before you install
 
-Each page answers six questions: whether the extension sends or downloads data, requires a key or costs money, changes chats or files, adds function tools, runs additional code, or requires a server plugin. The page says who gave the answers, and for which version. A question without an answer is shown as not known.
+Each page answers six questions: whether the extension sends or downloads data, requires a key or costs money, changes chats or files, adds function tools, runs additional code, or requires a server plugin. The page says who gave the answers, and for which version. The answers are a hint and can be outdated. They are not checked for every new version. A question without an answer is shown as not known.
 
 !!!warning
 The answers are information, not a limit. Every extension can read and change everything in SillyTavern, including your chats and settings. Being on the list does not mean that somebody checked the code. Install only extensions from people you trust.
