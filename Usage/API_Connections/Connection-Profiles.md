@@ -31,6 +31,7 @@ Connection Profiles store the following selections.
 * [Start Reply With](/Usage/Prompts/advancedformatting.md#start-reply-with) (can be explicitly empty)
 * [Custom Stopping Strings](/Usage/Prompts/advancedformatting.md#custom-stopping-strings) (can be explicitly empty)
 * [Reasoning Formatting](/Usage/Prompts/reasoning.md#configuration)
+* [Regex preset](/extensions/Regex.md#regex-presets)
 * [Decision Model](/extensions/Decision-Models.md#switch-it-with-your-connection-profiles)
 
 ### Text Completion APIs
@@ -55,6 +56,7 @@ Profiles save which preset or template is selected, not what is in it. Save your
 * To create a profile, set everything up and click **Save as new**. Choose what to include and enter a name. **A name should be unique.**
 * Changes to your settings are not saved to the profile until you click **Save**.
 * To discard changes, click **Undo**.
+* If a setting of a profile can't be applied, an error is shown and the previous connection is restored.
 
 Everything else is in the profile manager. Click **Manage profiles** to open it. On a narrow screen it shows one area at a time.
 
