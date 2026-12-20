@@ -11,10 +11,10 @@ A listing is the page of an extension in the [extension library](/extensions/ind
 
 You can write a listing in two places:
 
-- **In your extension**, as a file next to the `manifest.json`. SillyTavern shows it to everybody who has the extension, wherever they got it from.
-- **In a list**, such as the [official list](https://github.com/SillyTavern/SillyTavern-Content). It is shown before people install the extension.
+- **In a list**, such as the [official list](https://github.com/SillyTavern/SillyTavern-Content). SillyTavern shows it before and after people install the extension.
+- **In your extension**, as a file next to the `manifest.json`. SillyTavern shows it to people who installed an extension that is not on their list.
 
-If both exist, the list counts, and your own file fills what the list leaves out. There is one exception: after people install the extension, they see your answers to [the six questions](#the-six-questions) instead of the ones from the list. Your file belongs to the version they have.
+If both exist, only the one from the list is shown. An update of your extension can change your own file, but nobody has reviewed that change. To change what the official list says, open a pull request there.
 
 ## Add a listing to your extension
 
@@ -165,11 +165,11 @@ The signals file belongs to a list and can be updated on its own, for example on
             "trend": 3,
             "changed": "2027-01-20T10:00:00Z",
             "version": "1.0.0",
-            "release": { "tag": "1.0.0", "date": "2027-01-20T10:05:00Z" },
+            "release": { "date": "2027-01-20T10:05:00Z" },
             "archived": false
         }
     }
 }
 ```
 
-`trend` is the number of stars gained in the last 30 days. `version` is the current version in the `manifest.json` of the extension. If it is newer than the version of the answers, the library shows it next to them. Leave out what you do not know. SillyTavern then shows nothing, instead of a wrong zero.
+`trend` is the number of stars gained in the last 30 days. `release` has the date of the latest release. `version` is the current version in the `manifest.json` of the extension. If it is newer than the version of the answers, the library shows it next to them. Leave out what you do not know. SillyTavern then shows nothing, instead of a wrong zero.
