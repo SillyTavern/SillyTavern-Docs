@@ -61,15 +61,13 @@ Most changes need a reload. Press **Reload** when you are done.
 
 The library checks for updates when you open **Installed** for the first time after loading SillyTavern. The check contacts the server that each extension was installed from, usually GitHub. Press **Update** next to an extension, or **Update all**, and then **Reload**.
 
-**Automatic updates** sets what happens once a day, when SillyTavern is loaded:
+To be told about updates, turn on **Notify on extension updates** in the Extensions panel. SillyTavern then checks once a day, when it is loaded, and shows which extensions have an update. It checks the extensions that are made for automatic updates, and those where you turned them on.
 
-- **Off** does nothing.
-- **Notify once a day** shows which extensions have an update.
-- **Install once a day** installs the updates. They are used after the next reload.
+#### Automatic updates
 
-The page of each extension has its own **Automatic updates** switch. At first, it is set to what the author of the extension chose. Disabled extensions are not updated automatically. Extensions for all users are updated only for administrators.
+When SillyTavern itself has a new version, it also updates extensions. Use **Update with SillyTavern** on the page of an extension to choose whether it is included. At first, this is set to what the author of the extension chose. Disabled extensions are not updated automatically. Extensions for all users are updated only for administrators.
 
-These extensions are also updated when SillyTavern itself has a new version, even with **Off**. To prevent this, set [`extensions.autoUpdate`](../Administration/config-yaml.md) to `false`.
+To turn this off for all extensions, set [`extensions.autoUpdate`](../Administration/config-yaml.md) to `false`. The switch is then hidden.
 
 ### Choose where the list comes from
 
