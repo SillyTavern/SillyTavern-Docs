@@ -16,6 +16,7 @@ Available options (list may change over time):
 - **Edge** - free, runs via Azure. When running with "Plugin" selected as the provider, you also need to install [this server plugin](https://github.com/SillyTavern/SillyTavern-EdgeTTS-Plugin). Other option requires Extras API (deprecated) to run.
 - **Electron Hub** - reuses your [Electron Hub](https://electronhub.ai/) API key to access cloud voices (GPT-4o Mini TTS, Microsoft neural voices, etc.) with per-model controls.
 - **ElevenLabs** - paid subscription required. Get an API key from [ElevenLabs](https://elevenlabs.io/).
+- **Fish Audio** - requires an API key from [Fish Audio](https://fish.audio/app/api-keys). Your own voices are loaded automatically. Other voices can be added by their reference ID. Voice previews use API credits.
 - **Google Translate** - a free voice provided by Google, one per language, quality can vary widely.
 - **Google Gemini TTS** - requires an API key from either [Vertex AI](/Usage/API_Connections/google.md#google-vertex-ai) or [AI Studio](/Usage/API_Connections/google.md#google-ai-studio), uses [Gemini TTS](https://cloud.google.com/text-to-speech/docs/gemini-tts) models.
 - **Kokoro** - free, uses [kokoro.js](https://www.npmjs.com/package/kokoro-js) to run the model locally in your browser. However, [some browsers](https://caniuse.com/webgpu) may not support WebGPU for the device option.
@@ -26,7 +27,12 @@ Available options (list may change over time):
 - **Pollinations** - free of charge access to OpenAI TTS models, but with a rate limit. [Website](https://pollinations.ai/).
 - **Silero** - free, runs on your PC, quality can vary widely. Requires a [dedicated API server](https://github.com/ouoertheo/silero-api-server) installation or Extras API (deprecated).
 - **System** - uses your OS TTS engine, if one exists. Quality can vary widely depending on the OS.
+- **VoxSherpa** - free, uses the local HTTP server of the [VoxSherpa](https://github.com/CodeBySonu95/VoxSherpa-TTS) Android app (6.1 or newer). Default endpoint: `http://127.0.0.1:9595`. To use it from another device, allow LAN access in the app and enter the address of the phone.
 - **XTTS** - free, requires a dedicated API server installation. See the [XTTS](./XTTS.md) page for setup instructions.
+- **Chutes** - cloud, uses your [Chutes](https://chutes.ai/) API key.
+- **Volcengine** - cloud, requires a Volcengine (Doubao) App ID and Access Key.
+- **SpeechT5** - free, runs on the SillyTavern server.
+- **Other local servers** - each needs its own server installation: [Chatterbox](https://github.com/devnen/Chatterbox-TTS-Server), [CosyVoice](https://github.com/v3ucn/CosyVoice_For_Windows), [GSVI](https://github.com/X-T-E-R/GPT-SoVITS-Inference), [GPT-SoVITS-Adapter](https://github.com/guoql666/GPT-SoVITS_sillytavern_adapter), [GPT-SoVITS-V2](https://github.com/v3ucn/GPT-SoVITS-V2), [SBVits2](https://github.com/litagin02/Style-Bert-VITS2), [VITS](https://github.com/Artrajz/vits-simple-api), and TTS WebUI.
 
 More providers can be added by extensions. They show up in the same list once installed. To build one, see [TTS providers](/For_Contributors/Provider-Integrations.md#tts-providers).
 

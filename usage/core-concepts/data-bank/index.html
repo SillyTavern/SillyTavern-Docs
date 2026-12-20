@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034766850">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851105647919">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,11 +38,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../favicon.ico" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851034766850" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851105647919" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
 
     <style>
         a {
@@ -401,8 +401,9 @@
 <li>Local (Transformers) - runs on a Node server. SillyTavern will automatically download a compatible model in ONNX format from HuggingFace. Default model: <a href="https://huggingface.co/Cohee/jina-embeddings-v2-base-en">jina-embeddings-v2-base-en</a>.</li>
 <li>WebLLM - requires an extension to be installed and a web browser that <a href="https://caniuse.com/webgpu">supports WebGPU</a>. Runs directly in your browser, can use hardware acceleration. Automatically downloads supported models from HuggingFace. Install the extension from here: <a href="https://github.com/SillyTavern/Extension-WebLLM">https://github.com/SillyTavern/Extension-WebLLM</a>.</li>
 <li>Ollama - get it from <a href="https://ollama.com/">https://ollama.com/</a>. Set the API URL in the API connection menu (under Text Completion, default: <code translate="no" v-pre>http://localhost:11434</code>). Must download a compatible model first, then set its name in the extension settings. Example model: <a href="https://ollama.com/library/mxbai-embed-large">mxbai-embed-large</a>. Optionally, check an option to keep the model loaded in memory.</li>
-<li>llama.cpp server - get it from <a href="https://github.com/ggerganov/llama.cpp">ggerganov/llama.cpp</a> and run the server executable with <code translate="no" v-pre>--embedding</code> flag. Load compatible GGUF embedding models from HuggingFace, for example, <a href="https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF">nomic-ai/nomic-embed-text-v1.5-GGUF</a>.</li>
+<li>llama.cpp server - get it from <a href="https://github.com/ggerganov/llama.cpp">ggerganov/llama.cpp</a> and run the server executable with <code translate="no" v-pre>--embedding</code> flag. Load compatible GGUF embedding models from HuggingFace, for example, <a href="https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF">nomic-ai/nomic-embed-text-v1.5-GGUF</a>. If the server runs in router mode (one server, several models), enter the model ID in the &quot;Vectorization Model&quot; field. Otherwise, leave it empty.</li>
 <li>vLLM - get it from <a href="https://github.com/vllm-project/vllm">vllm-project/vllm</a>. Set the API URL and API key in the API connection menu first.</li>
+<li>KoboldCpp - get it from <a href="https://github.com/LostRuins/koboldcpp">LostRuins/koboldcpp</a> and load an embedding model. Set the API URL in the API connection menu first.</li>
 <li>Extras (deprecated) - runs under the <a href="https://github.com/SillyTavern/SillyTavern-extras">Extras API</a> using the SentenceTransformers loader. Default model: <a href="https://huggingface.co/sentence-transformers/all-mpnet-base-v2">all-mpnet-base-v2</a>. This source is not maintained and will be eventually removed in the future.</li>
 </ol>
 <h3 id="api-sources">API sources</h3>
@@ -470,8 +471,13 @@
 <li>Chunk overlap (%) - sets the percentage of a chunk size that will be shared between adjacent chunks. This allows for a smoother transition between the chunks, but may also introduce some redundancy.</li>
 <li>Retrieve chunks - sets the maximum amount of the file chunks to be retrieved. This allowance is shared between all files.</li>
 <li>Injection Template - defines how the retrieved information will be inserted into the prompt. You can use a special {{text}} macro to specify the position of the retrieved text, as well as any other macros.</li>
-<li>Injection Position - sets where to insert the prompt injection. The same rules as for Author&#x27;s Note and World Info apply.</li>
+<li>Injection Position - sets where to insert the prompt injection. The same rules as for Author&#x27;s Note and World Info apply. Select &quot;None&quot; to not insert it automatically, for example if you use the slash command below.</li>
 </ul>
+<p>The <code translate="no" v-pre>/vector-files-prompt</code> slash command returns the text that the Data Bank files would add to the prompt, already formatted with the Injection Template. Use <code translate="no" v-pre>source=global</code>, <code translate="no" v-pre>source=character</code>, or <code translate="no" v-pre>source=chat</code> to limit it to one scope. &quot;Enabled for files&quot; must be turned on.</p>
+<div id="data-bank-files-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/vector-files-prompt source=chat | /echo</code></pre>
+</doc-codeblock></div>
 <h3 id="shared-settings">Shared settings</h3>
 <ul>
 <li>Query messages - how many of the latest chat messages will be used for querying document chunks.</li>

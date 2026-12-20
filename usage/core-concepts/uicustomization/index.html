@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034766850">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851105647919">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,11 +38,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../favicon.ico" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851034766850" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851105647919" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
 
     <style>
         a {
@@ -309,7 +309,7 @@
 <h3 id="layout--visual-settings">Layout &amp; Visual Settings</h3>
 <p>Fine-tune the visual presentation of the interface with these sliders.</p>
 <ul>
-<li><strong>Chat Width</strong>: Adjust chat window width (25-100% of screen)</li>
+<li><strong>Chat Width</strong>: Adjust chat window width (25-100% of screen). At 75% or more, the side panels open in fullscreen</li>
 <li><strong>Font Scale</strong>: Customize text size (0.5-1.5x)</li>
 <li><strong>Blur Strength</strong>: Control UI panel blur (0-30)</li>
 <li><strong>Shadow Width</strong>: Adjust text shadow intensity (0-5)</li>
@@ -340,6 +340,7 @@
 <h3 id="custom-css">Custom CSS</h3>
 <p>Allows you to apply custom CSS styles to further customize the appearance of the chat interface.</p>
 <p>Use <i class="fa-fw fa-solid fa-maximize" title="Expand icon"></i> <strong>Expand</strong> to expand the editor window for better visibility and editing.</p>
+<p>Use the checkbox next to the <strong>Custom CSS</strong> title to turn your custom CSS off without deleting it. This is useful to check whether a display problem comes from your CSS. The checkbox is not part of the theme, so it stays as it is when you switch themes. The <code translate="no" v-pre>/custom-css</code> command does the same: <code translate="no" v-pre>/custom-css on</code>, <code translate="no" v-pre>/custom-css off</code> or <code translate="no" v-pre>/custom-css toggle</code>.</p>
 <p>If you switch themes, your custom CSS will be replaced by the custom CSS of the new theme. Ensure you save your custom CSS to a theme if you want to keep it when switching themes.</p>
 <p>If you use a lot of custom CSS, or want to use the same custom CSS with several themes, the unofficial <a href="https://github.com/LenAnderson/SillyTavern-CssSnippets">CSS Snippets extension</a> can help you manage and organize your custom CSS.</p>
 <hr>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034766850">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851105647919">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,11 +38,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../favicon.ico" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851034766850" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851105647919" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
 
     <style>
         a {
@@ -298,7 +298,7 @@ If multiple personas are linked to the same character, you&#x27;ll see a popup a
 <h3 id="3-default-persona">3. Default Persona</h3>
 <p>Your <strong>default persona</strong> is used whenever there&#x27;s no other relevant lock. The default persona is recognizable by a yellow border around its avatar.</p>
 <ul>
-<li><strong>To set/unset default</strong>: Select the desired persona, then click the <strong><i class="fa-solid fa-crown"></i> Default</strong> button under the &quot;Connections&quot; section (or use <code translate="no" v-pre>/persona-lock type=default</code>).</li>
+<li><strong>To set/unset default</strong>: Select the desired persona, then click the <strong><i class="fa-solid fa-crown"></i> Default</strong> button under the &quot;Connections&quot; section (or use <code translate="no" v-pre>/persona-lock type=default on</code>).</li>
 </ul>
 <p>Only one persona can be chosen as the default persona.</p>
 <h3 id="temporary-persona">Temporary Persona</h3>
@@ -328,13 +328,12 @@ This combined with &quot;Allow multiple&quot; provides the option to have a pers
 </li>
 </ol>
 <h2 id="slash-commands-for-personas">Slash Commands for Personas</h2>
-<h3 id="persona-lock-typetype"><code translate="no" v-pre>/persona-lock type=&lt;type?&gt;</code></h3>
+<h3 id="persona-lock-typetype-state"><code translate="no" v-pre>/persona-lock type=&lt;type?&gt; &lt;state?&gt;</code></h3>
 <ul>
-<li><code translate="no" v-pre>chat</code> locks the current persona to your active chat.</li>
-<li><code translate="no" v-pre>character</code> locks the current persona to the character in use.</li>
-<li><code translate="no" v-pre>none</code> (or no argument) unlocks/clears the persona lock for the current context.</li>
-<li>If used without arguments, it returns the current lock state (or an error if none is set).</li>
-<li>The lock state can be chosen via <code translate="no" v-pre>on</code>, <code translate="no" v-pre>off</code> or <code translate="no" v-pre>toggle</code>. Default is toggle.</li>
+<li><code translate="no" v-pre>type=chat</code> (default) locks the current persona to your active chat.</li>
+<li><code translate="no" v-pre>type=character</code> locks the current persona to the character in use.</li>
+<li><code translate="no" v-pre>type=default</code> makes the current persona the default for new chats.</li>
+<li>The state can be <code translate="no" v-pre>on</code>, <code translate="no" v-pre>off</code> or <code translate="no" v-pre>toggle</code>. Without a state, the command only returns whether the persona is locked (<code translate="no" v-pre>true</code> or <code translate="no" v-pre>false</code>).</li>
 </ul>
 <h3 id="persona-name"><code translate="no" v-pre>/persona &lt;name&gt;</code></h3>
 <ul>
@@ -347,7 +346,7 @@ This combined with &quot;Allow multiple&quot; provides the option to have a pers
 <li>Re-attributes all user messages in the active chat to the <strong>current</strong> persona and its name.</li>
 </ul>
 <blockquote>
-<p><strong>Note:</strong> The older <code translate="no" v-pre>/lock</code> and <code translate="no" v-pre>/unlock</code> commands remain for backward compatibility but may be removed in the future. Use <code translate="no" v-pre>/persona-lock</code> instead.</p>
+<p><strong>Note:</strong> <code translate="no" v-pre>/lock</code> and <code translate="no" v-pre>/bind</code> are aliases of <code translate="no" v-pre>/persona-lock</code>.</p>
 </blockquote>
 <h2 id="pro-tips">Pro Tips</h2>
 <ol>

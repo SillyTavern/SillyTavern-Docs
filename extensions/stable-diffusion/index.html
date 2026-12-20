@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034766850">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851105647919">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -44,12 +44,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.851034766850" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851105647919" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851034766850" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851105647919" defer></script>
 
     <style>
         a {
@@ -245,11 +245,13 @@ or use the <code translate="no" v-pre>/sd (anything_here)</code> command in the 
 | [Cloudflare Workers AI](https://www.cloudflare.com/developer-platform/products/workers-ai/)       | Cloud, paid, various models with vision capabilities                                            |
 | [Chutes](https://chutes.ai/)                                                                      | Cloud                                                                                           |
 | [ComfyUI](https://github.com/comfyanonymous/ComfyUI)                                              | Local, open source (GPL3), free of charge, see [ComfyUI Configuration](#comfyui-configuration). |
+| Custom (OpenAI-compatible)                                                                        | Local or cloud, any server with an OpenAI-compatible image route. See [Custom (OpenAI-compatible)](#custom-openai-compatible). |
 | [Draw Things](https://drawthings.ai/)                                                             | Local, Mac/iOS, free of charge                                                                  |
 | [Electron Hub](https://electronhub.ai/)                                                           | Cloud, paid                                                                                     |
 | [FAL.AI](https://fal.ai/)                                                                         | Cloud, paid                                                                                     |
 | [Google AI Studio](https://aistudio.google.com/) / [Google Vertex AI](https://cloud.google.com/vertex-ai) | Cloud, paid. Imagen model series. AI Studio supports less models.                       |
 | [HuggingFace Serverless](https://huggingface.co/docs/api-inference/index)                         | Cloud, free of charge                                                                           |
+| [MiniMax](https://www.minimax.io/)                                                                | Cloud, paid. Uses the same API key as the MiniMax chat and TTS sources.                         |
 | [NanoGPT](https://nano-gpt.com/)                                                                  | Cloud, paid                                                                                     |
 | [NovelAI Diffusion](https://novelai.net/)                                                         | Cloud, requires an active subscription                                                          |
 | [OpenAI](https://platform.openai.com/)                                                            | Cloud, paid                                                                                     |
@@ -294,6 +296,10 @@ or use the <code translate="no" v-pre>/sd (anything_here)</code> command in the 
 <td style="text-align: left;">Local, open source (GPL3), free of charge, see <doc-anchor-trigger to="#comfyui-configuration">ComfyUI Configuration</doc-anchor-trigger>.</td>
 </tr>
 <tr>
+<td style="text-align: left;">Custom (OpenAI-compatible)</td>
+<td style="text-align: left;">Local or cloud, any server with an OpenAI-compatible image route. See <doc-anchor-trigger to="#custom-openai-compatible">Custom (OpenAI-compatible)</doc-anchor-trigger>.</td>
+</tr>
+<tr>
 <td style="text-align: left;"><a href="https://drawthings.ai/">Draw Things</a></td>
 <td style="text-align: left;">Local, Mac/iOS, free of charge</td>
 </tr>
@@ -312,6 +318,10 @@ or use the <code translate="no" v-pre>/sd (anything_here)</code> command in the 
 <tr>
 <td style="text-align: left;"><a href="https://huggingface.co/docs/api-inference/index">HuggingFace Serverless</a></td>
 <td style="text-align: left;">Cloud, free of charge</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://www.minimax.io/">MiniMax</a></td>
+<td style="text-align: left;">Cloud, paid. Uses the same API key as the MiniMax chat and TTS sources.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="https://nano-gpt.com/">NanoGPT</a></td>
@@ -607,6 +617,19 @@ You can configure the instruction template for generating prompts for every gene
 <h2 id="chat-message-visibility">Chat Message Visibility</h2>
 <p>Generated images inserted into the chat are hidden in the main API prompts by default, but this can be overriden individually per generation initiator (&quot;Magic wand&quot; icon, slash command, interactive mode). This can be used for making the experience more immersive by letting the characters &quot;acknowledge&quot; the images. Multimodal models in Chat Completions API may also &#x27;see&#x27; the images if &quot;Send inline images&quot; is enabled.</p>
 <p>A text message can be customized by changing the &quot;Chat Message Template&quot; under Image Prompt Templates. All regular macros can be used in this template, plus a special <code translate="no" v-pre>{{prompt}}</code> macro to specify where the image prompt will be added.</p>
+<h2 id="custom-openai-compatible">Custom (OpenAI-compatible)</h2>
+<p>Connects to any server that supports the OpenAI image route (<code translate="no" v-pre>/v1/images/generations</code>), for example KoboldCpp.</p>
+<ol>
+<li>Select <strong>Custom (OpenAI-compatible)</strong> as the source.</li>
+<li>Enter the <strong>Endpoint Base URL</strong> including <code translate="no" v-pre>/v1</code>, for example <code translate="no" v-pre>http://localhost:5001/v1</code>.</li>
+<li>Set an <strong>API Key</strong> if the server needs one.</li>
+<li>Select a model. If the server does not list its models, set the model in <strong>Additional Parameters</strong>.</li>
+</ol>
+<p><strong>Additional Parameters</strong> takes a YAML object that is added to the request. Its values overwrite the ones SillyTavern sends:</p>
+<div id="custom-openai-compatible-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-yaml"><code v-pre class="language-yaml">model: my-image-model
+quality: hd</code></pre>
+</doc-codeblock></div>
 <h2 id="comfyui-configuration">ComfyUI Configuration</h2>
 <p><a href="https://github.com/comfyanonymous/ComfyUI">ComfyUI</a> is a fast and very flexible option for image generation.</p>
 <p>If you&#x27;re familiar with ComfyUI, the tl;dr is: make your workflow in ComfyUI, download it <strong>in API format</strong>, and paste it into the SillyTavern ComfyUI Workflow Editor. ST will submit your workflow to ComfyUI&#x27;s API and you will get an image in your chat. But with great power comes great responsibility, and the main responsibility is inserting placeholders in your workflow JSON so you can change settings from SillyTavern.</p>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034766850">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851105647919">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,12 +38,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.851034766850" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851105647919" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851034766850" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851105647919" defer></script>
 
     <style>
         a {
@@ -625,6 +625,33 @@ const character = SillyTavern.getContext().characters[characterId];
 // The data is stored in the `extensions` object of the character's data
 const myData = character.data?.extensions?.my_extension_key;</code></pre>
 </doc-codeblock></div>
+<p>To import character cards, pass the files to <code translate="no" v-pre>characterCards.import</code>. It works like dropping the files on the page: the user may be asked which tags to import, and the last imported character is selected in the list. You get the avatar file names of the new characters; files that could not be imported are left out.</p>
+<div id="character-cards-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">// PNG, JSON, YAML, CHARX or BYAF files
+const avatars = await SillyTavern.getContext().characterCards.import(files);</code></pre>
+</doc-codeblock></div>
+<h3 id="files">Files</h3>
+<p>For data that is too large for the settings, store files on the server. They belong to the current user and are kept in one flat folder, so start their names with the name of your extension. Names can only contain letters, numbers, <code translate="no" v-pre>_</code>, <code translate="no" v-pre>-</code> and <code translate="no" v-pre>.</code>.</p>
+<div id="files-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">const { getRequestHeaders } = SillyTavern.getContext();
+
+const post = (url, body) =&gt; fetch(url, {
+    method: 'POST',
+    headers: getRequestHeaders(),
+    body: JSON.stringify(body),
+});
+
+// Save a file. The content has to be Base64-encoded. Returns the path to load it from
+const saved = await post('/api/files/upload', { name: 'my-extension_notes.txt', data: btoa('Hello') });
+const { path } = await saved.json();
+
+// List the names of your files. Without a prefix, you get all files of the user
+const listed = await post('/api/files/list', { prefix: 'my-extension_' });
+const names = await listed.json();
+
+// Delete a file by its path
+await post('/api/files/delete', { path });</code></pre>
+</doc-codeblock></div>
 <h3 id="settings-presets">Settings presets</h3>
 <p>Arbitrary JSON data can be stored in the settings presets of the main API types. It will be exported and imported along with the preset JSON, so you can use it to store extension-specific settings for the preset. The following API types support data extensions in settings presets:</p>
 <ul>
@@ -812,11 +839,15 @@ function handleIncomingMessage(data) {
 <li><code translate="no" v-pre>PERSONA_UPDATED</code>: a persona has been updated.</li>
 <li><code translate="no" v-pre>PERSONA_RENAMED</code>: a persona has been renamed.</li>
 <li><code translate="no" v-pre>PERSONA_DELETED</code>: a persona has been deleted.</li>
+<li><code translate="no" v-pre>PERSONA_LOCK_CHANGED</code>: a persona was locked or unlocked. Receives <code translate="no" v-pre>{ type }</code> with <code translate="no" v-pre>'chat'</code>, <code translate="no" v-pre>'character'</code> (also used for groups), or <code translate="no" v-pre>'default'</code>.</li>
+<li><code translate="no" v-pre>PERSONA_SELECTION_REQUESTED</code>: several personas are connected to the opened chat, and the selection popup is about to open. Receives <code translate="no" v-pre>{ personas, connection, selected }</code>. Set <code translate="no" v-pre>selected</code> to one of the <code translate="no" v-pre>personas</code> to choose it, or to <code translate="no" v-pre>null</code> to choose none. The popup is then skipped.</li>
 </ul>
 <p><strong>Settings and presets:</strong></p>
 <ul>
 <li><code translate="no" v-pre>SETTINGS_UPDATED</code>: the application settings have been updated.</li>
+<li><code translate="no" v-pre>THEME_UPDATED</code>: a theme value was applied: colors, blur, shadow, avatar style, chat style, or Custom CSS. Switching the theme emits it once. Read the values from <code translate="no" v-pre>powerUserSettings</code> in the context.</li>
 <li><code translate="no" v-pre>PRESET_CHANGED</code>: the active preset has been changed.</li>
+<li><code translate="no" v-pre>OAI_PRESET_SAVED</code>: a Chat Completion preset has been saved. Receives <code translate="no" v-pre>{ data, presetName }</code>.</li>
 <li><code translate="no" v-pre>MAIN_API_CHANGED</code>: the main API type has been switched.</li>
 <li><code translate="no" v-pre>CHATCOMPLETION_SOURCE_CHANGED</code>: the chat completion source has changed.</li>
 <li><code translate="no" v-pre>CHATCOMPLETION_MODEL_CHANGED</code>: the chat completion model has changed.</li>
@@ -831,6 +862,11 @@ function handleIncomingMessage(data) {
 <ul>
 <li><code translate="no" v-pre>TOOL_CALLS_PERFORMED</code>: tool calls have been executed.</li>
 <li><code translate="no" v-pre>TOOL_CALLS_RENDERED</code>: tool call results have been rendered in the chat.</li>
+</ul>
+<p><strong>Backgrounds and expressions:</strong></p>
+<ul>
+<li><code translate="no" v-pre>BACKGROUND_CHANGED</code>: the visible background has changed, also by a chat lock or a chat switch. Receives the CSS <code translate="no" v-pre>url()</code> value.</li>
+<li><code translate="no" v-pre>EXPRESSION_UPDATED</code>: the Character Expressions extension changed the sprite of a character. Receives <code translate="no" v-pre>{ name, spriteFolderName, expression, imageSrc }</code>. <code translate="no" v-pre>imageSrc</code> is <code translate="no" v-pre>null</code> if the character has no sprite for the expression.</li>
 </ul>
 <p><strong>Text-to-Speech:</strong></p>
 <ul>
@@ -1035,6 +1071,24 @@ export async function onClean() {
 </div>
 <h2 id="generating-text">Generating text</h2>
 <p>SillyTavern provides several functions to generate text in different contexts using the currently chosen LLM API. These functions allow you to generate text in the context of a chat, raw generation without any context, or with structured outputs.</p>
+<h3 id="sending-a-message-as-the-user">Sending a message as the user</h3>
+<p><code translate="no" v-pre>chatInput</code> sends from the chat box the same way as the send button: slash commands run, attached files go along, and a generation starts. Available since SillyTavern 1.20.0.</p>
+<div id="sending-a-message-as-the-user-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">const { chatInput, isGenerating } = SillyTavern.getContext();
+
+if (!isGenerating()) {
+    // Add files to the next message (an array of File objects)
+    await chatInput.attachFiles([new File(['Some notes'], 'notes.txt', { type: 'text/plain' })]);
+    await chatInput.send('Please read the attached notes.');
+}</code></pre>
+</doc-codeblock></div>
+<ul>
+<li><code translate="no" v-pre>chatInput.send(text, { forceChId })</code>: sends the text. Without <code translate="no" v-pre>text</code>, it sends what is already typed. In a group chat, <code translate="no" v-pre>forceChId</code> is the index of the member in <code translate="no" v-pre>characters</code> who should reply. If that character is not a member of the group, the normal reply order is used.</li>
+<li><code translate="no" v-pre>chatInput.attachFiles(files)</code>: adds files to the next message. Files that are already attached are kept.</li>
+<li><code translate="no" v-pre>chatInput.getFiles()</code>: returns the files waiting to be sent.</li>
+<li><code translate="no" v-pre>chatInput.clearFiles()</code>: removes them.</li>
+</ul>
+<p><code translate="no" v-pre>isGenerating()</code> returns <code translate="no" v-pre>true</code> while a reply is being generated, in solo and group chats. Check it before you send: during a running generation, <code translate="no" v-pre>send()</code> only fills the chat box.</p>
 <h3 id="within-a-chat-context">Within a chat context</h3>
 <p>The <code translate="no" v-pre>generateQuietPrompt()</code> function is used to generate text in the context of a chat with an added &quot;quiet&quot; prompt (post-history instruction) in the background (the output is not rendered in the UI). This is useful for generating text without interrupting the user experience while also keeping the relevant chat and character data intact, such as generating a summary or an image prompt.</p>
 <div id="within-a-chat-context-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -1241,23 +1295,6 @@ registerMacro('tomorrow', () =&gt; {
 unregisterMacro('fizz');</code></pre>
 </doc-codeblock></div>
 <h2 id="message-formatting-hooks">Message formatting hooks</h2>
-<div class="flex mb-6">
-    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
-    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
-        <div class="flex items-center ml-4 h-7">
-            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
-                <g fill="currentColor"><g>
-                    <path d="M22.48 15.59L14.01 1.45A2.968 2.968 0 0012.16.09c-.78-.19-1.58-.07-2.27.35-.41.25-.76.6-1.01 1.01v.01L.4 15.6c-.83 1.43-.33 3.27 1.1 4.1.45.26.95.4 1.48.4h16.95c.8-.01 1.55-.33 2.11-.9.56-.57.87-1.33.86-2.13a3.04 3.04 0 00-.42-1.48zm-1.87 2.21c-.19.19-.44.3-.69.3H2.99c-.17 0-.34-.05-.49-.13a.992.992 0 01-.37-1.35L10.6 2.48c.08-.14.2-.25.34-.33a.992.992 0 011.37.33l8.46 14.13c.09.15.13.32.13.49 0 .26-.1.51-.29.7z"></path>
-                    <path d="M11.45 12.1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .56.45 1 1 1zM11.46 14.1c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
-                </g></g>
-            </svg>
-        </div>
-        <div class="pr-5 ml-3 w-full">
-            <h5>Staging Feature</h5>
-<p>This is currently only available on the <code translate="no" v-pre>staging</code> branch of SillyTavern, and not part of the latest release.</p>
-        </div>
-    </div>
-</div>
 <p>Extensions can hook into the message formatting pipeline to transform message text before it reaches the DOM. This is useful for adding annotations (ruby tags, tooltips), highlighting, or custom text transformations.</p>
 <div class="flex mb-6">
     <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
@@ -1649,6 +1686,23 @@ const checkboxValue = popup.inputResults?.get('my_checkbox');</code></pre>
 </table>
 </div>
 </retype-table>
+<h3 id="popup-events">Popup events</h3>
+<p>Available since SillyTavern 1.20.0. <code translate="no" v-pre>POPUP_OPENED</code> fires when a popup opens, and <code translate="no" v-pre>POPUP_CLOSED</code> when it was answered and is gone. Both receive the <code translate="no" v-pre>Popup</code> object, so you can read it, or answer it like a click would:</p>
+<div id="popup-events-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">const { eventSource, event_types, POPUP_TYPE } = SillyTavern.getContext();
+
+eventSource.on(event_types.POPUP_OPENED, (popup) =&gt; {
+    if (popup.type === POPUP_TYPE.CONFIRM) {
+        console.log('A confirmation is open:', popup.content.textContent);
+        // popup.completeAffirmative() would confirm it, popup.completeNegative() would decline it
+    }
+});
+
+eventSource.on(event_types.POPUP_CLOSED, (popup) =&gt; {
+    console.log('Answered with', popup.result, popup.value);
+});</code></pre>
+</doc-codeblock></div>
+<p>The events fire for all popups, also those of SillyTavern and other extensions. Only answer popups that you know.</p>
 <h3 id="toast-notifications">Toast notifications</h3>
 <p>For lightweight feedback, use <code translate="no" v-pre>toastr</code> (globally available):</p>
 <div id="toast-notifications-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -1657,6 +1711,29 @@ toastr.error('Failed to connect to API');
 toastr.warning('This feature is experimental');
 toastr.info('Processing...');</code></pre>
 </doc-codeblock></div>
+<h2 id="action-buttons">Action buttons</h2>
+<p>Available since SillyTavern 1.20.0. <code translate="no" v-pre>actions.register</code> adds a button to the extensions (wand) menu, to every message, or beside the chat input. You don&#x27;t need to know the containers and classes of the page.</p>
+<div id="action-buttons-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">const { actions } = SillyTavern.getContext();
+
+const action = actions.register('my-extension:summarize', {
+    place: 'message',
+    label: 'Summarize',
+    icon: 'fa-list',
+    run: ({ messageId }) =&gt; console.log('Summarize message', messageId),
+});
+
+// Remove the button again
+action.unregister();</code></pre>
+</doc-codeblock></div>
+<ul>
+<li>The ID must be unique among all extensions, so start it with the name of yours.</li>
+<li><code translate="no" v-pre>place</code>: <code translate="no" v-pre>'wand'</code>, <code translate="no" v-pre>'message'</code> or <code translate="no" v-pre>'input'</code>.</li>
+<li><code translate="no" v-pre>label</code>: the text in the wand menu, and the tooltip in the other places.</li>
+<li><code translate="no" v-pre>icon</code>: a <a href="https://fontawesome.com/search?ic=free">Font Awesome</a> class. Optional.</li>
+<li><code translate="no" v-pre>run</code>: called when the button is used. Message actions receive the <code translate="no" v-pre>messageId</code>.</li>
+</ul>
+<p><code translate="no" v-pre>actions.list(place)</code> returns the buttons that are there right now, as <code translate="no" v-pre>{ id, label, icon, element, run }</code>. It includes buttons that extensions added to the page themselves, with <code translate="no" v-pre>id</code> set to <code translate="no" v-pre>null</code>. For messages, pass the message: <code translate="no" v-pre>actions.list('message', { messageId: 0 })</code>. The message has to be displayed in the chat.</p>
 <h2 id="data-bank-scrapers">Data bank scrapers</h2>
 <p>Extensions can register custom data scrapers for the Data Bank feature. Scrapers provide a way to import data from custom sources (e.g., web pages, APIs, file formats):</p>
 <div id="data-bank-scrapers-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -1749,12 +1826,10 @@ const apiResult = await doExtrasFetch(url, {
 <p>Extension settings are accessible to all other extensions and are stored in plain text. Do not store sensitive data client-side:</p>
 <div id="security-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-javascript"><code v-pre class="language-javascript">// BAD - Don't do this!
-extensionSettings[MODULE_NAME].apiKey = 'secret_key_123';
-
-// NOTE: There is no secure way to store secrets in client-side extensions.
-// If you need to handle sensitive data, use server plugins instead.
-// See: https://docs.sillytavern.app/for-contributors/server-plugins/</code></pre>
+extensionSettings[MODULE_NAME].apiKey = 'secret_key_123';</code></pre>
 </doc-codeblock></div>
+<p>If your extension calls an API that needs a key, use <a href="../provider-integrations/#call-the-api">keyed provider requests</a> (SillyTavern 1.20.0 or newer). The user saves the key in SillyTavern&#x27;s key manager, and the server adds it to requests for that host. Your extension never sees it.</p>
+<p>The body can be JSON or text. File uploads and WebSocket connections are not supported. If a key can only be used in the browser, ask for it in each session and do not save it.</p>
 <p><strong>Sanitize user inputs</strong></p>
 <p>Always validate and sanitize data from user inputs before using it in commands, API calls, or DOM manipulation:</p>
 <div id="security-code-2" class="codeblock-wrapper"><doc-codeblock>

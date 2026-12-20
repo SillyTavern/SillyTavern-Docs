@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034766850">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851105647919">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,11 +38,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../favicon.ico" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851034766850" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851105647919" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
 
     <style>
         a {
@@ -264,6 +264,10 @@
 <li>Chutes</li>
 <li>NanoGPT</li>
 <li>Moonshot</li>
+<li>Fireworks AI</li>
+<li>CometAPI</li>
+<li>Cloudflare Workers AI</li>
+<li>Custom (OpenAI-compatible)</li>
 </ul>
 <div class="flex mb-6">
     <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-primary"></div>
@@ -286,7 +290,7 @@
 <ul>
 <li>Claude and Google (2.5 Flash) allow thinking mode to be toggled; see <doc-anchor-trigger to="#reasoning-effort">Reasoning Effort</doc-anchor-trigger>.</li>
 <li>Reasoning can be disabled for <a href="https://docs.z.ai/api-reference/llm/chat-completion#body-one-of-0-thinking">Z.AI (GLM)</a> and <a href="https://platform.moonshot.ai/docs/guide/use-kimi-k2-thinking-model">Moonshot (Kimi)</a>. The setting maps to the <code translate="no" v-pre>thinking.type</code> parameter. They do not support &quot;Reasoning Effort&quot;.</li>
-<li>For OpenRouter, when the &quot;Request model reasoning&quot; toggle is deactivated with the minimal reasoning effort set, thinking will be set to disabled for models that support it. The behavior is model-dependent; certain providers may reject such requests.</li>
+<li>For OpenRouter and Fireworks AI, when the &quot;Request model reasoning&quot; toggle is deactivated with the minimal reasoning effort set, thinking will be set to disabled for models that support it. The behavior is model-dependent; certain providers may reject such requests.</li>
 </ul>
 <h3 id="by-parsing">By Parsing</h3>
 <p>Enable &quot;Auto-Parse&quot; in the <strong><i class="fa-solid fa-font"></i> Advanced Formatting</strong> panel to automatically parse reasoning from the model&#x27;s output.</p>
@@ -340,7 +344,7 @@ Incomplete reasoning...</code></pre>
 | Models  | Opus 4, Sonnet 4/3.7             | o4-mini, o3\*, o1\*  | applicable models                | grok-3-mini          | sonar-deep-research  | applicable models |
 | Auto    | not specified, **no thinking**   | not specified        | not specified, effect depends    | not specified        | not specified        | not specified     |
 | Minimum | budgets 1024 tokens              | &quot;low&quot;                | &quot;low&quot;, or 20% of max response    | &quot;low&quot;                | &quot;low&quot;                | &quot;none&quot;            |
-| Low     | 15% of max response, min 1024    | &quot;low&quot;                | &quot;low&quot;, or 20% of max response    | &quot;low&quot;                | &quot;low&quot;                | &quot;minimal&quot;         |
+| Low     | 10% of max response, min 1024    | &quot;low&quot;                | &quot;low&quot;, or 20% of max response    | &quot;low&quot;                | &quot;low&quot;                | &quot;minimal&quot;         |
 | Medium  | 25% of max response, min 1024    | &quot;medium&quot;             | &quot;medium&quot;, or 50% of max response | &quot;low&quot;                | &quot;medium&quot;             | &quot;low&quot;             |
 | High    | 50% of max response, min 1024    | &quot;high&quot;               | &quot;high&quot;, or 80% of max response   | &quot;high&quot;               | &quot;high&quot;               | &quot;medium&quot;          |
 | Maximum | 95% of max response, min 1024    | &quot;high&quot;               | &quot;high&quot;, or 80% of max response   | &quot;high&quot;               | &quot;high&quot;               | &quot;high&quot;            |">
@@ -387,7 +391,7 @@ Incomplete reasoning...</code></pre>
 </tr>
 <tr>
 <td>Low</td>
-<td>15% of max response, min 1024</td>
+<td>10% of max response, min 1024</td>
 <td>&quot;low&quot;</td>
 <td>&quot;low&quot;, or 20% of max response</td>
 <td>&quot;low&quot;</td>
@@ -427,20 +431,22 @@ Incomplete reasoning...</code></pre>
 </retype-table>
 <ul>
 <li>For older Claude models that don&#x27;t support adaptive thinking, budget is capped to 21333 if streaming is disabled. If the calculated budget would be less than 1024, then max response is changed to 2048.</li>
-<li>Claude also supports adaptive thinking for Opus 4.6+ models, which can be enabled via <code translate="no" v-pre>claude.enableAdaptiveThinking</code> in <a href="../../../administration/config-yaml/">config.yaml</a> (always on for Opus 4.7+). When enabled, the Reasoning Effort setting maps to adaptive thinking levels instead of token budgets. This setting takes precedence over the &quot;Verbosity&quot; setting for applicable models.</li>
+<li>Claude also supports adaptive thinking for Opus 4.6+ models, which can be enabled via <code translate="no" v-pre>claude.enableAdaptiveThinking</code> in <a href="../../../administration/config-yaml/">config.yaml</a> (always on for Opus 4.7 and newer, and for all Claude 5 and Fable models). When enabled, the Reasoning Effort setting maps to adaptive thinking levels instead of token budgets. This setting takes precedence over the &quot;Verbosity&quot; setting for applicable models.</li>
 <li>For OpenRouter, Pollinations, Perplexity, xAI, Chutes, DeepSeek, AI/ML API, xAI, Electron Hub, only an OpenAI-style keyword is sent.</li>
-<li>For GPT-5.4 and GPT-5.5 models on OpenAI, &quot;Minimal&quot; reasoning effort corresponds to &quot;none&quot;, which disables reasoning.</li>
+<li>On OpenAI and Azure OpenAI, &quot;Minimum&quot; is sent as &quot;none&quot; for GPT-5.4, GPT-5.5, GPT-5.6, GPT-6 Sol, GPT-6 Luna and GPT-6.1 Terra, which disables reasoning. GPT-6 Astra and GPT-6.1 Sol get &quot;low&quot; instead.</li>
+<li>On OpenAI and Azure OpenAI, &quot;Maximum&quot; is sent as &quot;max&quot; for GPT-6 and GPT-6.1 models, and as &quot;xhigh&quot; for GPT-5.6.</li>
 <li>For KoboldCpp running as a Chat Completion Custom API source, reasoning effort is sent as a <code translate="no" v-pre>reasoning_effort</code> parameter with values &quot;minimal&quot;, &quot;low&quot;, &quot;medium&quot;, &quot;high&quot;, and &quot;xhigh&quot;.</li>
 <li>For other Custom (OpenAI-compatible) sources, a reasoning effort is sent only if the model supports it on the official OpenAI source.</li>
 </ul>
 <p>Google AI Studio and Vertex AI are as follows:</p>
 <retype-table copy-text="| Model          | Auto (dynamic thinking) | Minimum            | Low                          | Medium     | High       | Maximum               |
 | -------------- | ----------------------- | ------------------ | ---------------------------- | ---------- | ---------- | --------------------- |
-| 2.5 Pro        | thinkingBudget = -1     | 128                | 15% of max response, min 128 | 25% of max | 50% of max | lower of max or 32768 |
-| 2.5 Flash      | thinkingBudget = -1     | 0, **no thinking** | 15% of max response          | 25% of max | 50% of max | lower of max or 24576 |
-| 2.5 Flash Lite | thinkingBudget = -1     | 0, **no thinking** | 15% of max response, min 512 | 25% of max | 50% of max | lower of max or 24576 |
-| 3.0/3.1 Pro    | thinkingLevel = null    | &quot;low&quot;              | &quot;low&quot;                        | &quot;low&quot;      | &quot;high&quot;     | &quot;high&quot;                |
-| 3.0/3.1 Flash  | thinkingLevel = null    | &quot;minimal&quot;          | &quot;low&quot;                        | &quot;medium&quot;   | &quot;high&quot;     | &quot;high&quot;                |">
+| 2.5 Pro        | thinkingBudget = -1     | 128                | 10% of max response, min 128 | 25% of max | 50% of max | lower of max or 32768 |
+| 2.5 Flash      | thinkingBudget = -1     | 0, **no thinking** | 10% of max response          | 25% of max | 50% of max | lower of max or 24576 |
+| 2.5 Flash Lite | thinkingBudget = -1     | 0, **no thinking** | 10% of max response, min 512 | 25% of max | 50% of max | lower of max or 24576 |
+| 3.x Pro        | thinkingLevel = null    | &quot;low&quot;              | &quot;low&quot;                        | &quot;low&quot;      | &quot;high&quot;     | &quot;high&quot;                |
+| 3.x Flash      | thinkingLevel = null    | &quot;minimal&quot;          | &quot;low&quot;                        | &quot;medium&quot;   | &quot;high&quot;     | &quot;high&quot;                |
+| 4, Helium      | thinkingLevel = null    | &quot;low&quot;              | &quot;low&quot;                        | &quot;medium&quot;   | &quot;high&quot;     | &quot;high&quot;                |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -459,7 +465,7 @@ Incomplete reasoning...</code></pre>
 <td>2.5 Pro</td>
 <td>thinkingBudget = -1</td>
 <td>128</td>
-<td>15% of max response, min 128</td>
+<td>10% of max response, min 128</td>
 <td>25% of max</td>
 <td>50% of max</td>
 <td>lower of max or 32768</td>
@@ -468,7 +474,7 @@ Incomplete reasoning...</code></pre>
 <td>2.5 Flash</td>
 <td>thinkingBudget = -1</td>
 <td>0, <strong>no thinking</strong></td>
-<td>15% of max response</td>
+<td>10% of max response</td>
 <td>25% of max</td>
 <td>50% of max</td>
 <td>lower of max or 24576</td>
@@ -477,13 +483,13 @@ Incomplete reasoning...</code></pre>
 <td>2.5 Flash Lite</td>
 <td>thinkingBudget = -1</td>
 <td>0, <strong>no thinking</strong></td>
-<td>15% of max response, min 512</td>
+<td>10% of max response, min 512</td>
 <td>25% of max</td>
 <td>50% of max</td>
 <td>lower of max or 24576</td>
 </tr>
 <tr>
-<td>3.0/3.1 Pro</td>
+<td>3.x Pro</td>
 <td>thinkingLevel = null</td>
 <td>&quot;low&quot;</td>
 <td>&quot;low&quot;</td>
@@ -492,9 +498,18 @@ Incomplete reasoning...</code></pre>
 <td>&quot;high&quot;</td>
 </tr>
 <tr>
-<td>3.0/3.1 Flash</td>
+<td>3.x Flash</td>
 <td>thinkingLevel = null</td>
 <td>&quot;minimal&quot;</td>
+<td>&quot;low&quot;</td>
+<td>&quot;medium&quot;</td>
+<td>&quot;high&quot;</td>
+<td>&quot;high&quot;</td>
+</tr>
+<tr>
+<td>4, Helium</td>
+<td>thinkingLevel = null</td>
+<td>&quot;low&quot;</td>
 <td>&quot;low&quot;</td>
 <td>&quot;medium&quot;</td>
 <td>&quot;high&quot;</td>
@@ -505,6 +520,7 @@ Incomplete reasoning...</code></pre>
 </div>
 </retype-table>
 <ul>
+<li>Gemini 3.7 Flash and 3.8 Flash get &quot;low&quot; for Minimum. Gemini 4 Hydrogen, Gemini 4 Neon and Gemini Helium get &quot;xhigh&quot; for Maximum.</li>
 <li>For Gemini 2.5 Pro and 2.5 Flash/Lite, budget is capped to 32768 or 24576 tokens respectively, regardless of the streaming setting.</li>
 </ul>
 

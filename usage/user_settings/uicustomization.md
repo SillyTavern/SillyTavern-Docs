@@ -70,7 +70,7 @@ Customize the color scheme of every UI element to create your perfect theme. Col
 
 Fine-tune the visual presentation of the interface with these sliders.
 
-* **Chat Width**: Adjust chat window width (25-100% of screen)
+* **Chat Width**: Adjust chat window width (25-100% of screen). At 75% or more, the side panels open in fullscreen
 * **Font Scale**: Customize text size (0.5-1.5x)
 * **Blur Strength**: Control UI panel blur (0-30)
 * **Shadow Width**: Adjust text shadow intensity (0-5)
@@ -104,6 +104,8 @@ These switches control various UI features and behaviors. Some options can impro
 Allows you to apply custom CSS styles to further customize the appearance of the chat interface.
 
 Use <i class="fa-fw fa-solid fa-maximize" title="Expand icon"></i> **Expand** to expand the editor window for better visibility and editing.
+
+Use the checkbox next to the **Custom CSS** title to turn your custom CSS off without deleting it. This is useful to check whether a display problem comes from your CSS. The checkbox is not part of the theme, so it stays as it is when you switch themes. The `/custom-css` command does the same: `/custom-css on`, `/custom-css off` or `/custom-css toggle`.
 
 If you switch themes, your custom CSS will be replaced by the custom CSS of the new theme. Ensure you save your custom CSS to a theme if you want to keep it when switching themes.
 

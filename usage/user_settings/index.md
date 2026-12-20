@@ -110,7 +110,7 @@ Creating a new user automatically generates a subfolder in the /data/ directory 
 !!! Applies to: [multi-user mode](/Administration/multi-user.md)
 !!!
 
-Sign out of your current session.
+Sign out of your account. This ends your sessions on all devices, so you have to log in again everywhere.
 
 ### Settings Search
 

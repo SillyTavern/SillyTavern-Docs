@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034766850">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851105647919">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,11 +38,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.851034766850" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851105647919" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
 
     <style>
         a {
@@ -308,14 +308,14 @@ Below is a description of their respective strengths, weaknesses, and use cases.
 <li>Easy to set up and acquire an API key</li>
 <li>Requires prepayment for credits and charges per prompt</li>
 <li>Very logical. Creative style can be repetitive and predictable</li>
-<li>Most of the newer models (gpt-4-turbo, gpt-4o) support multimodality</li>
+<li>Most of the newer models (such as GPT-6.1 and GPT-6) support multimodality</li>
 <li><a href="https://platform.openai.com/">Website</a>, <a href="openai/#openai">Setup Instructions</a></li>
 </ul>
 <h3 id="claude-by-anthropic">Claude (by Anthropic)</h3>
 <ul>
 <li>Recommended for users who want their AI chats to have a creative, unique writing style</li>
 <li>Requires prepayment for credits and charges per prompt</li>
-<li>The newest models (Claude 3) support multimodality</li>
+<li>All current models support multimodality</li>
 <li>Requires a specific prompting style and utilization of <a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/prefill-claudes-response">prefills</a> for reply steering</li>
 <li><a href="https://console.anthropic.com/">Website</a>, <a href="openai/#claude">Setup Instructions</a></li>
 </ul>
@@ -360,7 +360,8 @@ Below is a description of their respective strengths, weaknesses, and use cases.
 <p><em>Featherless also works with Chat Completion. Use the <a href="openai/#custom-openai-compatible-endpoint">Custom (OpenAI-compatible)</a> source with the endpoint <code translate="no" v-pre>https://api.featherless.ai/v1</code>.</em></p>
 <h3 id="deepseek">DeepSeek</h3>
 <ul>
-<li>Provides access to the latest versions of very popular DeepSeek V3 (<code translate="no" v-pre>deepseek-chat</code>) and DeepSeek R1 (<code translate="no" v-pre>deepseek-reasoner</code>) models</li>
+<li>Provides access to the latest DeepSeek models (<code translate="no" v-pre>deepseek-flash</code> and <code translate="no" v-pre>deepseek-v4-pro</code>)</li>
+<li><code translate="no" v-pre>deepseek-flash</code> can see images if &quot;Send inline media&quot; is enabled</li>
 <li>Requires a payment for credits ($2 minimum), but the models are fairly cheap for their quality</li>
 <li>No moderation on the API, but the models may refuse certain prompts</li>
 <li><a href="https://platform.deepseek.com/">Website</a>, <a href="openai/#deepseek">Setup Instructions</a></li>
@@ -421,6 +422,11 @@ Below is a description of their respective strengths, weaknesses, and use cases.
 <li>Unified API for 300+ models including Claude, GPT-4o, Gemini, LLaMA 3, Mistral and others</li>
 <li>Has a free tier with rate limits, subscription plans, and pay-as-you-go options</li>
 <li><a href="https://aimlapi.com">Website</a>, <a href="https://docs.aimlapi.com">Docs</a>, <a href="https://aimlapi.com/models">Models</a></li>
+</ul>
+<h3 id="other-supported-services">Other supported services</h3>
+<ul>
+<li>Chat Completion: Azure OpenAI, Chutes, Cloudflare Workers AI, CometAPI, Fireworks AI, Groq, MiniMax, Moonshot AI, NanoGPT, SiliconFlow, xAI (Grok) and Z.AI (GLM)</li>
+<li>Text Completion: HuggingFace Inference Endpoints, InfermaticAI and TogetherAI</li>
 </ul>
 
                 

@@ -129,9 +129,10 @@ These sources are free and unlimited and use your CPU/GPU to calculate embedding
 1. Local (Transformers) - runs on a Node server. SillyTavern will automatically download a compatible model in ONNX format from HuggingFace. Default model: [jina-embeddings-v2-base-en](https://huggingface.co/Cohee/jina-embeddings-v2-base-en).
 2. WebLLM - requires an extension to be installed and a web browser that [supports WebGPU](https://caniuse.com/webgpu). Runs directly in your browser, can use hardware acceleration. Automatically downloads supported models from HuggingFace. Install the extension from here: <https://github.com/SillyTavern/Extension-WebLLM>.
 3. Ollama - get it from <https://ollama.com/>. Set the API URL in the API connection menu (under Text Completion, default: `http://localhost:11434`). Must download a compatible model first, then set its name in the extension settings. Example model: [mxbai-embed-large](https://ollama.com/library/mxbai-embed-large). Optionally, check an option to keep the model loaded in memory.
-4. llama.cpp server - get it from [ggerganov/llama.cpp](https://github.com/ggerganov/llama.cpp) and run the server executable with `--embedding` flag. Load compatible GGUF embedding models from HuggingFace, for example, [nomic-ai/nomic-embed-text-v1.5-GGUF](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF).
+4. llama.cpp server - get it from [ggerganov/llama.cpp](https://github.com/ggerganov/llama.cpp) and run the server executable with `--embedding` flag. Load compatible GGUF embedding models from HuggingFace, for example, [nomic-ai/nomic-embed-text-v1.5-GGUF](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF). If the server runs in router mode (one server, several models), enter the model ID in the "Vectorization Model" field. Otherwise, leave it empty.
 5. vLLM - get it from [vllm-project/vllm](https://github.com/vllm-project/vllm). Set the API URL and API key in the API connection menu first.
-6. Extras (deprecated) - runs under the [Extras API](https://github.com/SillyTavern/SillyTavern-extras) using the SentenceTransformers loader. Default model: [all-mpnet-base-v2](https://huggingface.co/sentence-transformers/all-mpnet-base-v2). This source is not maintained and will be eventually removed in the future.
+6. KoboldCpp - get it from [LostRuins/koboldcpp](https://github.com/LostRuins/koboldcpp) and load an embedding model. Set the API URL in the API connection menu first.
+7. Extras (deprecated) - runs under the [Extras API](https://github.com/SillyTavern/SillyTavern-extras) using the SentenceTransformers loader. Default model: [all-mpnet-base-v2](https://huggingface.co/sentence-transformers/all-mpnet-base-v2). This source is not maintained and will be eventually removed in the future.
 
 ### API sources
 
@@ -189,7 +190,13 @@ The following rules apply:
 - Chunk overlap (%) - sets the percentage of a chunk size that will be shared between adjacent chunks. This allows for a smoother transition between the chunks, but may also introduce some redundancy.
 - Retrieve chunks - sets the maximum amount of the file chunks to be retrieved. This allowance is shared between all files.
 - Injection Template - defines how the retrieved information will be inserted into the prompt. You can use a special \{\{text\}\} macro to specify the position of the retrieved text, as well as any other macros.
-- Injection Position - sets where to insert the prompt injection. The same rules as for Author's Note and World Info apply.
+- Injection Position - sets where to insert the prompt injection. The same rules as for Author's Note and World Info apply. Select "None" to not insert it automatically, for example if you use the slash command below.
+
+The `/vector-files-prompt` slash command returns the text that the Data Bank files would add to the prompt, already formatted with the Injection Template. Use `source=global`, `source=character`, or `source=chat` to limit it to one scope. "Enabled for files" must be turned on.
+
+```stscript
+/vector-files-prompt source=chat | /echo
+```
 
 ### Shared settings
 

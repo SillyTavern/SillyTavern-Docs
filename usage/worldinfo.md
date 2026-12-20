@@ -230,15 +230,29 @@ The input `sing me a song` can activate either entry (both activated 2 keys), bu
 
 Allows to integrate World Info entries with [STscripts](/For_Contributors/st-script.md) from Quick Replies extension. If both the quick reply command and the WI entry have the same Automation ID, the command will be executed automatically when the entry with a matching ID is activated.
 
-Automations are executed in the order they are triggered, adhering to your designated sorting strategy, combining the [Character Lore Insertion Strategy](#character-lore-insertion-strategy) with the 'Priority' sorting. Which leads to [Blue Circle](#strategy) entries processed first, followed by others in their specified 'Order'. Recursively triggered entries will be processed after in the same order.
+Automations are executed in the order they are triggered, adhering to your designated sorting strategy, combining the [Lore Insertion Strategy](#lore-insertion-strategy) with the 'Priority' sorting. Which leads to [Blue Circle](#strategy) entries processed first, followed by others in their specified 'Order'. Recursively triggered entries will be processed after in the same order.
 
 The script command will run only once if multiple entries with the same Automation ID are activated.
 
 ### Character Filter
 
-A list of character names for which this entry can be activated. If this list is not empty, the entry will only be activated for characters whose names are on the list. When a tag is selected, the entry will only be activated for characters that have that specific tag.
+Limits the entry to certain characters, tags, or personas. Pick them in **Filter to Characters, Tags, or Personas**. If the list is empty, the entry is not limited.
 
-"Exclude" mode inverts the filter, meaning that the entry will be activated for all characters except those that are added to the list or that have the selected tag(s).
+Every item on the list has a mode. Click a selected item to switch between them:
+
+* ○ **One of** (default): at least one of the items with this mode must match.
+* ✓ **Required**: this item must match.
+* ✗ **Excluded**: the entry is not activated if this item matches.
+
+The modes can be combined. For example, with the tag "Fantasy" as Required, two characters as One of, and a persona as Excluded, the entry is activated if one of the two characters is active and has the tag, unless you use that persona.
+
+Only one character and one persona can be active at a time, so do not set more than one of them to Required. The entry would never be activated.
+
+If a character, tag, or persona on the list no longer exists, it is shown as "(missing)" and stays on the list until you remove it.
+
+!!!info Entries from before SillyTavern 1.20.0
+Existing filters are converted when the World Info file is loaded, and work as before. Items of an entry that used the old "Exclude" checkbox become Excluded. If an entry had both characters and tags, the characters become One of and the tags become Required. SillyTavern 1.19 and older cannot read the new filters.
+!!!
 
 ### Triggers
 

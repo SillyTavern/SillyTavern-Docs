@@ -80,7 +80,7 @@ If multiple personas are linked to the same character, you'll see a popup asking
 
 Your **default persona** is used whenever there's no other relevant lock. The default persona is recognizable by a yellow border around its avatar.
 
-- **To set/unset default**: Select the desired persona, then click the **<i class="fa-solid fa-crown"></i> Default** button under the "Connections" section (or use `/persona-lock type=default`).
+- **To set/unset default**: Select the desired persona, then click the **<i class="fa-solid fa-crown"></i> Default** button under the "Connections" section (or use `/persona-lock type=default on`).
 
 Only one persona can be chosen as the default persona.
 
@@ -106,13 +106,12 @@ All settings under the **Current Persona** are saved per-persona. A few global s
 
 ## Slash Commands for Personas
 
-### `/persona-lock type=<type?>`
+### `/persona-lock type=<type?> <state?>`
 
-- `chat` locks the current persona to your active chat.
-- `character` locks the current persona to the character in use.
-- `none` (or no argument) unlocks/clears the persona lock for the current context.
-- If used without arguments, it returns the current lock state (or an error if none is set).
-- The lock state can be chosen via `on`, `off` or `toggle`. Default is toggle.
+- `type=chat` (default) locks the current persona to your active chat.
+- `type=character` locks the current persona to the character in use.
+- `type=default` makes the current persona the default for new chats.
+- The state can be `on`, `off` or `toggle`. Without a state, the command only returns whether the persona is locked (`true` or `false`).
 
 ### `/persona <name>`
 
@@ -124,7 +123,7 @@ All settings under the **Current Persona** are saved per-persona. A few global s
 
 - Re-attributes all user messages in the active chat to the **current** persona and its name.
 
-> **Note:** The older `/lock` and `/unlock` commands remain for backward compatibility but may be removed in the future. Use `/persona-lock` instead.
+> **Note:** `/lock` and `/bind` are aliases of `/persona-lock`.
 
 ## Pro Tips
 

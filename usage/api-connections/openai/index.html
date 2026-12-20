@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034766850">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851105647919">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,12 +38,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../favicon.ico" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851034766850" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851105647919" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851034766850" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851105647919" defer></script>
 
     <style>
         a {
@@ -230,12 +230,13 @@
     </div>
 </div>
 <h3 id="openai">OpenAI</h3>
-<p>Use OpenAI&#x27;s developer platform to access various OpenAI models, including gpt-4o, gpt-4.1, o3, etc.</p>
+<p>Use OpenAI&#x27;s developer platform to access various OpenAI models, such as GPT-6.1 and GPT-6.</p>
 <p><strong>How to get an API key:</strong></p>
 <ol>
 <li>Go to <a href="https://platform.openai.com/">OpenAI</a> and sign in.</li>
 <li>Use &quot;<a href="https://platform.openai.com/account/api-keys">View API keys</a>&quot; option to create a new API key.</li>
 </ol>
+<p><strong>Output token limit parameter</strong> sets which request field carries the response length: <code translate="no" v-pre>max_tokens</code> or <code translate="no" v-pre>max_completion_tokens</code>. &quot;Auto&quot; picks it by model and is right in most cases. Change it only if your endpoint rejects the field.</p>
 <h3 id="claude">Claude</h3>
 <p>Claude is a family of AI models developed by Anthropic. You can access Claude models through the Anthropic console.</p>
 <p><strong>How to get an API key:</strong></p>
@@ -252,7 +253,7 @@
 <li>Next, you can create your <a href="https://console.mistral.ai/api-keys/">API key</a>. You may need to wait a couple of minutes before the key becomes valid!</li>
 </ol>
 <h3 id="deepseek">DeepSeek</h3>
-<p>DeepSeek Platform provides access to the latest DeepSeek models through an API. They offer a range of models, including DeepSeek V3 and DeepSeek R1.</p>
+<p>DeepSeek Platform provides access to the latest DeepSeek models through an API, such as <code translate="no" v-pre>deepseek-flash</code> and <code translate="no" v-pre>deepseek-v4-pro</code>. If you had an older model selected (<code translate="no" v-pre>deepseek-chat</code>, <code translate="no" v-pre>deepseek-reasoner</code>, <code translate="no" v-pre>deepseek-coder</code> or <code translate="no" v-pre>deepseek-v4-flash</code>), SillyTavern switches it to <code translate="no" v-pre>deepseek-flash</code>.</p>
 <p><strong>How to get an API key:</strong></p>
 <ol>
 <li>Sign up on the <a href="https://platform.deepseek.com/">DeepSeek Platform</a>.</li>
@@ -384,6 +385,24 @@ We do not guarantee compatibility with every possible API endpoint!</p>
         </div>
     </div>
 </div>
+<h3 id="providers-added-by-extensions">Providers Added by Extensions</h3>
+<p>Since SillyTavern 1.20.0, extensions can add named providers. They are listed in the &#x27;Chat Completion Source&#x27; dropdown, in the <strong>Custom Providers</strong> group. The endpoint and other connection details are already filled in.</p>
+<ol>
+<li>Select the provider in the &#x27;Chat Completion Source&#x27; dropdown.</li>
+<li>If the provider needs a key, pick one of your saved keys or enter a new one.</li>
+<li>Click &quot;Connect&quot; and select a model.</li>
+</ol>
+<p>If the provider has no model list to load, the status says &quot;Not checked; use Test Message&quot;. Click &quot;Test Message&quot; to verify the connection.</p>
+<p>Turn on <strong>Advanced: show endpoint and connection details</strong> to see or change the connection:</p>
+<ul>
+<li><strong>Reset provider defaults</strong> - restores the provider&#x27;s own connection settings. Your saved keys are kept.</li>
+<li><strong>Use these settings manually</strong> - turns the connection into a normal Custom connection that no longer belongs to the provider.</li>
+<li><strong>Forget saved setup</strong> - removes the saved settings of another provider that you used before.</li>
+</ul>
+<p>If you remove the extension, the provider you are using is shown as &quot;extension unavailable&quot;. Its saved connection settings still work, but anything the extension did on its own stops.</p>
+<h3 id="choosing-a-key-for-the-connection">Choosing a Key for the Connection</h3>
+<p>A dropdown with your saved keys is shown for providers added by extensions, and for Custom connections loaded from a <a href="../../core-concepts/connection-profiles/">Connection Profile</a>. The key selected there is the one that is used, even if another key is active in the key manager.</p>
+<p>The selected key belongs to the endpoint. If you change the endpoint URL, select the key again. For an endpoint that starts with <code translate="no" v-pre>http://</code>, SillyTavern asks for confirmation first.</p>
 <h2 id="prompt-post-processing">Prompt Post-Processing</h2>
 <div class="flex mb-6">
     <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
@@ -475,7 +494,7 @@ We do not guarantee compatibility with every possible API endpoint!</p>
 <li>Objects are <strong>merged</strong>: you only write the fields you want to change, the rest of the object stays as it is. Lists and plain values are replaced as a whole.</li>
 <li>To remove a field inside an object, write a <strong>dotted path</strong>.</li>
 <li><a href="../../core-concepts/macros/">Macros</a> are replaced before the values are sent.</li>
-<li>Text that is not valid YAML is ignored.</li>
+<li>Text that is not valid YAML is ignored. Custom connections that show a <doc-anchor-trigger to="#choosing-a-key-for-the-connection">key dropdown</doc-anchor-trigger> report an error instead.</li>
 </ul>
 <p>Add a field and change one nested field (Google AI Studio):</p>
 <div id="how-the-values-are-applied-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -515,7 +534,7 @@ We do not guarantee compatibility with every possible API endpoint!</p>
     </div>
 </div>
 <h3 id="headers">Headers</h3>
-<p>A header that carries your API key or belongs to the connection itself, such as <code translate="no" v-pre>Authorization</code>, <code translate="no" v-pre>x-api-key</code> or <code translate="no" v-pre>Cookie</code>, is ignored on the built-in sources. SillyTavern sets these from the stored key. The Custom source accepts any header.</p>
+<p>A header that carries your API key or belongs to the connection itself, such as <code translate="no" v-pre>Authorization</code>, <code translate="no" v-pre>x-api-key</code> or <code translate="no" v-pre>Cookie</code>, is ignored on the built-in sources. SillyTavern sets these from the stored key. The Custom source accepts any header, with one exception: for providers added by extensions, and for connections where you picked an option in the <doc-anchor-trigger to="#choosing-a-key-for-the-connection">key dropdown</doc-anchor-trigger>, a header that carries a key is rejected with an error. Use the dropdown instead.</p>
 <h3 id="where-they-are-saved">Where they are saved</h3>
 <p>Additional Parameters are kept <strong>per source</strong>. What you enter for Claude is not sent to OpenAI.</p>
 <p>They are also saved with <a href="../../core-concepts/connection-profiles/">Connection Profiles</a>. Two profiles of the same source can send different parameters, and switching to a profile without Additional Parameters removes the ones of the previous connection.</p>

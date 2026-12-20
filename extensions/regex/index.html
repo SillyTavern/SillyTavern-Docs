@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034766850">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851105647919">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -44,11 +44,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.851034766850" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851105647919" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
 
     <style>
         a {
@@ -249,6 +249,7 @@
 <ul>
 <li>&#x27;Global&#x27; scripts will apply to all characters and will be saved into <code translate="no" v-pre>settings.json</code>.</li>
 <li>&#x27;Scoped&#x27; scripts will only apply to the currently active character, and will be saved into the character card&#x27;s data.</li>
+<li>&#x27;Preset&#x27; scripts are saved in the current settings preset and only available while it is selected.</li>
 </ul>
 </li>
 <li>&#x27;Import&#x27; lets you import RegEx scripts which were exported from another instance of SillyTavern.</li>
@@ -262,6 +263,13 @@
 <li>&#x27;Export&#x27; will cause your browser to download an exported <code translate="no" v-pre>.json</code> file of the Script, which can then be shared and imported into another instance of SillyTavern.</li>
 <li>&#x27;Delete&#x27; (trashcan) deletes the script.</li>
 </ul>
+<h3 id="regex-presets">Regex Presets</h3>
+<p><strong>Regex Presets</strong> save which scripts are enabled and in which order, so you can switch between groups of scripts. Use the buttons next to the dropdown to create, update, re-apply, or delete a preset. <a href="../../usage/core-concepts/connection-profiles/">Connection Profiles</a> can save the selected preset too.</p>
+<p>The <code translate="no" v-pre>/regex-preset</code> command selects a preset by name or ID. Without an argument, it returns the ID of the current preset. The command waits until the chat is reloaded. Use <code translate="no" v-pre>await=false</code> to continue right away.</p>
+<div id="regex-presets-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/regex-preset My Preset</code></pre>
+</doc-codeblock></div>
 <h2 id="regex-editor">RegEx Editor</h2>
 <figure class="content-center">
     <img src="../../static/extensions/regex-editor.png" alt="RegEx Editor" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="515" height="703" />

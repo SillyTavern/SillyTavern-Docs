@@ -28,3 +28,7 @@ From top to bottom (see image above):
 3. Click "Authorize" to get a key using the OAuth flow. Alternatively, generate an API key [here](https://openrouter.ai/keys) and paste it into the box.
 4. Click "Connect" and select a model.
 5. (Optional) Use the "Test Message" button to verify your connection.
+
+## Slash Command
+
+`/openrouter-providers` gets or sets the selected providers for Chat Completion as a JSON array, e.g. `/openrouter-providers ["DeepInfra"]`. `[]` clears the selection.

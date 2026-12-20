@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034766850">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851105647919">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,11 +38,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../favicon.ico" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851034766850" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851105647919" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
 
     <style>
         a {
@@ -1322,7 +1322,10 @@ Treats not existing variables, null variables and empty variables as the same.</
 | `{{model}}` | Model name for the currently selected API |
 | `{{isMobile}}` | &quot;true&quot; if running in mobile environment, &quot;false&quot; otherwise |
 | `{{lastGenerationType}}` | Type of last queued generation request (e.g., &quot;normal&quot;, &quot;impersonate&quot;, &quot;regenerate&quot;, &quot;quiet&quot;, &quot;swipe&quot;, &quot;continue&quot;) |
-| `{{hasExtension::name}}` | Check if an extension is active (returns &quot;true&quot; or &quot;false&quot;). Matches by extension name, case-insensitive |">
+| `{{hasExtension::name}}` | Check if an extension is active (returns &quot;true&quot; or &quot;false&quot;). Matches by extension name, case-insensitive |
+| `{{defaultExpression}}` | Fallback expression of the Character Expressions extension |
+| `{{lastExpression}}` | Last expression of the current character. Accepts an optional name, e.g. `{{lastExpression::John}}` |
+| `{{availableExpressions}}` | List of all available expressions |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -1359,6 +1362,18 @@ Treats not existing variables, null variables and empty variables as the same.</
 <tr>
 <td><code translate="no" v-pre>{{hasExtension::name}}</code></td>
 <td>Check if an extension is active (returns &quot;true&quot; or &quot;false&quot;). Matches by extension name, case-insensitive</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>{{defaultExpression}}</code></td>
+<td>Fallback expression of the Character Expressions extension</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>{{lastExpression}}</code></td>
+<td>Last expression of the current character. Accepts an optional name, e.g. <code translate="no" v-pre>{{lastExpression::John}}</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>{{availableExpressions}}</code></td>
+<td>List of all available expressions</td>
 </tr>
 </tbody>
 </table>

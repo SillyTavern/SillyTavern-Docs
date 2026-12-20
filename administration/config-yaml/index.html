@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034766850">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851105647919">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,12 +38,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.851034766850" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851105647919" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851034766850" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851105647919" defer></script>
 
     <style>
         a {
@@ -272,14 +272,17 @@ Start.bat --port 8000 --listen false</code></pre>
 | `--listen`                      | Makes SillyTavern listen on all network interfaces                   | boolean  |
 | `--whitelist`                   | Enables whitelist mode                                               | boolean  |
 | `--basicAuthMode`               | Enables basic authentication                                         | boolean  |
-| `--enableIPv4`                  | Enables the IPv4 protocol                                            | boolean  |
-| `--enableIPv6`                  | Enables the IPv6 protocol                                            | boolean  |
+| `--enableIPv4`                  | Enables the IPv4 protocol (`true`, `false` or `auto`)                | string   |
+| `--enableIPv6`                  | Enables the IPv6 protocol (`true`, `false` or `auto`)                | string   |
 | `--listenAddressIPv4`           | Specifies the IPv4 address to listen on                              | string   |
 | `--listenAddressIPv6`           | Specifies the IPv6 address to listen on                              | string   |
 | `--dnsPreferIPv6`               | Prefers IPv6 for DNS                                                 | boolean  |
+| `--enableKeepAlive`             | Enables HTTP/HTTPS keep-alive                                        | boolean  |
+| `--heartbeatInterval`           | Sets the heartbeat file interval in seconds (0 to disable)           | number   |
 | `--ssl`                         | Enables SSL                                                          | boolean  |
 | `--certPath`                    | Sets the path to your certificate file                               | string   |
 | `--keyPath`                     | Sets the path to your private key file                               | string   |
+| `--keyPassphrase`               | Sets the passphrase for your private key                             | string   |
 | `--browserLaunchEnabled`        | Automatically launches SillyTavern in the browser                    | boolean  |
 | `--browserLaunchHostname`       | Sets the browser launch hostname                                     | string   |
 | `--browserLaunchPort`           | Overrides the port for browser launch                                | string   |
@@ -341,13 +344,13 @@ Start.bat --port 8000 --listen false</code></pre>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--enableIPv4</code></td>
-<td>Enables the IPv4 protocol</td>
-<td>boolean</td>
+<td>Enables the IPv4 protocol (<code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code> or <code translate="no" v-pre>auto</code>)</td>
+<td>string</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--enableIPv6</code></td>
-<td>Enables the IPv6 protocol</td>
-<td>boolean</td>
+<td>Enables the IPv6 protocol (<code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code> or <code translate="no" v-pre>auto</code>)</td>
+<td>string</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--listenAddressIPv4</code></td>
@@ -365,6 +368,16 @@ Start.bat --port 8000 --listen false</code></pre>
 <td>boolean</td>
 </tr>
 <tr>
+<td><code translate="no" v-pre>--enableKeepAlive</code></td>
+<td>Enables HTTP/HTTPS keep-alive</td>
+<td>boolean</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--heartbeatInterval</code></td>
+<td>Sets the heartbeat file interval in seconds (0 to disable)</td>
+<td>number</td>
+</tr>
+<tr>
 <td><code translate="no" v-pre>--ssl</code></td>
 <td>Enables SSL</td>
 <td>boolean</td>
@@ -377,6 +390,11 @@ Start.bat --port 8000 --listen false</code></pre>
 <tr>
 <td><code translate="no" v-pre>--keyPath</code></td>
 <td>Sets the path to your private key file</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>--keyPassphrase</code></td>
+<td>Sets the passphrase for your private key</td>
 <td>string</td>
 </tr>
 <tr>
@@ -463,7 +481,7 @@ Start.bat --port 8000 --listen false</code></pre>
 | `dataRoot` | Root directory for user data storage (standalone mode only) | `./data` | Any valid directory path |
 | `skipContentCheck` | Skip checks for new default content | `false` | `true`, `false` |
 | `enableDownloadableTokenizers` | Enable on-demand tokenizer downloads | `true` | `true`, `false` |
-| `whitelistImportDomains` | List of trusted domains for importing web-hosted character cards and assets | [See here](https://github.com/SillyTavern/SillyTavern/blob/d118eee014330c37978cc0226f4ca74a1f321eea/default/config.yaml#L220) | Array of strings |">
+| `whitelistImportDomains` | List of trusted domains for importing web-hosted character cards and assets. Redirects are only followed to domains on this list | `[&quot;cdn.discordapp.com&quot;, &quot;files.catbox.moe&quot;, &quot;raw.githubusercontent.com&quot;]` | Array of strings |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -495,8 +513,8 @@ Start.bat --port 8000 --listen false</code></pre>
 </tr>
 <tr>
 <td><code translate="no" v-pre>whitelistImportDomains</code></td>
-<td>List of trusted domains for importing web-hosted character cards and assets</td>
-<td><a href="https://github.com/SillyTavern/SillyTavern/blob/d118eee014330c37978cc0226f4ca74a1f321eea/default/config.yaml#L220">See here</a></td>
+<td>List of trusted domains for importing web-hosted character cards and assets. Redirects are only followed to domains on this list</td>
+<td><code translate="no" v-pre>[&quot;cdn.discordapp.com&quot;, &quot;files.catbox.moe&quot;, &quot;raw.githubusercontent.com&quot;]</code></td>
 <td>Array of strings</td>
 </tr>
 </tbody>
@@ -801,6 +819,7 @@ Start.bat --port 8000 --listen false</code></pre>
         </div>
     </div>
 </div>
+<p>In Docker, <code translate="no" v-pre>auto</code> also allows the host (<code translate="no" v-pre>host.docker.internal</code>) and the networks of the container, so that backends on the host or in another container of the same network keep working. This does not include the networks of the host itself if the container uses <code translate="no" v-pre>network_mode: host</code>. Set <code translate="no" v-pre>mode</code> to <code translate="no" v-pre>true</code> to allow only the addresses in <code translate="no" v-pre>allowedRanges</code>.</p>
 <retype-table copy-text="| Setting | Description | Default | Permitted Values |
 |---------|-------------|---------|-----------------|
 | `privateAddressWhitelist.mode` | When to filter private addresses: `auto` turns it on for listen mode or user accounts | `auto` | `auto`, `true`, `false` |
@@ -971,7 +990,7 @@ Start.bat --port 8000 --listen false</code></pre>
 | `basicAuthUser.password` | Basic auth password | `&quot;password&quot;` | Any string |
 | `enableUserAccounts` | Enable multi-user mode | `false` | `true`, `false` |
 | `enableDiscreetLogin` | Hide the user list on the login screen | `false` | `true`, `false` |
-| `sessionTimeout` | User session timeout in seconds | `-1` (disabled) | Any number (-1 to disable, 0 for browser close, &gt;0 for timeout) |
+| `sessionTimeout` | User session timeout in seconds. With a positive number, a session ends after this time without activity. An open SillyTavern tab keeps it active | `-1` (disabled) | Any number (-1 to disable, 0 for browser close, &gt;0 for timeout) |
 | `perUserBasicAuth` | Use account credentials for basic auth | `false` | `true`, `false` |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -1016,7 +1035,7 @@ Start.bat --port 8000 --listen false</code></pre>
 </tr>
 <tr>
 <td><code translate="no" v-pre>sessionTimeout</code></td>
-<td>User session timeout in seconds</td>
+<td>User session timeout in seconds. With a positive number, a session ends after this time without activity. An open SillyTavern tab keeps it active</td>
 <td><code translate="no" v-pre>-1</code> (disabled)</td>
 <td>Any number (-1 to disable, 0 for browser close, &gt;0 for timeout)</td>
 </tr>
@@ -1107,6 +1126,7 @@ Start.bat --port 8000 --listen false</code></pre>
 | `rateLimiting.preferRealIpHeader` | Use IP from headers configured in the [Forwarded Headers Configuration](#forwarded-headers-configuration) instead of the socket IP for rate limiting | `false` | `true`, `false` |
 | `rateLimiting.accountsLoginMaxAttempts` | Maximum login attempts for user accounts before temporary lockout (1 minute) | `5` | Any positive integer, or `0` |
 | `rateLimiting.accountsRecoverMaxAttempts` | Maximum password recovery attempts before temporary lockout (5 minutes) | `5` | Any positive integer, or `0` |
+| `rateLimiting.accountsResetMaxAttempts` | Maximum account reset attempts before temporary lockout (5 minutes) | `5` | Any positive integer, or `0` |
 | `rateLimiting.basicAuthMaxAttempts` | Maximum basic auth attempts before temporary lockout (1 minute) | `5` | Any positive integer, or `0` |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -1134,6 +1154,12 @@ Start.bat --port 8000 --listen false</code></pre>
 <tr>
 <td><code translate="no" v-pre>rateLimiting.accountsRecoverMaxAttempts</code></td>
 <td>Maximum password recovery attempts before temporary lockout (5 minutes)</td>
+<td><code translate="no" v-pre>5</code></td>
+<td>Any positive integer, or <code translate="no" v-pre>0</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>rateLimiting.accountsResetMaxAttempts</code></td>
+<td>Maximum account reset attempts before temporary lockout (5 minutes)</td>
 <td><code translate="no" v-pre>5</code></td>
 <td>Any positive integer, or <code translate="no" v-pre>0</code></td>
 </tr>
@@ -1244,6 +1270,28 @@ Start.bat --port 8000 --listen false</code></pre>
 </table>
 </div>
 </retype-table>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-info"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-info" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5>For extension developers</h5>
+<p>Requests through <code translate="no" v-pre>/proxy/</code> other than <code translate="no" v-pre>GET</code> need the CSRF token, like all other requests to the SillyTavern server. Use <code translate="no" v-pre>getRequestHeaders()</code> from the context. The token is not passed on to the target.</p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-javascript"><code v-pre class="language-javascript">const { getRequestHeaders } = SillyTavern.getContext();
+await fetch('/proxy/https://example.com/api', { method: 'POST', headers: getRequestHeaders(), body: JSON.stringify(data) });</code></pre>
+</doc-codeblock></div>
+        </div>
+    </div>
+</div>
 <h2 id="cors-configuration">CORS Configuration</h2>
 <retype-table copy-text="| Setting | Description | Default | Permitted Values |
 |---------|-------------|---------|-----------------|
@@ -1781,6 +1829,15 @@ Start.bat --port 8000 --listen false</code></pre>
 </div>
 </retype-table>
 <h2 id="api-integration-settings"><a href="../../usage/api-connections/">API Integration Settings</a></h2>
+<h3 id="request-header-overrides">Request Header Overrides</h3>
+<p><code translate="no" v-pre>requestOverrides</code> sets custom request headers for certain hosts. It applies to the KoboldAI and Text Completion APIs. Default: <code translate="no" v-pre>[]</code>. Include the port in the host if it is not 80 or 443.</p>
+<div id="request-header-overrides-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-yaml"><code v-pre class="language-yaml">requestOverrides:
+  - hosts:
+      - 127.0.0.1:5001
+    headers:
+      X-Custom-Header: value</code></pre>
+</doc-codeblock></div>
 <h3 id="openai-configuration">OpenAI Configuration</h3>
 <retype-table copy-text="| Setting | Description | Default | Permitted Values |
 |---------|-------------|---------|-----------------|
@@ -1899,7 +1956,7 @@ Start.bat --port 8000 --listen false</code></pre>
 <retype-table copy-text="| Setting | Description | Default | Permitted Values |
 |---------|-------------|---------|-----------------|
 | `claude.enableSystemPromptCache` | Enable system prompt caching | `false` | `true`, `false` |
-| `claude.cachingAtDepth` | Enable message history caching | `-1` | `-1` (disabled), `0` or positive integer |
+| `claude.cachingAtDepth` | Enable message history caching. Also applies to Claude models on OpenRouter, Electron Hub and NanoGPT (NanoGPT since 1.20.0) | `-1` | `-1` (disabled), `0` or positive integer |
 | `claude.extendedTTL` | Use 1h TTL instead of the default 5m. Note that this also increases the cost of the request. | `false` | `true`, `false` |
 | `claude.enableAdaptiveThinking` | Enables adaptive thinking for supported models (Opus 4.6+). Disable to enforce legacy thinking mode (with thinking budget). See: [Adaptive Thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking) | `false` | `true`, `false` |">
 <div class="table-wrapper scrollbar overflow-hidden">
@@ -1921,7 +1978,7 @@ Start.bat --port 8000 --listen false</code></pre>
 </tr>
 <tr>
 <td><code translate="no" v-pre>claude.cachingAtDepth</code></td>
-<td>Enable message history caching</td>
+<td>Enable message history caching. Also applies to Claude models on OpenRouter, Electron Hub and NanoGPT (NanoGPT since 1.20.0)</td>
 <td><code translate="no" v-pre>-1</code></td>
 <td><code translate="no" v-pre>-1</code> (disabled), <code translate="no" v-pre>0</code> or positive integer</td>
 </tr>
@@ -1982,6 +2039,31 @@ Start.bat --port 8000 --listen false</code></pre>
 <td>See: <a href="https://ai.google.dev/gemini-api/docs/imagen#imagen-configuration">https://ai.google.dev/gemini-api/docs/imagen#imagen-configuration</a></td>
 <td><code translate="no" v-pre>allow_adult</code></td>
 <td><code translate="no" v-pre>dont_allow</code>, <code translate="no" v-pre>allow_adult</code>, <code translate="no" v-pre>allow_all</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h3 id="nanogpt-configuration">NanoGPT Configuration</h3>
+<retype-table copy-text="| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `nanogpt.useDirectApi` | Use the [direct API host](https://docs.nano-gpt.com/api-reference/miscellaneous/api-hosts) for larger requests and longer inference. Keep it off on IPv6-only networks | `false` | `true`, `false` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+<th>Permitted Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>nanogpt.useDirectApi</code></td>
+<td>Use the <a href="https://docs.nano-gpt.com/api-reference/miscellaneous/api-hosts">direct API host</a> for larger requests and longer inference. Keep it off on IPv6-only networks</td>
+<td><code translate="no" v-pre>false</code></td>
+<td><code translate="no" v-pre>true</code>, <code translate="no" v-pre>false</code></td>
 </tr>
 </tbody>
 </table>

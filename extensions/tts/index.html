@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034766850">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851105647919">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,11 +38,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.851034766850" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851105647919" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
 
     <style>
         a {
@@ -222,6 +222,7 @@
 <li><strong>Edge</strong> - free, runs via Azure. When running with &quot;Plugin&quot; selected as the provider, you also need to install <a href="https://github.com/SillyTavern/SillyTavern-EdgeTTS-Plugin">this server plugin</a>. Other option requires Extras API (deprecated) to run.</li>
 <li><strong>Electron Hub</strong> - reuses your <a href="https://electronhub.ai/">Electron Hub</a> API key to access cloud voices (GPT-4o Mini TTS, Microsoft neural voices, etc.) with per-model controls.</li>
 <li><strong>ElevenLabs</strong> - paid subscription required. Get an API key from <a href="https://elevenlabs.io/">ElevenLabs</a>.</li>
+<li><strong>Fish Audio</strong> - requires an API key from <a href="https://fish.audio/app/api-keys">Fish Audio</a>. Your own voices are loaded automatically. Other voices can be added by their reference ID. Voice previews use API credits.</li>
 <li><strong>Google Translate</strong> - a free voice provided by Google, one per language, quality can vary widely.</li>
 <li><strong>Google Gemini TTS</strong> - requires an API key from either <a href="../../usage/api-connections/google/#google-vertex-ai">Vertex AI</a> or <a href="../../usage/api-connections/google/#google-ai-studio">AI Studio</a>, uses <a href="https://cloud.google.com/text-to-speech/docs/gemini-tts">Gemini TTS</a> models.</li>
 <li><strong>Kokoro</strong> - free, uses <a href="https://www.npmjs.com/package/kokoro-js">kokoro.js</a> to run the model locally in your browser. However, <a href="https://caniuse.com/webgpu">some browsers</a> may not support WebGPU for the device option.</li>
@@ -232,7 +233,12 @@
 <li><strong>Pollinations</strong> - free of charge access to OpenAI TTS models, but with a rate limit. <a href="https://pollinations.ai/">Website</a>.</li>
 <li><strong>Silero</strong> - free, runs on your PC, quality can vary widely. Requires a <a href="https://github.com/ouoertheo/silero-api-server">dedicated API server</a> installation or Extras API (deprecated).</li>
 <li><strong>System</strong> - uses your OS TTS engine, if one exists. Quality can vary widely depending on the OS.</li>
+<li><strong>VoxSherpa</strong> - free, uses the local HTTP server of the <a href="https://github.com/CodeBySonu95/VoxSherpa-TTS">VoxSherpa</a> Android app (6.1 or newer). Default endpoint: <code translate="no" v-pre>http://127.0.0.1:9595</code>. To use it from another device, allow LAN access in the app and enter the address of the phone.</li>
 <li><strong>XTTS</strong> - free, requires a dedicated API server installation. See the <a href="../xtts/">XTTS</a> page for setup instructions.</li>
+<li><strong>Chutes</strong> - cloud, uses your <a href="https://chutes.ai/">Chutes</a> API key.</li>
+<li><strong>Volcengine</strong> - cloud, requires a Volcengine (Doubao) App ID and Access Key.</li>
+<li><strong>SpeechT5</strong> - free, runs on the SillyTavern server.</li>
+<li><strong>Other local servers</strong> - each needs its own server installation: <a href="https://github.com/devnen/Chatterbox-TTS-Server">Chatterbox</a>, <a href="https://github.com/v3ucn/CosyVoice_For_Windows">CosyVoice</a>, <a href="https://github.com/X-T-E-R/GPT-SoVITS-Inference">GSVI</a>, <a href="https://github.com/guoql666/GPT-SoVITS_sillytavern_adapter">GPT-SoVITS-Adapter</a>, <a href="https://github.com/v3ucn/GPT-SoVITS-V2">GPT-SoVITS-V2</a>, <a href="https://github.com/litagin02/Style-Bert-VITS2">SBVits2</a>, <a href="https://github.com/Artrajz/vits-simple-api">VITS</a>, and TTS WebUI.</li>
 </ul>
 <p>More providers can be added by extensions. They show up in the same list once installed. To build one, see <a href="../../for-contributors/provider-integrations/#tts-providers">TTS providers</a>.</p>
 <h3 id="checkboxes">Checkboxes</h3>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851034766850">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851105647919">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -44,11 +44,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.851034766850" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851105647919" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851034766850" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851105647919" data-turbo-eval="false" defer></script>
 
     <style>
         a {
@@ -300,7 +300,7 @@ These concepts are going to be described in the following document.</p>
 <ul>
 <li><code translate="no" v-pre>/popup (text)</code> — shows a blocking popup, supports lite HTML formatting, e.g: <code translate="no" v-pre>/popup &lt;font color=red&gt;I'm red!&lt;/font&gt;</code>.</li>
 <li><code translate="no" v-pre>/setinput (text)</code> — replaces the contents of the user input bar with the provided text.</li>
-<li><code translate="no" v-pre>/speak voice=&quot;name&quot; (text)</code> — narrates the text using the selected TTS engine and the character name from the voice map, e.g. <code translate="no" v-pre>/speak name=&quot;Donald Duck&quot; Quack!</code>.</li>
+<li><code translate="no" v-pre>/speak voice=&quot;name&quot; (text)</code> — narrates the text using the selected TTS engine and the character name from the voice map, e.g. <code translate="no" v-pre>/speak voice=&quot;Donald Duck&quot; Quack!</code>.</li>
 <li><code translate="no" v-pre>/buttons labels=[&quot;a&quot;,&quot;b&quot;] (text)</code> — shows a blocking popup with the specified text and button labels. <code translate="no" v-pre>labels</code> must be a JSON-serialized array of strings or a variable name containing such an array. Returns the clicked button label into the pipe or empty string if canceled. The text supports lite HTML formatting.</li>
 <li><code translate="no" v-pre>/beep</code> — plays the message notification sound.</li>
 </ul>
@@ -907,8 +907,28 @@ To disable and allow endless loops, set <code translate="no" v-pre>guard=off</co
 </ul>
 </li>
 <li><code translate="no" v-pre>depth</code> — sets an injection depth for the in-chat position. 0 means insertion after the last message, 1 - before the last message, etc. Default: 4.</li>
+<li><code translate="no" v-pre>filter</code> — a closure that runs before each generation. The text is only injected if it returns <code translate="no" v-pre>true</code>. Example: <code translate="no" v-pre>filter={: /return {{getvar::combat}} :}</code>.</li>
 <li>Unnamed argument is a text to be injected. An empty string will unset the previous value for the provided identifier.</li>
 </ul>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-info"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-info" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5>Filters saved in a chat</h5>
+<p>Injections are saved with the chat, including their filters. If you open a chat with a filter that you have not used in this chat before, SillyTavern asks once if it may run. Until you allow it, the injection is not applied. Filters that you set by running <code translate="no" v-pre>/inject</code> yourself are allowed automatically.</p>
+<p>Imported chats keep their injections, but not the filters. Run <code translate="no" v-pre>/inject</code> again to set them.</p>
+        </div>
+    </div>
+</div>
 <h2 id="access-chat-messages">Access chat messages</h2>
 <h3 id="read-messages">Read messages</h3>
 <p>You can access messages in the currently selected chat using the <code translate="no" v-pre>/messages</code> command.</p>
@@ -1009,9 +1029,10 @@ This example will get you 3 last messages in the chat:</p>
 | `groupOverride`    | Inclusion Group Prioritize | Boolean (1/0) |
 | `groupWeight`      | Inclusion Group Weight | Number (0-100) |
 | `useGroupScoring`  | Group Scoring     | Boolean (1/0)   |
-| `characterFilterExclude` | Character Filter Exclude Mode | List of strings |
-| `characterFilterNames` | Character Filter Names | List of strings |
-| `characterFilterTags` | Character Filter Tags | List of strings |
+| `characterFilter` | Filter to Characters, Tags, or Personas | JSON array (see below) |
+| `characterFilterExclude` | Deprecated, use `characterFilter` | Boolean (1/0) |
+| `characterFilterNames` | Deprecated, use `characterFilter` | List of strings |
+| `characterFilterTags` | Deprecated, use `characterFilter` | List of strings |
 | `matchCharacterDepthPrompt` | Match Character Depth Prompt | Boolean (1/0) |
 | `matchCharacterDescription` | Match Character Description | Boolean (1/0) |
 | `matchCharacterPersonality` | Match Character Personality | Boolean (1/0) |
@@ -1139,18 +1160,23 @@ This example will get you 3 last messages in the chat:</p>
 <td style="text-align: left;">Boolean (1/0)</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code translate="no" v-pre>characterFilter</code></td>
+<td style="text-align: left;">Filter to Characters, Tags, or Personas</td>
+<td style="text-align: left;">JSON array (see below)</td>
+</tr>
+<tr>
 <td style="text-align: left;"><code translate="no" v-pre>characterFilterExclude</code></td>
-<td style="text-align: left;">Character Filter Exclude Mode</td>
-<td style="text-align: left;">List of strings</td>
+<td style="text-align: left;">Deprecated, use <code translate="no" v-pre>characterFilter</code></td>
+<td style="text-align: left;">Boolean (1/0)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code translate="no" v-pre>characterFilterNames</code></td>
-<td style="text-align: left;">Character Filter Names</td>
+<td style="text-align: left;">Deprecated, use <code translate="no" v-pre>characterFilter</code></td>
 <td style="text-align: left;">List of strings</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code translate="no" v-pre>characterFilterTags</code></td>
-<td style="text-align: left;">Character Filter Tags</td>
+<td style="text-align: left;">Deprecated, use <code translate="no" v-pre>characterFilter</code></td>
 <td style="text-align: left;">List of strings</td>
 </tr>
 <tr>
@@ -1187,6 +1213,18 @@ This example will get you 3 last messages in the chat:</p>
 </table>
 </div>
 </retype-table>
+<p><strong>Character filter</strong></p>
+<p><code translate="no" v-pre>characterFilter</code> is a JSON array. Every item has three properties:</p>
+<ul>
+<li><code translate="no" v-pre>type</code> — <code translate="no" v-pre>character</code>, <code translate="no" v-pre>tag</code>, or <code translate="no" v-pre>persona</code>.</li>
+<li><code translate="no" v-pre>name</code> — the character&#x27;s file name without extension, the ID of the tag, or the avatar file name of the persona.</li>
+<li><code translate="no" v-pre>state</code> — <code translate="no" v-pre>oneOf</code>, <code translate="no" v-pre>required</code>, or <code translate="no" v-pre>excluded</code>. See <a href="../core-concepts/worldinfo/#character-filter">Character Filter</a>.</li>
+</ul>
+<div id="valid-entry-fields-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div class="codeblock-title">stscript</div>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/setentryfield file=chatLore uid=123 field=characterFilter [{&quot;type&quot;: &quot;character&quot;, &quot;name&quot;: &quot;Seraphina&quot;, &quot;state&quot;: &quot;required&quot;}]</code></pre>
+</doc-codeblock></div>
+<p>Setting the field replaces the whole filter. Items with an unknown <code translate="no" v-pre>type</code> or <code translate="no" v-pre>state</code> are dropped.</p>
 <p><strong>Logic values</strong></p>
 <ul>
 <li>0 = AND ANY</li>
@@ -1483,7 +1521,12 @@ Every click increments the variable <code translate="no" v-pre>clicks</code> by 
 <li><code translate="no" v-pre>user</code>     - bool   - auto execute on user message, e.g., <code translate="no" v-pre>user=true</code></li>
 <li><code translate="no" v-pre>bot</code>      - bool   - auto execute on AI message, e.g., <code translate="no" v-pre>bot=true</code></li>
 <li><code translate="no" v-pre>load</code>     - bool   - auto execute on chat load, e.g., <code translate="no" v-pre>load=true</code></li>
-<li><code translate="no" v-pre>title</code>    - bool   - title / tooltip to be shown on button, e.g., <code translate="no" v-pre>title=&quot;My Fancy Button&quot;</code></li>
+<li><code translate="no" v-pre>new</code>        - bool   - auto execute on new chat, e.g., <code translate="no" v-pre>new=true</code></li>
+<li><code translate="no" v-pre>group</code>      - bool   - auto execute on group member selection, e.g., <code translate="no" v-pre>group=true</code></li>
+<li><code translate="no" v-pre>generation</code> - bool   - auto execute before message generation, e.g., <code translate="no" v-pre>generation=true</code></li>
+<li><code translate="no" v-pre>icon</code>       - string - icon to show on the button, e.g., <code translate="no" v-pre>icon=fa-pencil</code></li>
+<li><code translate="no" v-pre>showlabel</code>  - bool   - show the label even when an icon is assigned, e.g., <code translate="no" v-pre>showlabel=true</code></li>
+<li><code translate="no" v-pre>title</code>    - string - title / tooltip to be shown on button, e.g., <code translate="no" v-pre>title=&quot;My Fancy Button&quot;</code></li>
 </ul>
 <h4 id="delete-quick-reply">Delete Quick Reply</h4>
 <ul>
@@ -1496,6 +1539,7 @@ Every click increments the variable <code translate="no" v-pre>clicks</code> by 
 <p>Arguments:</p>
 <ul>
 <li><code translate="no" v-pre>newlabel</code> - string - new text for the button, e.g. <code translate="no" v-pre>newlabel=MyRenamedButton</code></li>
+<li><code translate="no" v-pre>id</code>       - int    - numeric ID of the Quick Reply, e.g., <code translate="no" v-pre>id=42</code></li>
 <li><code translate="no" v-pre>label</code>    - string - text on the button, e.g., <code translate="no" v-pre>label=MyButton</code></li>
 <li><code translate="no" v-pre>set</code>      - string - name of the QR set, e.g., <code translate="no" v-pre>set=PresetName1</code></li>
 <li><code translate="no" v-pre>hidden</code>   - bool   - whether the button should be hidden, e.g., <code translate="no" v-pre>hidden=true</code></li>
@@ -1503,25 +1547,28 @@ Every click increments the variable <code translate="no" v-pre>clicks</code> by 
 <li><code translate="no" v-pre>user</code>     - bool   - auto execute on user message, e.g., <code translate="no" v-pre>user=true</code></li>
 <li><code translate="no" v-pre>bot</code>      - bool   - auto execute on AI message, e.g., <code translate="no" v-pre>bot=true</code></li>
 <li><code translate="no" v-pre>load</code>     - bool   - auto execute on chat load, e.g., <code translate="no" v-pre>load=true</code></li>
-<li><code translate="no" v-pre>title</code>    - bool   - title / tooltip to be shown on button, e.g., <code translate="no" v-pre>title=&quot;My Fancy Button&quot;</code></li>
+<li><code translate="no" v-pre>new</code>        - bool   - auto execute on new chat, e.g., <code translate="no" v-pre>new=true</code></li>
+<li><code translate="no" v-pre>group</code>      - bool   - auto execute on group member selection, e.g., <code translate="no" v-pre>group=true</code></li>
+<li><code translate="no" v-pre>generation</code> - bool   - auto execute before message generation, e.g., <code translate="no" v-pre>generation=true</code></li>
+<li><code translate="no" v-pre>icon</code>       - string - icon to show on the button, e.g., <code translate="no" v-pre>icon=fa-pencil</code></li>
+<li><code translate="no" v-pre>showlabel</code>  - bool   - show the label even when an icon is assigned, e.g., <code translate="no" v-pre>showlabel=true</code></li>
+<li><code translate="no" v-pre>title</code>    - string - title / tooltip to be shown on button, e.g., <code translate="no" v-pre>title=&quot;My Fancy Button&quot;</code></li>
 </ul>
 <h4 id="section"></h4>
 <ul>
-<li><code translate="no" v-pre>qr-get</code> - retrieves all of a Quick Reply&#x27;s properties, example: <code translate="no" v-pre>/qr-get set=myQrSet id=42</code></li>
+<li><code translate="no" v-pre>/qr-get</code> - retrieves all of a Quick Reply&#x27;s properties, example: <code translate="no" v-pre>/qr-get set=myQrSet id=42</code></li>
 </ul>
 <h4 id="create-or-update-qr-preset">Create or update QR preset</h4>
 <ul>
-<li><code translate="no" v-pre>/qr-presetupdate (arguments [label])</code> or <code translate="no" v-pre>/qr-presetadd (arguments [label])</code></li>
+<li><code translate="no" v-pre>/qr-set-create (arguments [name])</code> (alias <code translate="no" v-pre>/qr-presetadd</code>) creates a new set and overrides an existing one, example: <code translate="no" v-pre>/qr-set-create MyNewPreset</code></li>
+<li><code translate="no" v-pre>/qr-set-update (arguments [name])</code> (alias <code translate="no" v-pre>/qr-presetupdate</code>) updates an existing set</li>
 </ul>
 <p>Arguments:</p>
 <ul>
-<li><code translate="no" v-pre>enabled</code> - bool - enable or disable the preset</li>
 <li><code translate="no" v-pre>nosend</code>  - bool - disable send / insert in user input (invalid for slash commands)</li>
 <li><code translate="no" v-pre>before</code>  - bool - place QR before user input</li>
-<li><code translate="no" v-pre>slots</code>   - int  - number of slots</li>
 <li><code translate="no" v-pre>inject</code>  - bool - inject user input automatically (if disabled use <code translate="no" v-pre>{{input}}</code>)</li>
 </ul>
-<p>Create a new preset (overrides existing ones), example: <code translate="no" v-pre>/qr-presetadd slots=3 MyNewPreset</code></p>
 <h4 id="add-qr-context-menu">Add QR context menu</h4>
 <ul>
 <li><code translate="no" v-pre>/qr-contextadd (set=string label=string chain=bool [preset name])</code> – add context menu preset to a QR, example: <code translate="no" v-pre>/qr-contextadd set=MyPreset label=MyButton chain=true MyOtherPreset</code></li>
@@ -1566,6 +1613,7 @@ Every click increments the variable <code translate="no" v-pre>clicks</code> by 
 <li><code translate="no" v-pre>/bg (name)</code> — finds and sets a background using fuzzy names matching. Respect the chat background lock state.</li>
 <li><code translate="no" v-pre>/lockbg</code> — locks the background image for the current chat.</li>
 <li><code translate="no" v-pre>/unlockbg</code> — unlocks the background image for the current chat.</li>
+<li><code translate="no" v-pre>/custom-css (on|off|toggle)</code> — turns the Custom CSS on or off without deleting it. Returns <code translate="no" v-pre>true</code> or <code translate="no" v-pre>false</code>. Without an argument, it only returns the current state.</li>
 </ol>
 <h2 id="more-examples">More examples</h2>
 <h3 id="generate-chat-summary-by-ikaridevgit">Generate chat summary (by @IkariDevGIT)</h3>

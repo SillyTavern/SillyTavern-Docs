@@ -35,7 +35,7 @@ A UI extension can add a named provider to the **Chat Completion Source** list. 
 This is the recommended route for a service with more than a handful of users: nobody has to copy an endpoint or work out which request parameter the service rejects.
 
 !!!info Requirements
-The Custom provider API is version 1 and needs SillyTavern 1.20.0 or newer. Until that release is out, use the `staging` branch.
+The Custom provider API is version 1 and needs SillyTavern 1.20.0 or newer.
 !!!
 
 ### Start from the example
@@ -340,7 +340,7 @@ The request is sent by the SillyTavern server, so the service does not need to a
 For a service with its own API, a UI extension adds a provider to the TTS provider list. The extension talks to the API through SillyTavern's **keyed provider requests**, so it can use a key without ever seeing it.
 
 !!!info Requirements
-Keyed provider requests are version 1 and need SillyTavern 1.20.0 or newer. Until that release is out, use the `staging` branch.
+Keyed provider requests are version 1 and need SillyTavern 1.20.0 or newer.
 !!!
 
 #### Start from the example

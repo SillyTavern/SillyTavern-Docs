@@ -64,7 +64,7 @@ Now let's add a little bit of interactivity to the script. We will accept the in
 
 - `/popup (text)` — shows a blocking popup, supports lite HTML formatting, e.g: `/popup <font color=red>I'm red!</font>`.
 - `/setinput (text)` — replaces the contents of the user input bar with the provided text.
-- `/speak voice="name" (text)` — narrates the text using the selected TTS engine and the character name from the voice map, e.g. `/speak name="Donald Duck" Quack!`.
+- `/speak voice="name" (text)` — narrates the text using the selected TTS engine and the character name from the voice map, e.g. `/speak voice="Donald Duck" Quack!`.
 - `/buttons labels=["a","b"] (text)` — shows a blocking popup with the specified text and button labels. `labels` must be a JSON-serialized array of strings or a variable name containing such an array. Returns the clicked button label into the pipe or empty string if canceled. The text supports lite HTML formatting.
 - `/beep` — plays the message notification sound.
 
@@ -717,7 +717,14 @@ Scripts can add custom LLM prompt injections, making it essentially an equivalen
   - `before`: before main prompt.
   - `chat`: in-chat.
 - `depth` — sets an injection depth for the in-chat position. 0 means insertion after the last message, 1 - before the last message, etc. Default: 4.
+- `filter` — a closure that runs before each generation. The text is only injected if it returns `true`. Example: `filter={: /return {{getvar::combat}} :}`.
 - Unnamed argument is a text to be injected. An empty string will unset the previous value for the provided identifier.
+
+!!!info Filters saved in a chat
+Injections are saved with the chat, including their filters. If you open a chat with a filter that you have not used in this chat before, SillyTavern asks once if it may run. Until you allow it, the injection is not applied. Filters that you set by running `/inject` yourself are allowed automatically.
+
+Imported chats keep their injections, but not the filters. Run `/inject` again to set them.
+!!!
 
 ## Access chat messages
 
@@ -829,15 +836,30 @@ World Info (also known as Lorebook) is a highly utilitarian tool for dynamically
 | `groupOverride`    | Inclusion Group Prioritize | Boolean (1/0) |
 | `groupWeight`      | Inclusion Group Weight | Number (0-100) |
 | `useGroupScoring`  | Group Scoring     | Boolean (1/0)   |
-| `characterFilterExclude` | Character Filter Exclude Mode | List of strings |
-| `characterFilterNames` | Character Filter Names | List of strings |
-| `characterFilterTags` | Character Filter Tags | List of strings |
+| `characterFilter` | Filter to Characters, Tags, or Personas | JSON array (see below) |
+| `characterFilterExclude` | Deprecated, use `characterFilter` | Boolean (1/0) |
+| `characterFilterNames` | Deprecated, use `characterFilter` | List of strings |
+| `characterFilterTags` | Deprecated, use `characterFilter` | List of strings |
 | `matchCharacterDepthPrompt` | Match Character Depth Prompt | Boolean (1/0) |
 | `matchCharacterDescription` | Match Character Description | Boolean (1/0) |
 | `matchCharacterPersonality` | Match Character Personality | Boolean (1/0) |
 | `matchCreatorNotes` | Match Creator Notes | Boolean (1/0) |
 | `matchPersonaDescription` | Match Persona Description | Boolean (1/0) |
 | `matchScenario` | Match Scenario | Boolean (1/0) |
+
+**Character filter**
+
+`characterFilter` is a JSON array. Every item has three properties:
+
+- `type` — `character`, `tag`, or `persona`.
+- `name` — the character's file name without extension, the ID of the tag, or the avatar file name of the persona.
+- `state` — `oneOf`, `required`, or `excluded`. See [Character Filter](/Usage/worldinfo.md#character-filter).
+
+```stscript
+/setentryfield file=chatLore uid=123 field=characterFilter [{"type": "character", "name": "Seraphina", "state": "required"}]
+```
+
+Setting the field replaces the whole filter. Items with an unknown `type` or `state` are dropped.
 
 **Logic values**
 
@@ -1153,7 +1175,12 @@ Arguments:
 - `user`     - bool   - auto execute on user message, e.g., `user=true`
 - `bot`      - bool   - auto execute on AI message, e.g., `bot=true`
 - `load`     - bool   - auto execute on chat load, e.g., `load=true`
-- `title`    - bool   - title / tooltip to be shown on button, e.g., `title="My Fancy Button"`
+- `new`        - bool   - auto execute on new chat, e.g., `new=true`
+- `group`      - bool   - auto execute on group member selection, e.g., `group=true`
+- `generation` - bool   - auto execute before message generation, e.g., `generation=true`
+- `icon`       - string - icon to show on the button, e.g., `icon=fa-pencil`
+- `showlabel`  - bool   - show the label even when an icon is assigned, e.g., `showlabel=true`
+- `title`    - string - title / tooltip to be shown on button, e.g., `title="My Fancy Button"`
 
 #### Delete Quick Reply
 
@@ -1165,6 +1192,7 @@ Arguments:
 
 Arguments:
 - `newlabel` - string - new text for the button, e.g. `newlabel=MyRenamedButton`
+- `id`       - int    - numeric ID of the Quick Reply, e.g., `id=42`
 - `label`    - string - text on the button, e.g., `label=MyButton`
 - `set`      - string - name of the QR set, e.g., `set=PresetName1`
 - `hidden`   - bool   - whether the button should be hidden, e.g., `hidden=true`
@@ -1172,24 +1200,26 @@ Arguments:
 - `user`     - bool   - auto execute on user message, e.g., `user=true`
 - `bot`      - bool   - auto execute on AI message, e.g., `bot=true`
 - `load`     - bool   - auto execute on chat load, e.g., `load=true`
-- `title`    - bool   - title / tooltip to be shown on button, e.g., `title="My Fancy Button"`
+- `new`        - bool   - auto execute on new chat, e.g., `new=true`
+- `group`      - bool   - auto execute on group member selection, e.g., `group=true`
+- `generation` - bool   - auto execute before message generation, e.g., `generation=true`
+- `icon`       - string - icon to show on the button, e.g., `icon=fa-pencil`
+- `showlabel`  - bool   - show the label even when an icon is assigned, e.g., `showlabel=true`
+- `title`    - string - title / tooltip to be shown on button, e.g., `title="My Fancy Button"`
 
 ####
 
-* `qr-get` - retrieves all of a Quick Reply's properties, example: `/qr-get set=myQrSet id=42`
+* `/qr-get` - retrieves all of a Quick Reply's properties, example: `/qr-get set=myQrSet id=42`
 
 #### Create or update QR preset
 
-* `/qr-presetupdate (arguments [label])` or `/qr-presetadd (arguments [label])`
+* `/qr-set-create (arguments [name])` (alias `/qr-presetadd`) creates a new set and overrides an existing one, example: `/qr-set-create MyNewPreset`
+* `/qr-set-update (arguments [name])` (alias `/qr-presetupdate`) updates an existing set
 
 Arguments:
-- `enabled` - bool - enable or disable the preset
 - `nosend`  - bool - disable send / insert in user input (invalid for slash commands)
 - `before`  - bool - place QR before user input
-- `slots`   - int  - number of slots
 - `inject`  - bool - inject user input automatically (if disabled use `{{input}}`)
-
-Create a new preset (overrides existing ones), example: `/qr-presetadd slots=3 MyNewPreset`
 
 #### Add QR context menu
 
@@ -1241,6 +1271,7 @@ Scripts can also interact with SillyTavern's UI: navigate through the chats or c
 7. `/bg (name)` — finds and sets a background using fuzzy names matching. Respect the chat background lock state.
 8. `/lockbg` — locks the background image for the current chat.
 9. `/unlockbg` — unlocks the background image for the current chat.
+10. `/custom-css (on|off|toggle)` — turns the Custom CSS on or off without deleting it. Returns `true` or `false`. Without an argument, it only returns the current state.
 
 ## More examples
 
