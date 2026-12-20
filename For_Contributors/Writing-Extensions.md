@@ -871,6 +871,42 @@ const quietResult = await generateQuietPrompt({
 });
 ```
 
+## Asking a decision model
+
+`SillyTavern.getContext().decisions` asks questions with the [decision model](/extensions/Decision-Models.md) of the user, and `connectionProfiles` lists the saved profiles without addresses and keys.
+
+```js
+const { decisions } = SillyTavern.getContext();
+const result = await decisions.evaluate({
+    state: { lastMessage: message.mes },
+    questions: {
+        mood: { type: 'choice', instruction: 'What is the mood?', options: ['calm', 'tense'] },
+        moved: { type: 'boolean', instruction: 'Did they go to another place?' },
+    },
+    signal,
+    consumer: 'my-extension',
+});
+if (result.answers.mood.status === 'ok') setMusic(result.answers.mood.value);
+```
+
+The user can switch Decision Models off. Then `decisions.isEnabled()` is `false`, and every answer has the error `disabled`. Without a `profileId`, the decision model the user selected is asked, so your extension needs no setting for it. The event `DECISION_PROFILE_CHANGED` tells when another one was selected.
+
+Check the `status` of each answer. A missing answer is not a "no". `evaluate` throws only if the request itself is wrong, not if the connection fails.
+
+| Member | Use |
+| --- | --- |
+| `isEnabled()` | Whether the user has Decision Models switched on |
+| `evaluate(request)` | Asks questions about a text or plain data |
+| `selectConnectionProfile(request)` | Chooses one of the given profiles. It does not select it |
+| `getCapabilities(profileId)`, `listProfiles()` | What a connection can answer |
+| `listModels(profileId)` | Asks the service of a decision model which models it has |
+| `getDiagnostics()` | Time, requests and tokens of the latest decisions, without their content |
+| `routing` | Reads, sets, pins and tests the adaptive profile |
+
+`connectionProfiles.stack` reads and changes stacks: `get`, `add`, `remove`, `setEnabled`, `getChoice`, `choose`, `move`, `savePartial`, `getSharedConnection` and `setSharedConnection`. Check `connectionProfiles.stack.isEnabled()` first. Changes are rejected while Connection Profiles is switched off.
+
+Send only what the questions need, and never run an answer as a command.
+
 ## Registering custom macros
 
 You can register custom macros that can be used anywhere where macro substitutions are supported, e.g. in the character card fields, STscript commands, prompt templates, etc.
