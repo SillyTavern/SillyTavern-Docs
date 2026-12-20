@@ -16,10 +16,9 @@ can be found and installed in the [extension library](#extension-library).
 
 To open or close the Extensions panel, choose **<i class="fa-solid fa-cubes fa-fw"></i> Extensions** in the top bar.
 
-- **<i class="fa-solid fa-cubes"></i> Manage extensions**: Activate, deactivate, and update extensions
+- **<i class="fa-solid fa-cubes"></i> Manage extensions**: Enable, disable, and update extensions. See [Manage installed extensions](#manage-installed-extensions)
 - **<i class="fa-solid fa-book-open"></i> Browse extensions**: Find, install and learn about extensions. See [Extension library](#extension-library)
 - **Download Assets**: Get characters, sounds, and other files from the SillyTavern repository
-- **Notify on extension updates**: Check to be notified when there are updates available for installed extensions
 - **<i class="fa-solid fa-cloud-arrow-down"></i> Install extension**: Import a [third-party extension](#third-party-extensions) from a Git repository URL
 
 ## Extension library
@@ -46,7 +45,31 @@ Each page answers six questions: whether the extension sends or downloads data, 
 The answers are information, not a limit. Every extension can read and change everything in SillyTavern, including your chats and settings. Being on the list does not mean that somebody checked the code. Install only extensions from people you trust.
 !!!
 
-Press **Install** to add the extension. You can use it right away. To disable or delete an extension, open its page again. Some extensions change with the next reload only. Updates and branches are in **<i class="fa-solid fa-cubes"></i> Manage extensions**.
+Press **Install** to add the extension. You can use it right away.
+
+### Manage installed extensions
+
+Press **<i class="fa-solid fa-cubes"></i> Manage extensions** in the Extensions panel, or choose **Installed** in the library. Extensions that could not be loaded come first, with the reason. Extensions with an update come next.
+
+- Use the switch next to an extension to enable or disable it. Built-in extensions have the same switch under **Built-in**.
+- **Disable all** turns off all installed extensions. Built-in extensions stay on. **Restore** turns on the ones that **Disable all** turned off.
+- Open the page of an extension to switch its branch, clean its data, or delete it. Administrators can also choose whether it is available to all users.
+
+Most changes need a reload. Press **Reload** when you are done.
+
+### Update extensions
+
+The library checks for updates when you open **Installed** for the first time after loading SillyTavern. The check contacts the server that each extension was installed from, usually GitHub. Press **Update** next to an extension, or **Update all**, and then **Reload**.
+
+**Automatic updates** sets what happens once a day, when SillyTavern is loaded:
+
+- **Off** does nothing.
+- **Notify once a day** shows which extensions have an update.
+- **Install once a day** installs the updates. They are used after the next reload.
+
+The page of each extension has its own **Automatic updates** switch. At first, it is set to what the author of the extension chose. Disabled extensions are not updated automatically. Extensions for all users are updated only for administrators.
+
+These extensions are also updated when SillyTavern itself has a new version, even with **Off**. To prevent this, set [`extensions.autoUpdate`](../Administration/config-yaml.md) to `false`.
 
 ### Choose where the list comes from
 

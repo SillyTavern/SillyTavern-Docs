@@ -114,7 +114,7 @@ Downloadable extensions are mounted into the `/scripts/extensions/third-party` f
 * `js` is the main JS file reference and is required.
 * `css` is an optional style file reference.
 * `author` is required. It should contain the name or contact info of the author(s).
-* `auto_update` is set to `true` if the extension should auto-update when the version of the ST package changes.
+* `auto_update` is set to `true` if the extension should auto-update when the version of the ST package changes, and once a day if the user chose that. Users can change this for each extension.
 * `i18n` is an optional object that specifies the supported locales and their corresponding JSON files (see below).
 * `dependencies` is an optional array of strings specifying other **extensions** that this extension depends on.
 * `generate_interceptor` is an optional string that specifies the name of a global function called on text generation requests.
