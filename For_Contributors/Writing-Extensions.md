@@ -1093,6 +1093,41 @@ registerFunctionTool({
 });
 ```
 
+## Long-term memory
+
+`getContext().memory` gives access to the memories of the [Long-term Memory](/extensions/Long-term-Memory.md) extension. The object always exists. If the extension is disabled, searches and lists are empty, and changes do nothing.
+
+```js
+const { memory } = SillyTavern.getContext();
+
+// 'disabled', 'setup', 'off', 'starting', 'problem' or 'ready'
+if (memory.getState() === 'ready') {
+    const found = await memory.search('the old lighthouse', { maxTokens: 300 });
+    console.log(found.map(x => x.text));
+
+    const id = await memory.add('Ines is afraid of storms.', { scope: 'character' });
+    await memory.edit(id, { isPinned: true });
+}
+```
+
+| Function | Description |
+| --- | --- |
+| `getState()` | State of the memory |
+| `search(query, { maxTokens })` | Finds memories that the open chat can use |
+| `getUsed()` | Memories that were added to the prompt of the last reply |
+| `list({ from, limit })` | Exchanges and added memories, the newest first. `from` is `'known'` (default), `'chat'` or `'all'` |
+| `add(text, { scope, isPinned })` | Adds a memory and returns its ID. `scope` is `'relationship'` (default), `'character'`, `'persona'`, `'chat'` or `'global'` |
+| `edit(id, { text, isPinned, scope })` | Changes a memory and returns its ID from then on |
+| `forget(id)` | Deletes a memory. Returns `false` if it does not exist |
+| `getChat()` | Mode of the open chat, and whether it is learned: `{ mode, learn }` |
+| `setChat({ mode, learn })` | Changes them. Returns `false` if that was not possible |
+
+`add()` and `edit()` return an empty string if they did not work. While the memory is on, the functions throw an error if Hindsight can't be reached.
+
+!!!
+The ID of a learned memory changes with its text. After `edit()`, use the ID that it returns.
+!!!
+
 ## Action loader
 
 The action loader provides a loading overlay and toast notification system for long-running operations. It replaces the deprecated `showLoader()` / `hideLoader()` functions.

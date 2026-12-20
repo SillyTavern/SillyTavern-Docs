@@ -78,6 +78,10 @@ A storage of HTML files containing error pages for various HTTP status codes. Th
 - `unauthorized.html`: Displayed when the basic authentication fails.
 - `url-not-found.html`: Displayed when a requested resource is not found.
 
+### `data/_hindsight`
+
+The installation of Hindsight for [Long-term Memory](/extensions/Long-term-Memory.md), shared by all users. The memories are in the folder of each user.
+
 ### `data/_storage`
 
 A storage for [user account data](./multi-user.md).

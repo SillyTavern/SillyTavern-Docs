@@ -62,6 +62,12 @@ Finds relevant messages from chat history and adds them into the context
 :::
 
 :::callout
+**[Long-term Memory](Long-term-Memory.md)**
+
+Remembers what happened in other chats and adds the relevant memories to the prompt
+:::
+
+:::callout
 **[Text To Speech](TTS.md)**
 
 Voice narration for your chat messages via ElevenLabs, Silero, your system TTS, **[AllTalk](AllTalk.md)**, **[XTTS](XTTS.md)**, and more

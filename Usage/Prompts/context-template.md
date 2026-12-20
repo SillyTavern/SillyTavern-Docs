@@ -51,6 +51,7 @@ The `{{anchorBefore}}` and `{{anchorAfter}}` are generic placeholders for prompt
 * [Author's Note](/Usage/Characters/Author's-Note.md)
 * [Summaries](/extensions/Summarize.md)
 * [Chat Vectorization](/extensions/Chat-vectorization.md) / [Data Bank](/Usage/Characters/data-bank.md)
+* [Long-term Memory](/extensions/Long-term-Memory.md)
 * [STscript injections](/For_Contributors/st-script.md#prompt-injections)
 * [Web Search](/extensions/WebSearch.md)
 

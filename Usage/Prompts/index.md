@@ -17,6 +17,7 @@ The prompt can include a variety of different types of text, including:
 * [Information about the "world"](/Usage/worldinfo.md) that the AI is interacting with
 * Relevant documents or information from [Data Bank](/Usage/Characters/data-bank.md)
 * [Summaries](/extensions/Summarize.md) of the past conversation
+* [Memories](/extensions/Long-term-Memory.md) from other chats
 * Results of [web searches](/extensions/WebSearch.md) or other [external data sources](/For_Contributors/Function-Calling.md)
 * Previous messages in the conversation
 * **Your message to the AI**
