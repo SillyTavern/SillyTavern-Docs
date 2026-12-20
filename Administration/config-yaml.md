@@ -347,6 +347,14 @@ Requires localhost or a domain with HTTPS, otherwise will not work!
 | `backups.chat.maxTotalBackups` | Maximum total chat backups to keep | `-1` | Any positive integer or -1 |
 | `backups.allowFullDataBackup` | Allow users to create a full backup archive of their data | `true` | `true`, `false` |
 
+## Long-term Memory Configuration
+
+See [Long-term Memory](/extensions/Long-term-Memory.md).
+
+| Setting | Description | Default | Permitted Values |
+|---------|-------------|---------|-----------------|
+| `memory.allowInstall` | Allow administrators to install Hindsight from the Long-term Memory settings. Requires about 2 GB of disk space, and more than 1 GB of RAM for each user with Long-term Memory enabled | `true` | `true`, `false` |
+
 ## [Extensions Configuration](/extensions/index.md)
 
 | Setting | Description | Default | Permitted Values |
@@ -359,14 +367,6 @@ Requires localhost or a domain with HTTPS, otherwise will not work!
 | `extensions.models.embedding` | HuggingFace model ID for embeddings | `"Cohee/jina-embeddings-v2-base-en"` | Valid model ID |
 | `extensions.models.speechToText` | HuggingFace model ID for speech-to-text | `"Xenova/whisper-small"` | Valid model ID |
 | `extensions.models.textToSpeech` | HuggingFace model ID for text-to-speech | `"Xenova/speecht5_tts"` | Valid model ID |
-
-## Long-term Memory Configuration
-
-See [Long-term Memory](/extensions/Long-term-Memory.md).
-
-| Setting | Description | Default | Permitted Values |
-|---------|-------------|---------|-----------------|
-| `memory.allowInstall` | Allow administrators to install Hindsight from the Long-term Memory settings. Requires about 2 GB of disk space, and more than 1 GB of RAM for each user with Long-term Memory enabled | `true` | `true`, `false` |
 
 ## [Server Plugins](/For_Contributors/Server-Plugins.md)
 
