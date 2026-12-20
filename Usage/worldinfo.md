@@ -185,6 +185,7 @@ If empty, can be backfilled using the entries' first key by clicking on the "Fil
 1. 🔵 (Blue Circle) = The entry does not need any keywords, and will trigger regardless of content.
 2. 🟢 (Green Circle) = The entry will be triggered only in the presence of the keyword.
 3. 🔗 (Chain Link) = The entry is allowed to be inserted by embedding similarity.
+4. ⚖️ (Scales) = A decision model checks if the entry fits the latest messages. See [Decision Models](/extensions/Decision-Models.md#world-info).
 
 Each Entry also has a toggle that allows you to enable or disable the entry.
 

@@ -50,6 +50,11 @@ Local classification defaults to 28 possible image labels: [Cohee/distilbert-bas
 
 To use the 6-option classification model, change the value of `extensions.models.classification` variable in the `config.yaml` file to: [Cohee/bert-base-uncased-emotion-onnx](https://huggingface.co/Cohee/bert-base-uncased-emotion-onnx)
 
+### Setup Instructions (with a decision model)
+
+1. Select a model in the [Decision Models](Decision-Models.md) extension.
+2. Select "Decision Model" as the Classifier API.
+
 ### Setup Instructions (with LLM)
 
 1. Connect to any of the supported and properly configured APIs via **<i class="fa-solid fa-plug"></i> API Connections**.

@@ -39,6 +39,10 @@ Characters are drafted based on the order they are presented in the group member
 
 Activates one random character who hasn't spoken yet since the last user message. If all characters have spoken, selects one randomly until the next user message.
 
+### Decision Model
+
+A decision model chooses who speaks next, based on the latest messages. See [Decision Models](/extensions/Decision-Models.md#group-chats).
+
 ## Group generation handling mode
 
 This setting decides how to handle the character information of the group chat members. No matter the choice, the group chat history is always shared between all the members.

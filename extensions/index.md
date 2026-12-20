@@ -50,6 +50,12 @@ Images (aka 'sprites') of your AI character, shown next to or behind the chat wi
 :::
 
 :::callout
+**[Decision Models](Decision-Models.md)**
+
+A small, fast model answers questions about the chat, and the answers select expressions, speakers, World Info entries or the connection that writes
+:::
+
+:::callout
 **[Summarize](Summarize.md)**
 
 Auto-summary of the chat history
