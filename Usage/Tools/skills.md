@@ -93,7 +93,7 @@ A skill is only a folder with a text file. Create the folder yourself if the ski
 
 4. Move the folder into `data/<user-handle>/skills` and open the Tools menu. You can also pack the folder as a ZIP file and upload it with **Add skill**.
 
-You can edit the files any time. The next message uses the newest text.
+You can edit the files any time. The next message uses the newest text. If the files change while the model is writing a reply, it has to check the new instructions before it can read other files of the skill or run its scripts.
 
 ## Scripts of skills
 
