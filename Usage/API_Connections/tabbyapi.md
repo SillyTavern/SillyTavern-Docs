@@ -25,12 +25,9 @@ You can now chat using TabbyAPI!
 
 ### TabbyAPI Loader
 The developers of TabbyAPI created an official extension to load/unload models directly from SillyTavern. Installation is simple:
-1. In SillyTavern, click on the Extensions tab and navigate to Download Extensions & Assets.
-2. Copy `https://raw.githubusercontent.com/theroyallab/ST-repo/main/index.json` into Assets URL and click the plug button to the right.
-3. You should see something like this. Click the download button next to Tabby Loader.
-
-    ![Tabby Loader](/static/tabby-assets.png)
-
+1. In SillyTavern, open the Extensions panel and press **Browse extensions**.
+2. Press **Change**, choose **Custom list**, enter `https://raw.githubusercontent.com/theroyallab/ST-repo/main/index.json`, and press **Download list**.
+3. Open Tabby Loader and press **Install**. Afterwards, you can change back to the official list the same way.
 4. If the installation was successful, you should see a green pop-up message at the top of your screen. Under the extensions tab, navigate to TabbyAPI Loader and copy your admin key from the TabbyAPI terminal into Admin Key.
 5. Click the refresh button next to Model Select. When you click on the textbox just below it, you should see all of the models in your model directory.
 

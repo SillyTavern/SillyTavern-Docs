@@ -10,20 +10,80 @@ route: /extensions/
 
 SillyTavern comes with many extensions that can be enabled or disabled in the Extensions panel. Extensions can add new
 features, change the behavior of existing features, or provide additional content for your AI to use. More extensions
-can be installed from the "Download Extensions & Assets" menu in the Extensions panel.
+can be found and installed in the [extension library](#extension-library).
 
 ## Extensions panel
 
 To open or close the Extensions panel, choose **<i class="fa-solid fa-cubes fa-fw"></i> Extensions** in the top bar.
 
-- **<i class="fa-solid fa-cubes"></i> Manage extensions**: Activate, deactivate, and update extensions
-- **Download Extensions & Assets**: Install [more extensions](#installable-extensions), characters, sounds, and backgrounds from the SillyTavern repository
-- **Notify on extension updates**: Check to be notified when there are updates available for installed extensions
+- **<i class="fa-solid fa-cubes"></i> Manage extensions**: Enable, disable, and update extensions. See [Manage installed extensions](#manage-installed-extensions)
+- **<i class="fa-solid fa-book-open"></i> Browse extensions**: Find, install and learn about extensions. See [Extension library](#extension-library)
+- **Download Assets**: Get characters, sounds, and other files from the SillyTavern repository
 - **<i class="fa-solid fa-cloud-arrow-down"></i> Install extension**: Import a [third-party extension](#third-party-extensions) from a Git repository URL
+
+## Extension library
+
+The library shows all extensions in one place: the ones that come with SillyTavern, the ones you installed, and the ones you can download. Open it with **<i class="fa-solid fa-book-open"></i> Browse extensions** in the Extensions panel.
+
+At first, you see only the extensions you already have. Press **Download list** to see the others.
+
+### Find an extension
+
+- **Search** by name, by what you want to do, or by a slash command such as `/roll`.
+- Press a tag such as **Audio** or **Function tools** to see only extensions that fit.
+- Sort by stars, by newest release, or by last change. **Trending** shows which extensions gained the most stars in the last 30 days.
+- Switch between pictures and a compact list with the buttons next to the order.
+- Press **Save** on an extension to find it again under **Saved**. Nobody else sees this.
+
+Press an extension to read what it does, how to try it, and which commands it adds. The symbol next to its name shows if it is built in, made by the SillyTavern team, or made by somebody else.
+
+### Before you install
+
+Each page answers six questions: whether the extension sends or downloads data, requires a key or costs money, changes chats or files, adds function tools, runs additional code, or requires a server plugin. The page says who gave the answers, and for which version. The answers are a hint and can be outdated. They are not checked for every new version. A question without an answer is shown as not known.
+
+!!!warning
+The answers are information, not a limit. Every extension can read and change everything in SillyTavern, including your chats and settings. Being on the list does not mean that somebody checked the code. Install only extensions from people you trust.
+!!!
+
+Press **Install** to add the extension. You can use it right away.
+
+### Manage installed extensions
+
+Press **<i class="fa-solid fa-cubes"></i> Manage extensions** in the Extensions panel, or choose **Installed** in the library. Extensions that could not be loaded come first, with the reason. Extensions with an update come next.
+
+- Use the switch next to an extension to enable or disable it. Built-in extensions have the same switch under **Built-in**.
+- **Disable all** turns off all installed extensions. Built-in extensions stay on. **Restore** turns on the ones that **Disable all** turned off.
+- Open the page of an extension to switch its branch, clean its data, or delete it. Administrators can also choose whether it is available to all users.
+
+Most changes need a reload. Press **Reload** when you are done.
+
+### Update extensions
+
+The library checks for updates when you open **Installed** for the first time after loading SillyTavern. The check contacts the server that each extension was installed from, usually GitHub. Press **Update** next to an extension, or **Update all**, and then **Reload**.
+
+To be told about updates, turn on **Notify on extension updates** in the Extensions panel. SillyTavern then checks once a day, when it is loaded, and shows which extensions have an update. It checks the extensions that are made for automatic updates, and those where you turned them on.
+
+#### Automatic updates
+
+When SillyTavern itself has a new version, it also updates extensions. Use **Update with SillyTavern** on the page of an extension to choose whether it is included. At first, this is set to what the author of the extension chose. Disabled extensions are not updated automatically. Extensions for all users are updated only for administrators.
+
+To turn this off for all extensions, set [`extensions.autoUpdate`](../Administration/config-yaml.md) to `false`. The switch is then hidden.
+
+### Choose where the list comes from
+
+Press **Change** at the top of the library to choose a source:
+
+- **Official list** has the extensions from the [official content repository](https://github.com/SillyTavern/SillyTavern-Content).
+- **Custom list** uses the address you enter. SillyTavern then does not contact the official list.
+- **No list** shows only the extensions you have.
+
+The extensions you installed stay when you change the list. You can write [your own list](/For_Contributors/Extension-Listings.md#publish-your-own-list), too.
+
+SillyTavern contacts a list only when you press **Download list** or **Refresh**. If you want, it can also get a new copy when you open the library, at most once a day. It downloads the list, its star counts and its pictures. It sends nothing about you or your extensions. The server of the list can see your IP address, as with every download. All of it stays in your browser, so opening the library contacts nobody, and it also works offline. If you do not want the pictures, turn off **Show pictures from the list**. When you turn it on again and the pictures are missing, they are downloaded then.
 
 ## Built-in extensions
 
-These extensions are built into SillyTavern and do not need to be installed. They can be enabled or disabled in the Extensions panel.
+These extensions are built into SillyTavern and do not need to be installed. They can be enabled or disabled in the Extensions panel. The extension library has a page with first steps for each of them.
 
 :::callout
 **[Chat Translation](Translation.md)**
@@ -87,7 +147,7 @@ Converts text into tokens and counts the number of tokens
 You **must** have git installed to download extensions. Follow the instructions on the [Git installation page](https://git-scm.com/downloads) if you don't have it installed.
 !!!
 
-You can browse a list of all available extensions directly from the app by going to the **<i class="fa-solid fa-cubes"></i> Extensions** => **Download Extensions & Assets** menu and clicking the **<i class="fa-solid fa-plug-circle-exclamation"></i> Load Asset List** button. To install an extension, click the **<i class="fa-solid fa-download"></i> Download** button. To read more about an extension, click the **<i class="fa-solid fa-arrow-up-right-from-square"></i> Link** button next to its name to open its GitHub page.
+Find and install these and more in the [extension library](#extension-library). Here is a selection.
 
 !!!info Extensions are not Extras
 The Extras project was discontinued in April 2024. You do not need to install Extras to use extensions.
