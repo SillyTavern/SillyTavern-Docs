@@ -53,30 +53,30 @@ Use this if your system is not in the table. This includes Termux, the SillyTave
 On a computer with one of the systems above and Node.js 20 or newer, install Hindsight:
 
 ```sh
-npx sillytavern-hindsight install
+npx sillytavern-hindsight@0.1.0 install
 ```
 
-Then set the language model and start it. This example is for Linux and macOS, with a model from OpenRouter:
+Then set the language model and start it. This example is for Linux and macOS, with a model from OpenRouter. Replace `192.168.0.10` with the address of this computer in your home network:
 
 ```sh
 export HINDSIGHT_API_LLM_PROVIDER=openai
 export HINDSIGHT_API_LLM_BASE_URL=https://openrouter.ai/api/v1
 export HINDSIGHT_API_LLM_MODEL=the-model
 export HINDSIGHT_API_LLM_API_KEY=your-key
-npx sillytavern-hindsight run --host 0.0.0.0
+npx sillytavern-hindsight@0.1.0 run --host 192.168.0.10
 ```
 
 It prints an address and an API key, and runs until you press `Ctrl+C`. In SillyTavern:
 
 1. Set **Hindsight Server** to **External**.
-2. Enter the address under **Server URL**. Replace `127.0.0.1` in it with the address of the other computer, such as `192.168.0.10`.
+2. Enter the address under **Server URL**.
 3. Save the API key with the **<i class="fa-solid fa-key"></i>** button.
 4. Click **Connect**, then check **Enabled**.
 
 You can also connect to any other Hindsight server. The extension was tested with Hindsight 1.3.3.
 
 !!!warning
-- The connection is not encrypted. Do not make the server reachable from the internet.
+- The connection is not encrypted. Everyone in the same network could read the messages and the API key. Use it only in a network you trust, and do not make the server reachable from the internet.
 - Do not connect two SillyTavern installations that have a copy of the same data to the same Hindsight server. Each one deletes the memories that do not match its own chats.
 !!!
 
@@ -119,6 +119,8 @@ Use the **Branch** mode for dreams, "what if" stories and other versions of even
 !!!
 
 To keep a chat private but still use memories in it, uncheck **Learn from this chat**. Messages written during that time are skipped, even if you check it again later. Only **Learn whole chat** includes them.
+
+To find memories, the last messages of the chat are still sent to the Hindsight server. This matters if the server is on another computer. To send nothing from a chat, set it to **Disabled**.
 
 ## The Memories window
 
@@ -164,7 +166,7 @@ Memories of messages that are still in the context are not added again.
 The memories change with each reply. Everything after them in the prompt has to be processed again. With the default position at depth 4, this affects only the last messages.
 !!!
 
-[Chat Vectorization](Chat-vectorization.md) can bring back the same old messages. Use only one of the two for chat messages.
+[Chat Vectorization](Chat-vectorization.md) can bring back the same old messages. Use only one of the two for chat messages. SillyTavern asks about this when you enable Long-term Memory.
 
 ## Costs
 
@@ -180,9 +182,10 @@ As an example, learning 1,000 exchanges with DeepSeek V4.1 Flash through OpenRou
 ## Privacy
 
 - The messages of learned chats are sent to the model of the selected **Connection Profile**, or to the external server and its language model.
+- To find memories, the text of the last messages is sent to the Hindsight server before each reply. Attached files and reasoning are not included.
 - With a local server, the memories stay on your computer, in `data/<user-handle>/memory`. Each user has a separate database.
 - An external server may keep copies of deleted memories.
-- **Delete all memories** deletes all memories of the current user, including added and edited ones.
+- **Delete all memories** deletes all memories of the current user, including added and edited ones. Other Hindsight servers that you used before keep their copy, and the confirmation lists them. To delete such a copy, connect to that server again and click **Delete all memories**.
 
 ## Backups
 
