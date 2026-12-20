@@ -110,9 +110,7 @@ You can change the mode of a chat in the **Memories** window, under **This chat*
 | **Isolated (this chat only)** | No | No |
 | **Disabled** | No | No |
 
-!!!warning
-**Disabled** deletes the memories that were learned from this chat. They do not come back when you select another mode. Use **Learn whole chat** to learn them again.
-!!!
+**Disabled** keeps the memories that were learned from the chat, but they are not used in any chat until you select another mode. Messages written while the chat is disabled are skipped. To learn them later, select another mode and click **Learn whole chat**. To remove the memories, click **Delete chat memories**.
 
 [Branches and checkpoints](/Usage/Characters/chatfilemanagement.md#checkpoints) use the **Branch** mode automatically.
 
@@ -172,7 +170,7 @@ The memories change with each reply. Everything after them in the prompt has to 
 
 Each learned exchange is sent to the language model once. This uses about 5,000 tokens, and more for long messages. Most of them are instructions that are the same each time, and many providers charge less for those.
 
-As an example, learning 1,000 exchanges with DeepSeek V4.1 Flash through OpenRouter cost about $0.40 in December 2026. With **Summarize memories**, it costs about three times as much.
+As an example, learning 1,000 exchanges with DeepSeek V4.1 Flash through OpenRouter cost about $0.40 in December 2026. With **Summarize memories**, it costs about three times as much, and the memories of a chat are summarized again when you change its mode.
 
 - The last exchange is learned later than the others, so most swipes cost nothing extra.
 - If you edit an older message, its exchange and up to two exchanges after it are learned again.
