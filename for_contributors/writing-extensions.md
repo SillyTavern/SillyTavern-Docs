@@ -12,17 +12,18 @@ To extend the functionality of the Node.js server, see the [Server Plugins](./Se
 
 * Consider [STscript](./st-script.md) as a simpler alternative to writing a full-fledged extension.
 * Go through the [MDN Course](https://developer.mozilla.org/en-US/docs/Learn/JavaScript) and come back when you're done.
+* [Build it with an AI agent](./Agents/extensions.md). The guide shows how to set it up, and what to check.
 
 ## Extension submissions
 
-Want to contribute your extensions to the [official content repository](https://github.com/SillyTavern/SillyTavern-Content)? Contact us!
+You can share an extension with the link to its repository. Anyone can install it with that link.
 
-To ensure that all extensions are safe and easy to use, we have a few requirements:
+SillyTavern also has a list of endorsed extensions, which people install with **Download Extensions & Assets**. If your extension is finished and useful for others, you can suggest it:
 
-1. Your extension must be open-source and have a libre license (see [Choose a License](https://choosealicense.com/licenses/)). If you are unsure, AGPLv3 is a good choice.
-2. Extensions must be compatible with the latest release version of SillyTavern. Please be ready to update your extension if something in the core changes.
-3. Extensions must be well-documented. This includes a README file with installation instructions, usage examples, and a list of features.
-4. Extensions that have a server plugin requirement to function will not be accepted.
+1. Check the [rules for listed extensions](https://github.com/SillyTavern/SillyTavern-Content#extension-submissions). In short: it is useful, works with the latest release without a server plugin, has a libre license, readable code and a good README, and handles user data and API keys safely.
+2. Add your extension to the list with a pull request to [SillyTavern-Content](https://github.com/SillyTavern/SillyTavern-Content). The rules page explains how.
+
+The list is a selection, so an extension can be declined even if it follows every rule.
 
 ## Examples
 

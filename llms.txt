@@ -114,6 +114,11 @@
 
 ## Development and Automation
 
+### Working with AI Agents
+
+- [Working with AI Agents](https://docs.sillytavern.app/for_contributors/agents/index.md): Coding agents such as Claude Code, Codex or GitHub Copilot can write scripts, build extensions and fix bugs in SillyTavern. They work much better when they know how SillyTavern works, and when you know what to check.
+- [Scripts, World Info and Characters with an Agent](https://docs.sillytavern.app/for_contributors/agents/content.md): You can get a lot out of SillyTavern without writing an extension. For these tasks, a normal chat with an AI is enough. It does not need access to your files.
+- [Build an Extension with an Agent](https://docs.sillytavern.app/for_contributors/agents/extensions.md): Extensions are a good place to work with an agent. You decide what it does and how, and nobody has to review it before you can use it. The full reference is UI Extensions.
 - [STscript Language Reference](https://docs.sillytavern.app/for_contributors/st-script.md): It's a simple yet powerful scripting language that could be used to expand the functionality of SillyTavern without serious coding, allowing you to:
 - [Function Calling](https://docs.sillytavern.app/for_contributors/function-calling.md): Function Calling allows adding dynamic functionality to your extensions by letting the LLM use structured data that you then can use to trigger a specific functionality of the extension.
 - [Integrating an External Provider](https://docs.sillytavern.app/for_contributors/provider-integrations.md): SillyTavern supports external services through several different integration routes. Choose the route before implementing a named provider so the result has an appropriate maintenance owner and does not add permanent core surface where the existing generic interfaces are sufficient.
