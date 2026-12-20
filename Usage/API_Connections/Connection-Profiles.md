@@ -126,7 +126,7 @@ An [adaptive profile](/extensions/Decision-Models.md#let-a-decision-model-choose
 | `/profile [name]` | Switches to a profile. Returns the name of the current profile if no name is given. `/profile <None>` deselects it |
 | `/profile-create [name]` | Saves the current settings as a new profile |
 | `/profile-update` | Saves the current settings to the selected profile |
-| `/profile-list` | Returns the names of the profiles as a JSON list. Other kinds are only listed with `kind=partial`, `kind=adaptive` or `kind=decision` |
+| `/profile-list` | Returns the names of the full and partial profiles as a JSON list. `kind=adaptive` and `kind=decision` list the other kinds |
 | `/profile-get [name]` | Returns a profile as a JSON object |
 | `/profile-description profile=[name]` | Gets or sets the description of a profile |
 | `/profile-duplicate [name]` | Duplicates a profile and returns the name of the copy |
@@ -151,4 +151,4 @@ An [adaptive profile](/extensions/Decision-Models.md#let-a-decision-model-choose
 | `/profile-stack-choose` | Chooses a partial profile of an adaptive profile. `auto=true` lets the decision model choose again |
 | `/profile-connection` | Gets or sets the shared connection of a profile |
 
-Without `profile=` or `save=true`, the stack commands only change what is in use now. The change is lost when a profile is loaded.
+Without `profile=` or `save=true`, the stack commands only change what is in use now. The change is lost when a profile is loaded. Moving or removing a saved profile requires `save=true`.
