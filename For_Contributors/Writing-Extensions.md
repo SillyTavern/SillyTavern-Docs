@@ -392,6 +392,38 @@ const character = SillyTavern.getContext().characters[characterId];
 const myData = character.data?.extensions?.my_extension_key;
 ```
 
+To import character cards, pass the files to `characterCards.import`. It works like dropping the files on the page: the user may be asked which tags to import, and the last imported character is selected in the list. You get the avatar file names of the new characters; files that could not be imported are left out.
+
+```js
+// PNG, JSON, YAML, CHARX or BYAF files
+const avatars = await SillyTavern.getContext().characterCards.import(files);
+```
+
+### Files
+
+For data that is too large for the settings, store files on the server. They belong to the current user and are kept in one flat folder, so start their names with the name of your extension. Names can only contain letters, numbers, `_`, `-` and `.`.
+
+```js
+const { getRequestHeaders } = SillyTavern.getContext();
+
+const post = (url, body) => fetch(url, {
+    method: 'POST',
+    headers: getRequestHeaders(),
+    body: JSON.stringify(body),
+});
+
+// Save a file. The content has to be Base64-encoded. Returns the path to load it from
+const saved = await post('/api/files/upload', { name: 'my-extension_notes.txt', data: btoa('Hello') });
+const { path } = await saved.json();
+
+// List the names of your files. Without a prefix, you get all files of the user
+const listed = await post('/api/files/list', { prefix: 'my-extension_' });
+const names = await listed.json();
+
+// Delete a file by its path
+await post('/api/files/delete', { path });
+```
+
 ### Settings presets
 
 Arbitrary JSON data can be stored in the settings presets of the main API types. It will be exported and imported along with the preset JSON, so you can use it to store extension-specific settings for the preset. The following API types support data extensions in settings presets:
@@ -576,11 +608,15 @@ The main event types are:
 * `PERSONA_UPDATED`: a persona has been updated.
 * `PERSONA_RENAMED`: a persona has been renamed.
 * `PERSONA_DELETED`: a persona has been deleted.
+* `PERSONA_LOCK_CHANGED`: a persona was locked or unlocked. Receives `{ type }` with `'chat'`, `'character'` (also used for groups), or `'default'`.
+* `PERSONA_SELECTION_REQUESTED`: several personas are connected to the opened chat, and the selection popup is about to open. Receives `{ personas, connection, selected }`. Set `selected` to one of the `personas` to choose it, or to `null` to choose none. The popup is then skipped.
 
 **Settings and presets:**
 
 * `SETTINGS_UPDATED`: the application settings have been updated.
+* `THEME_UPDATED`: a theme value was applied: colors, blur, shadow, avatar style, chat style, or Custom CSS. Switching the theme emits it once. Read the values from `powerUserSettings` in the context.
 * `PRESET_CHANGED`: the active preset has been changed.
+* `OAI_PRESET_SAVED`: a Chat Completion preset has been saved. Receives `{ data, presetName }`.
 * `MAIN_API_CHANGED`: the main API type has been switched.
 * `CHATCOMPLETION_SOURCE_CHANGED`: the chat completion source has changed.
 * `CHATCOMPLETION_MODEL_CHANGED`: the chat completion model has changed.
@@ -595,6 +631,11 @@ The main event types are:
 
 * `TOOL_CALLS_PERFORMED`: tool calls have been executed.
 * `TOOL_CALLS_RENDERED`: tool call results have been rendered in the chat.
+
+**Backgrounds and expressions:**
+
+* `BACKGROUND_CHANGED`: the visible background has changed, also by a chat lock or a chat switch. Receives the CSS `url()` value.
+* `EXPRESSION_UPDATED`: the Character Expressions extension changed the sprite of a character. Receives `{ name, spriteFolderName, expression, imageSrc }`. `imageSrc` is `null` if the character has no sprite for the expression.
 
 **Text-to-Speech:**
 
@@ -759,6 +800,27 @@ Hook functions have a **5-second timeout**. If your hook takes longer, execution
 ## Generating text
 
 SillyTavern provides several functions to generate text in different contexts using the currently chosen LLM API. These functions allow you to generate text in the context of a chat, raw generation without any context, or with structured outputs.
+
+### Sending a message as the user
+
+`chatInput` sends from the chat box the same way as the send button: slash commands run, attached files go along, and a generation starts. Available since SillyTavern 1.20.0.
+
+```js
+const { chatInput, isGenerating } = SillyTavern.getContext();
+
+if (!isGenerating()) {
+    // Add files to the next message (an array of File objects)
+    await chatInput.attachFiles([new File(['Some notes'], 'notes.txt', { type: 'text/plain' })]);
+    await chatInput.send('Please read the attached notes.');
+}
+```
+
+* `chatInput.send(text, { forceChId })`: sends the text. Without `text`, it sends what is already typed. In a group chat, `forceChId` is the index of the member in `characters` who should reply. If that character is not a member of the group, the normal reply order is used.
+* `chatInput.attachFiles(files)`: adds files to the next message. Files that are already attached are kept.
+* `chatInput.getFiles()`: returns the files waiting to be sent.
+* `chatInput.clearFiles()`: removes them.
+
+`isGenerating()` returns `true` while a reply is being generated, in solo and group chats. Check it before you send: during a running generation, `send()` only fills the chat box.
 
 ### Within a chat context
 
@@ -955,10 +1017,6 @@ unregisterMacro('fizz');
 ```
 
 ## Message formatting hooks
-
-!!!warning Staging Feature
-This is currently only available on the `staging` branch of SillyTavern, and not part of the latest release.
-!!!
 
 Extensions can hook into the message formatting pipeline to transform message text before it reaches the DOM. This is useful for adding annotations (ruby tags, tooltips), highlighting, or custom text transformations.
 
@@ -1226,6 +1284,27 @@ const checkboxValue = popup.inputResults?.get('my_checkbox');
 | `POPUP_TYPE.DISPLAY` | Content-only popup with a close button |
 | `POPUP_TYPE.CROP` | Image cropping popup |
 
+### Popup events
+
+Available since SillyTavern 1.20.0. `POPUP_OPENED` fires when a popup opens, and `POPUP_CLOSED` when it was answered and is gone. Both receive the `Popup` object, so you can read it, or answer it like a click would:
+
+```js
+const { eventSource, event_types, POPUP_TYPE } = SillyTavern.getContext();
+
+eventSource.on(event_types.POPUP_OPENED, (popup) => {
+    if (popup.type === POPUP_TYPE.CONFIRM) {
+        console.log('A confirmation is open:', popup.content.textContent);
+        // popup.completeAffirmative() would confirm it, popup.completeNegative() would decline it
+    }
+});
+
+eventSource.on(event_types.POPUP_CLOSED, (popup) => {
+    console.log('Answered with', popup.result, popup.value);
+});
+```
+
+The events fire for all popups, also those of SillyTavern and other extensions. Only answer popups that you know.
+
 ### Toast notifications
 
 For lightweight feedback, use `toastr` (globally available):
@@ -1236,6 +1315,32 @@ toastr.error('Failed to connect to API');
 toastr.warning('This feature is experimental');
 toastr.info('Processing...');
 ```
+
+## Action buttons
+
+Available since SillyTavern 1.20.0. `actions.register` adds a button to the extensions (wand) menu, to every message, or beside the chat input. You don't need to know the containers and classes of the page.
+
+```js
+const { actions } = SillyTavern.getContext();
+
+const action = actions.register('my-extension:summarize', {
+    place: 'message',
+    label: 'Summarize',
+    icon: 'fa-list',
+    run: ({ messageId }) => console.log('Summarize message', messageId),
+});
+
+// Remove the button again
+action.unregister();
+```
+
+* The ID must be unique among all extensions, so start it with the name of yours.
+* `place`: `'wand'`, `'message'` or `'input'`.
+* `label`: the text in the wand menu, and the tooltip in the other places.
+* `icon`: a [Font Awesome](https://fontawesome.com/search?ic=free) class. Optional.
+* `run`: called when the button is used. Message actions receive the `messageId`.
+
+`actions.list(place)` returns the buttons that are there right now, as `{ id, label, icon, element, run }`. It includes buttons that extensions added to the page themselves, with `id` set to `null`. For messages, pass the message: `actions.list('message', { messageId: 0 })`. The message has to be displayed in the chat.
 
 ## Data bank scrapers
 
@@ -1334,11 +1439,11 @@ Extension settings are accessible to all other extensions and are stored in plai
 ```js
 // BAD - Don't do this!
 extensionSettings[MODULE_NAME].apiKey = 'secret_key_123';
-
-// NOTE: There is no secure way to store secrets in client-side extensions.
-// If you need to handle sensitive data, use server plugins instead.
-// See: https://docs.sillytavern.app/for-contributors/server-plugins/
 ```
+
+If your extension calls an API that needs a key, use [keyed provider requests](/For_Contributors/Provider-Integrations.md#call-the-api) (SillyTavern 1.20.0 or newer). The user saves the key in SillyTavern's key manager, and the server adds it to requests for that host. Your extension never sees it.
+
+The body can be JSON or text. File uploads and WebSocket connections are not supported. If a key can only be used in the browser, ask for it in each session and do not save it.
 
 **Sanitize user inputs**
 

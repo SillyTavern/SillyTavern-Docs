@@ -24,6 +24,7 @@ Connection Profiles store the following selections.
 * [Start Reply With](/Usage/Prompts/advancedformatting.md#start-reply-with) (can be explicitly empty)
 * [Custom Stopping Strings](/Usage/Prompts/advancedformatting.md#custom-stopping-strings) (can be explicitly empty)
 * [Reasoning Formatting](/Usage/Prompts/reasoning.md#configuration)
+* [Regex preset](/extensions/Regex.md#regex-presets)
 
 ### Text Completion APIs
 
@@ -37,6 +38,9 @@ Connection Profiles store the following selections.
 * [Prompt Post-Processing](/Usage/API_Connections/openai.md#prompt-post-processing)
 * [Additional Parameters](/Usage/API_Connections/openai.md#additional-parameters) (can be explicitly empty)
 * Proxy preset
+* OpenRouter providers (OpenRouter only)
+
+For the Custom (OpenAI-compatible) source, new profiles save the endpoint, model, key, Prompt Post-Processing and Additional Parameters together. They appear as one **Custom connection** entry in the profile details and in the list of included settings. This also covers [providers added by extensions](/Usage/API_Connections/openai.md#providers-added-by-extensions).
 
 ## Managing Connection Profiles
 
@@ -48,6 +52,7 @@ Profiles only save the selection in dropdown fields, without knowing anything ab
 * To view the detailed information about a chosen profile, click on the "Information" button. Click again to hide the details.
 * Connection Profile settings are saved into `settings.json` without altering the associated profile save file until you press the "Update" button. This means that if you setup a profile, but then switch to a different one without updating, you will lose all of your previous changes.
 * To restore the changed selections from a saved profile, click the "Reload" button.
+* If a setting of a profile can't be applied, an error is shown and the previous connection is restored.
 * To delete a profile, click the "Delete" button and confirm the deletion. **This action is irreversible.**
 
 ## Slash Commands
