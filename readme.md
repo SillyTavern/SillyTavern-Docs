@@ -34,6 +34,10 @@ SillyTavern is being developed using a two-branch system to ensure a smooth expe
 * `release` -🌟 **Recommended for most users.** This is the most stable and recommended branch, updated only when major releases are pushed. It's suitable for the majority of users. Typically updated once a month.
 * `staging` - ⚠️ **Not recommended for casual use.** This branch has the latest features, but be cautious as it may break at any time. Only for power users and enthusiasts. Updates several times daily.
 
+There is also a branch for testers:
+
+* `vibely` - 🧪 **Only for testing.** This branch has big new features and large changes before they reach `staging`. It can break and damage your data. Install it in a separate folder. If you use an existing installation, make a backup and use a second user account. The [vibely website](https://sillytavern.github.io/vibely/) shows what is new and how to test it.
+
 ## What do I need other than SillyTavern?
 
 Since SillyTavern is only an interface, you will need access to an LLM backend to provide inference. You can use AI Horde for instant out-of-the-box chatting. Aside from that, we support many other local and cloud-based LLM backends: OpenAI-compatible API, KoboldAI, Tabby, and many more. You can read more about our supported APIs in the [API Connections](/Usage/API_Connections/index.md) section.
