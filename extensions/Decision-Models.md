@@ -1,5 +1,6 @@
 ---
 route: /extensions/decision-models/
+templating: false
 ---
 
 # Decision Models
