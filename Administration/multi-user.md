@@ -70,7 +70,7 @@ You can access an account self-management menu using an "Account" button under t
 
 ## Password recovery
 
-1. A password can be recovered from a login screen. You need access to the server console to get a one-time recovery code (consisting of 4 digits).
+1. A password can be recovered from a login screen. You need access to the server console to get a one-time recovery code (consisting of 6 digits). After too many wrong attempts (5 by default), the code is no longer valid and you have to request a new one.
 2. Alternatively, you can use a utility script in the SillyTavern server to reset a password by providing the user handle.
 
 ```txt
