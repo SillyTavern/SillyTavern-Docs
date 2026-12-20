@@ -199,7 +199,7 @@ Only Chat Completion profiles can be used for now.
 
 ### Change only a part of your settings
 
-You do not need a full profile for every mood. A **partial profile** has only a few settings, such as a temperature. Put an adaptive profile that chooses between partial profiles on top of your main profile, in the **Stack** tab of the profile manager. Then only these settings are decided for each reply, and the rest stays as it is.
+You do not need a full profile for every mood. A [partial profile](/Usage/API_Connections/Connection-Profiles.md#partial-profiles) has only a few settings, such as a temperature. Put an adaptive profile that chooses between partial profiles on top of your main profile, in the **Stack** tab of the profile manager. Then only these settings are decided for each reply, and the rest stays as it is.
 
 - Everything that the same decision model has to choose is asked in one request.
 - Choose an entry by hand, and nothing is asked for it. Switch it off, and it does nothing.
@@ -210,26 +210,7 @@ You do not need a full profile for every mood. A **partial profile** has only a 
 
 Adaptive profiles in an imported stack are off until you turn them on.
 
-#### Change a stack with commands
-
-```stscript
-/profile-partial values={"temperature":0.3} Calm |
-/profile-stack-add profile=Story Calm |
-/profile-stack-toggle profile=Story state=off Calm
-```
-
-| Command | Use |
-| --- | --- |
-| `/profile-stack` | Shows what is on top of a profile |
-| `/profile-stack-add`, `/profile-stack-remove` | Puts a profile on top, or takes it out again |
-| `/profile-stack-toggle state=on` | Switches an entry on or off |
-| `/profile-stack-move by=1` | Moves an entry up or down. The highest one wins |
-| `/profile-stack-choose Calm` | Makes the choice of an adaptive profile yourself. `auto=true` lets the decision model choose again |
-| `/profile-partial` | Saves a partial profile |
-| `/profile-delete` | Deletes a profile of any kind that is not in use, without asking |
-| `/profile-connection` | Shares the connection of another profile |
-
-Without `profile=` or `save=true`, the stack commands change only what is active now, and the saved profile stays as it is.
+`/profile-stack-choose Calm` makes the choice yourself, and `/profile-stack-choose auto=true` lets the decision model choose again. [Connection Profiles](/Usage/API_Connections/Connection-Profiles.md#partial-profiles-and-stacks) lists the other commands for stacks.
 
 ## Switch it off
 
