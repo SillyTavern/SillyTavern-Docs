@@ -120,6 +120,7 @@ Examples of compatible backends include:
 * [LiteLLM](https://www.litellm.ai/)
 * [LocalAI](https://localai.io/)
 * [Rapid-MLX](https://github.com/raullenchai/Rapid-MLX) (Apple Silicon)
+* [Wireseal](https://wireseal.dev/) (Open-source AI gateway)
 
 ### Connecting
 
