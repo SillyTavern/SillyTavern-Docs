@@ -14,7 +14,7 @@ Before you begin, ensure you've met the following prerequisites:
 
 2. **Extension Installation**: Install the "VRM" extension from the "Download Extensions & Assets" menu in the Extensions panel (represented by the stacked blocks icon).
 
-3. **Model Folder Placement**: Place your VRM model files (.vrm) into the `/data/<user-handle>/assets/vrm/model` directory and your animation files into the `/data/<user-handle>/assets/vrm/animation` directory. The currently supported animation file formats are .fbx and .bvh that are compatible with VRM models. This includes any animation you can get from Mixamo (https://www.mixamo.com/) and any animation you can export from tools like XR Animator (https://github.com/ButzYung/SystemAnimatorOnline).
+3. **Model Folder Placement**: Place your VRM model files (.vrm) into the `/data/<user-handle>/assets/vrm/model` directory and your animation files into the `/data/<user-handle>/assets/vrm/animation` directory. The currently supported animation file formats are .fbx, .bvh and .vrma (VRM Animation) that are compatible with VRM models. This includes any animation you can get from Mixamo (https://www.mixamo.com/) and any animation you can export from tools like XR Animator (https://github.com/ButzYung/SystemAnimatorOnline).
 
 ## Extension Settings
 
@@ -211,4 +211,5 @@ Thank you for following this guide! Your SillyTavern experience is now enriched 
     - Animation files should be VRM compatible, you can use a tool like XR animation (https://github.com/ButzYung/SystemAnimatorOnline) to convert fbx/bvh animation file.
     - You can create animation groups by having file with same name ending with different numbers for example: "idle1.bvh", "idle2.bvh", "idle3.bvh" will be considered as one group "idle" and when selected in a mapping a random one will played when triggered, can be used to add variety to animations.
     - You can get curated animations from this repository: https://github.com/test157t/VRM-Animations-Pack-For-Silly-Tavern
+    - A free set (CC0) with one .vrma file for each of the 28 expressions, already named for the default mapping above: https://github.com/founden-bot/sillytavern-vrm-animations
     - Nitral has some tutorial video about how to use the extension and the animation repo: https://www.youtube.com/@nitralai
