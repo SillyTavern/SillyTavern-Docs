@@ -2,6 +2,7 @@ input: .
 output: .retype
 exclude:
 - CONTRIBUTING.md
+- AGENTS.md
 - package.json
 - package-lock.json
 url: docs.sillytavern.app
