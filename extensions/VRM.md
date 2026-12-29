@@ -12,7 +12,7 @@ Before you begin, ensure you've met the following prerequisites:
 
 1. **Branch Selection**: Make sure you're using the latest version branch of SillyTavern to access the latest features and updates.
 
-2. **Extension Installation**: Install the "VRM" extension from the "Download Extensions & Assets" menu in the Extensions panel (represented by the stacked blocks icon).
+2. **Extension Installation**: Install the "VRM" extension from the [extension library](/extensions/index.md#extension-library).
 
 3. **Model Folder Placement**: Place your VRM model files (.vrm) into the `/data/<user-handle>/assets/vrm/model` directory and your animation files into the `/data/<user-handle>/assets/vrm/animation` directory. The currently supported animation file formats are .fbx and .bvh that are compatible with VRM models. This includes any animation you can get from Mixamo (https://www.mixamo.com/) and any animation you can export from tools like XR Animator (https://github.com/ButzYung/SystemAnimatorOnline).
 

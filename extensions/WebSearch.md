@@ -69,7 +69,7 @@ Docs: <https://docs.z.ai/api-reference/tools/web-search>
 ## How to use
 
 1. Make sure you use the latest version of SillyTavern.
-2. Install the extension via the "Download Extensions & Assets" menu in SillyTavern.
+2. Install the extension from the [extension library](/extensions/index.md#extension-library).
 3. Open the "Web Search" extension settings, set your API key or connect to Extras, and enable the extension.
 4. The web search results will be added to the prompt organically as you chat. **Only user messages trigger the search.**
 5. To include search results more organically, wrap search queries with single backticks: ```Tell me about the `latest Ryan Gosling movie`.``` will produce a search query `latest Ryan Gosling movie`.

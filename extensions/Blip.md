@@ -11,7 +11,7 @@ This guide will walk you through setting up and customizing blip extension for y
 Before you begin, ensure you've met the following prerequisites:
 
 - Make sure you're on the latest version of SillyTavern.
-- Install the "Blip" extension from the "Download Extensions & Assets" menu in the Extensions panel (stacked blocks icon).
+- Install the "Blip" extension from the [extension library](/extensions/index.md#extension-library).
 
 ## Blip global settings
 

@@ -115,12 +115,13 @@ Downloadable extensions are mounted into the `/scripts/extensions/third-party` f
 * `js` is the main JS file reference and is required.
 * `css` is an optional style file reference.
 * `author` is required. It should contain the name or contact info of the author(s).
-* `auto_update` is set to `true` if the extension should auto-update when the version of the ST package changes.
+* `auto_update` is set to `true` if the extension should auto-update when the version of the ST package changes. Users can change this for each extension.
 * `i18n` is an optional object that specifies the supported locales and their corresponding JSON files (see below).
 * `dependencies` is an optional array of strings specifying other **extensions** that this extension depends on.
 * `generate_interceptor` is an optional string that specifies the name of a global function called on text generation requests.
 * `minimum_client_version` is an optional string that specifies the minimum SillyTavern version required for this extension to work.
 * `hooks` is an optional object that specifies [lifecycle hook](#lifecycle-hooks) function names exported from the JS entry point module.
+* `listing` is an optional JSON file that describes your extension in the extension library. See [Extension Listings](Extension-Listings.md).
 
 ### Dependencies
 

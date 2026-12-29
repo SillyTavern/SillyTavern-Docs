@@ -48,7 +48,7 @@ SillyTavern is built around the concept of "character cards". A character card i
 
 To have a quick conversation without selecting a character card or to just test the LLM connection, simply type your prompt input into the input bar on the [Welcome Screen](/Usage/welcome-assistants.md) after opening SillyTavern. This will create an empty "Assistant" character card that you can customize later.
 
-To get a general idea on how to define character cards, see the default character (Seraphina) or download selected community-made cards from the "Download Extensions & Assets" menu.
+To get a general idea on how to define character cards, see the default character (Seraphina) or download selected community-made cards from **Download Assets** in the Extensions panel.
 
 You can also create your own character cards from scratch. Refer to the [Character Design](/Usage/Characters/characterdesign.md) guide for more information.
 
@@ -72,7 +72,7 @@ SillyTavern has extensibility support.
 * [Stable Diffusion/FLUX/DALL-E image generation](/extensions/Stable-Diffusion.md)
 * [Text-to-speech for AI response messages](/extensions/TTS.md)
 * [Web Search capabilities for adding additional real world context to your prompts](/extensions/WebSearch.md)
-* Many more are available to download from the "Download Extensions & Assets" menu.
+* Many more are available in the [extension library](/extensions/index.md#extension-library)
 
 ## How can I get in touch with the developers directly?
 

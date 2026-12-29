@@ -64,7 +64,7 @@ Please note that:
 
 #### Install the extension
 
-Install the "RVC" extension from the "Download Extensions & Assets" menu in the Extensions panel (stacked blocks icon).
+Install the "RVC" extension from the [extension library](/extensions/index.md#extension-library).
 
 #### Enable RVC in SillyTavern*
 

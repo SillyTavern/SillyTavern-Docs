@@ -100,4 +100,4 @@ and much much more!
 | :-------------------------------------------------------: | :----------------------------------------------------------------------: |
 | ![Sheld Hide](/static/vn/extensions/prome/sheld_hide.png) | ![Focus Mode w/ Darken Sprites](/static/vn/extensions/prome/defocus.png) |
 
-To install the Prome Visual Novel Extension, you can either install by going to `Download Extensions & Assets` and finding _Prome Visual Novel Extension_, or follow the installation instructions on the [Prome Visual Novel Extension](https://github.com/Bronya-Rand/Prome-VN-Extension?tab=readme-ov-file#installation-and-usage) Github page. Adjusting Prome's settings can be found in _Extensions_ -> **Prome (Visual Novel Extension)**.
+To install the Prome Visual Novel Extension, you can either find _Prome Visual Novel Extension_ in the [extension library](/extensions/index.md#extension-library), or follow the installation instructions on the [Prome Visual Novel Extension](https://github.com/Bronya-Rand/Prome-VN-Extension?tab=readme-ov-file#installation-and-usage) Github page. Adjusting Prome's settings can be found in _Extensions_ -> **Prome (Visual Novel Extension)**.

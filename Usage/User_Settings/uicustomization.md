@@ -130,7 +130,7 @@ If the "[Background Sound Only](index.md#miscellaneous)" option is enabled, the 
 
 ## Formulas Rendering
 
-To enable math formulas rendering, use the [LaTeX extension](https://github.com/SillyTavern/Extension-LaTeX). To get the extension, you need to install it via the "Download Extensions & Assets" menu in SillyTavern.
+To enable math formulas rendering, use the [LaTeX extension](https://github.com/SillyTavern/Extension-LaTeX). You can install it from the [extension library](/extensions/index.md#extension-library).
 
 Type your formulas in code blocks with `latex` or `asciimath` language identifiers for LaTeX and AsciiMath respectively. The extension uses [KaTeX](https://katex.org/) for rendering.
 
