@@ -120,6 +120,7 @@ Examples of compatible backends include:
 * [LiteLLM](https://www.litellm.ai/)
 * [LocalAI](https://localai.io/)
 * [Rapid-MLX](https://github.com/raullenchai/Rapid-MLX) (Apple Silicon)
+* [Malibu](https://malibu.tech/docs/guides/sillytavern) (OpenAI-compatible router for open-weight and uncensored models)
 
 ### Connecting
 
